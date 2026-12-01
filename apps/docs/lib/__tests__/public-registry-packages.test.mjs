@@ -42,6 +42,16 @@ const registryPackages = [
     repoDependencies: ["@repo/app-provider"],
   },
   {
+    name: "time-picker",
+    dependencies: ["react-i18next"],
+    repoDependencies: ["@repo/locales"],
+  },
+  {
+    name: "date-time-picker",
+    dependencies: ["react-i18next"],
+    repoDependencies: ["@repo/calendar", "@repo/locales", "@repo/time-picker"],
+  },
+  {
     name: "data-filter",
     dependencies: ["react-i18next"],
     repoDependencies: [

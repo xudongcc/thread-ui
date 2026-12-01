@@ -261,5 +261,19 @@
     "theme": "Theme",
     "help": "Help center",
     "signOut": "Sign out"
+  },
+  "timePicker": {
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "period": "Period",
+    "hourShort": "Hr",
+    "minuteShort": "Min",
+    "secondShort": "Sec",
+    "periodShort": "AM/PM",
+    "am": "AM",
+    "pm": "PM",
+    "now": "Now",
+    "confirm": "OK"
   }
 }

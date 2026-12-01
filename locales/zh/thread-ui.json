@@ -274,5 +274,19 @@
     "theme": "主题",
     "help": "帮助中心",
     "signOut": "退出登录"
+  },
+  "timePicker": {
+    "hours": "小时",
+    "minutes": "分钟",
+    "seconds": "秒",
+    "period": "时段",
+    "hourShort": "时",
+    "minuteShort": "分",
+    "secondShort": "秒",
+    "periodShort": "时段",
+    "am": "上午",
+    "pm": "下午",
+    "now": "此刻",
+    "confirm": "确定"
   }
 }

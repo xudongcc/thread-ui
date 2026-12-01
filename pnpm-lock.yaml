@@ -192,6 +192,9 @@ importers:
       '@repo/date-picker':
         specifier: workspace:*
         version: link:../../components/date-picker
+      '@repo/date-time-picker':
+        specifier: workspace:*
+        version: link:../../components/date-time-picker
       '@repo/default-theme':
         specifier: workspace:*
         version: link:../../themes/default-theme
@@ -240,6 +243,9 @@ importers:
       '@repo/textarea':
         specifier: workspace:*
         version: link:../../components/textarea
+      '@repo/time-picker':
+        specifier: workspace:*
+        version: link:../../components/time-picker
       '@repo/toast':
         specifier: workspace:*
         version: link:../../components/toast
@@ -800,6 +806,40 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
+  components/date-time-picker:
+    dependencies:
+      '@repo/calendar':
+        specifier: workspace:*
+        version: link:../calendar
+      '@repo/locales':
+        specifier: workspace:*
+        version: link:../../locales
+      '@repo/time-picker':
+        specifier: workspace:*
+        version: link:../time-picker
+      react:
+        specifier: ^19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: ^19.3.0
+        version: 19.3.0(react@19.3.0)
+      react-i18next:
+        specifier: ^17.0.15
+        version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+    devDependencies:
+      '@repo/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/tsconfig
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
   components/dialog:
     dependencies:
       react:
@@ -1153,6 +1193,34 @@ importers:
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+    devDependencies:
+      '@repo/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/tsconfig
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
+  components/time-picker:
+    dependencies:
+      '@repo/locales':
+        specifier: workspace:*
+        version: link:../../locales
+      react:
+        specifier: ^19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: ^19.3.0
+        version: 19.3.0(react@19.3.0)
+      react-i18next:
+        specifier: ^17.0.15
+        version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
