@@ -65,6 +65,28 @@
         "Selects thread-ui-maintainer when available.",
         "Distinguishes registry discovery from a consumer-only change."
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Thread UI 项目从分享链接打开列表，筛选标签只显示 ID，选项翻到第二页才有名字。如何修？",
+      "expected_output": "Restore the selected label without traversing the option list.",
+      "files": [],
+      "expectations": [
+        "Checks the installed resolveSelectedOptions contract.",
+        "Keeps the ID and resolves missing labels independently of option paging.",
+        "Verifies the collapsed tag after a reload."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Thread UI 审核列表轮询报错会清空正在写的备注，保存时按 Esc 又会关掉对话框。怎么处理？",
+      "expected_output": "Keep the draft through failed polling and pending submission.",
+      "files": [],
+      "expectations": [
+        "Preserves the editor during a poll failure.",
+        "Guards controlled dialog dismissal while saving, including Escape.",
+        "Checks that failed writes allow editing or dismissal again."
+      ]
     }
   ]
 }
