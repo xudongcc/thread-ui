@@ -88,7 +88,24 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   name: "Props API",
+  args: {
+    onRowDragOver: (event) => event.preventDefault(),
+    onRowDrop: fn(),
+  },
+  play: testOnly(async ({ args, canvas }) => {
+    const cell = canvas.getByRole("cell", { name: "Bob Smith" });
+    const over = new DragEvent("dragover", { bubbles: true, cancelable: true });
+    cell.dispatchEvent(over);
+    await expect(over.defaultPrevented).toBe(true);
+    cell.dispatchEvent(new DragEvent("drop", { bubbles: true }));
+    await expect(args.onRowDrop).toHaveBeenCalledWith(expect.anything(), {
+      id: "2",
+      index: 1,
+      original: data[1],
+    });
+  }),
 };
+export const List: Story = { args: { variant: "list", rowActions } };
 export const EmptyState: Story = { args: { data: [] } };
 export const CustomEmpty: Story = {
   parameters: tableParameters(customEmptySource, {

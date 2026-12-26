@@ -125,14 +125,13 @@ Use the `variant="full"` prop to remove the default max-width constraint.
 
 ## Best Practices
 
-Choose a variant based on the page's content and primary task rather than the
-viewport size. `Page` already fills the available width until it reaches the
+Choose a variant for the primary task. `Page` already fills the available width until it reaches the
 selected maximum width.
 
 `Page` renders an outer wrapper with `p-4` and an inner, centered content
 container. Width variants apply to the inner container: `compact` allows 42rem
 (672px) of content, `default` allows 64rem (1024px), and `full` has no maximum.
-The wrapper's 16px padding on each side is outside those limits. A compact Page
+The wrapper adds 16px of padding on each side outside those limits. A compact Page
 therefore reaches the `@2xl/page` breakpoint when its parent provides at least
 704px of width (with the default 16px root font size).
 
@@ -145,6 +144,19 @@ children in the composition API.
 | `default` | Detail pages, settings, editors, and most CRUD pages | The content is a single short, focused form     |
 | `compact` | Focused forms, setup steps, confirmations, and flows | The page contains wide tables or dense panels   |
 | `full`    | Dashboards, data tables, canvases, and split views   | Unconstrained text or a simple single-column UI |
+
+### Choose by task
+
+A task table can use `<Page variant="full">` for its columns, a task detail can
+use the default `<Page>` for reading, and a settings screen with one column of
+fields can use `<Page variant="compact">`. Keep a short inline form on a wide
+list at a comfortable reading width. Preserve the page variant during loading,
+access checks and editing so the header stays in place.
+
+`PageLayoutSection span="full"` fills the grid inside the page. Only
+`Page variant="full"` removes the page width cap. With the default theme, the
+[section grid](/docs/layout/page-layout) switches to columns at 48rem. A 42rem
+compact page keeps fractional sections stacked even on a wide monitor.
 
 ### Prefer Default
 
@@ -168,10 +180,10 @@ comparing table columns, scanning dashboard panels, working on a canvas, or
 using a split view. Full width removes the content max-width constraint, but inner
 content should still define its own readable width where necessary.
 
-Combine `PageContent` with [Page Layout](/docs/layout/page-layout) when a full or
-default page needs responsive primary or secondary sections. Do not switch
-`Page` variants at breakpoints merely to make the page responsive; use the
-content layout and its container queries for responsive structure.
+Use [Page Layout](/docs/layout/page-layout) to adapt sections to the available
+width. Keep the same page variant across viewport sizes. Check a wide container
+with the sidebar expanded and collapsed, then a phone. Wide tables can scroll
+horizontally within their own region while page actions stay reachable.
 
 ## Accessibility
 
@@ -215,13 +227,27 @@ link; set `nativeButton` when rendering a native button. The component does not
 infer routes or call browser history. It replaces the removed `PageBackAction`.
 
 Navigation, title, and page actions share the first row at every screen size.
-The title takes the remaining width and truncates to one line with an ellipsis;
-its full text remains available to assistive technology. All responsive behavior uses the
-`@2xl/page` container breakpoint (42rem / 672px of Page content width). Below it,
+The title takes the remaining width and truncates to one line with an ellipsis.
+The header uses the `@2xl/page` container breakpoint (42rem / 672px of Page content width) for typography and action placement. Below it,
 titles use a smaller font size and descriptions span the full header. At and
 above it, descriptions align with the title and extend to the right edge.
 Descriptions wrap naturally on the second row. Omitted navigation and actions leave their space
 available to the title.
+
+## Long titles
+
+Pass the complete string to `Page.title` or `PageTitle`. For example, use
+`<Page title={product.name} />`. The heading keeps its full accessible name.
+Only text that overflows its available width becomes a button. This also
+works when opening a sidebar reduces the space for the heading.
+
+Hover or tap the clipped title to read the full text in a popover. With a
+keyboard, focus the title and press Enter or Space. Escape or an outside
+press dismisses the popover. A title that fits adds no tab stop.
+
+Custom JSX titles keep their own content and interactions. For automatic
+full text access, format names and identifiers into a single string.
+Leave supporting text in `description` so it can wrap.
 
 ## Previous and next items
 
@@ -322,10 +348,10 @@ The header section containing title, description, and actions.
 
 ### PageTitle
 
-The page title component.
+The page heading. See [long titles](#long-titles) for overflow behavior.
 
 <AutoTypeTable
-  path="../../components/page/index.tsx"
+  path="../../components/page/page-title.tsx"
   type="Pick<PageTitleProps, 'className'>"
 />
 

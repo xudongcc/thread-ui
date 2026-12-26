@@ -4,6 +4,7 @@ import { cva } from "class-variance-authority";
 import { MoreHorizontalIcon } from "lucide-react";
 import { Children, isValidElement } from "react";
 import { useTranslation } from "react-i18next";
+import { PageTitle } from "./page-title";
 import { BreadcrumbAction, BreadcrumbActions } from "./breadcrumb-actions";
 import {
   PageNextAction,
@@ -279,20 +280,7 @@ const isPageSecondaryActionElement = (
   typeof PageSecondaryAction
 > => isValidElement(child) && child.type === PageSecondaryAction;
 
-export type PageTitleProps = ComponentProps<"h2">;
-
-export const PageTitle: FC<PageTitleProps> = ({ className, ...props }) => {
-  return (
-    <h2
-      data-slot="page-title"
-      className={cn(
-        "col-start-1 row-start-1 min-w-0 truncate py-0.5 text-lg font-semibold tracking-tight group-has-data-[slot=page-breadcrumb-actions]/page-header:col-start-2 @2xl/page:text-xl",
-        className,
-      )}
-      {...props}
-    />
-  );
-};
+export { PageTitle, type PageTitleProps } from "./page-title";
 
 export type PageDescriptionProps = ComponentProps<"p">;
 

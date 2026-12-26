@@ -275,9 +275,12 @@ for (const width of [320, 1024]) {
             .element()
             .getBoundingClientRect();
           expect(title.width).toBeGreaterThan(20);
-          expect(element.scrollWidth).toBeGreaterThan(element.clientWidth);
-          expect(getComputedStyle(element).textOverflow).toBe("ellipsis");
-          expect(getComputedStyle(element).whiteSpace).toBe("nowrap");
+          const trigger = heading.getByRole("button", { name: longTitle });
+          await expect.element(trigger).toBeVisible();
+          const label = trigger.getByText(longTitle).element();
+          expect(label.scrollWidth).toBeGreaterThan(label.clientWidth);
+          expect(getComputedStyle(label).textOverflow).toBe("ellipsis");
+          expect(getComputedStyle(label).whiteSpace).toBe("nowrap");
           expect(getComputedStyle(element).fontSize).toBe(
             width === 320 ? "18px" : "20px",
           );
@@ -724,3 +727,46 @@ for (const mode of ["element", "function"] as const) {
       .toHaveAttribute("aria-disabled", "true");
   });
 }
+
+test("only clipped titles offer the full text as the page and its title change", async () => {
+  await page.viewport(1440, 900);
+  const render = (title: string) =>
+    mount(<Page primaryAction={{ label: "Save" }} title={title} />);
+  const title = "Project settings for all international storefronts";
+  render(title);
+  const heading = page.getByRole("heading", { name: title });
+  const trigger = heading.getByRole("button");
+  const popup = page.getByRole("dialog");
+  await expect.element(heading).toHaveTextContent(title);
+  await expect.element(trigger).not.toBeInTheDocument();
+
+  container.style.width = "360px";
+  await expect.element(trigger).toBeVisible();
+  await trigger.hover();
+  await expect.element(popup).toHaveTextContent(title);
+  await page.getByRole("button", { name: "Save" }).hover();
+  await expect.element(popup).not.toBeInTheDocument();
+  (trigger.element() as HTMLElement).focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(popup).toHaveTextContent(title);
+  await userEvent.keyboard("{Escape}");
+  await expect.element(trigger).toHaveFocus();
+  await expect.element(popup).not.toBeInTheDocument();
+  container.style.width = "920px";
+  await expect.element(trigger).not.toBeInTheDocument();
+  const token = "ABC123".repeat(38);
+  render(token);
+  await page.getByRole("button", { name: token }).click();
+  await expect.element(popup).toHaveTextContent(token);
+  expect(popup.element().scrollWidth).toBeLessThanOrEqual(
+    popup.element().clientWidth,
+  );
+  render("Overview");
+  await expect
+    .element(page.getByRole("heading", { name: "Overview" }))
+    .toBeVisible();
+  await expect
+    .element(page.getByRole("heading").getByRole("button"))
+    .not.toBeInTheDocument();
+  await expect.element(popup).not.toBeInTheDocument();
+});

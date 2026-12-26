@@ -70,6 +70,8 @@ test("public registry dependencies keep package versions", async () => {
     );
 
     const pagePackage = await getPackage("page");
+    assert.ok(pagePackage.registryDependencies?.includes("popover"));
+    assert.ok(pagePackage.files.some((file) => file.path === "page-title.tsx"));
     assert.ok(
       pagePackage.registryDependencies?.includes(
         "https://thread-ui.vercel.app/r/common.json",

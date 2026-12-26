@@ -22,12 +22,15 @@ const meta = {
     <PageLayout {...args}>
       <PageLayoutSection span="2/3">
         <Card>
-          <CardContent>Main content · 2/3</CardContent>
+          <CardContent>Task description</CardContent>
+        </Card>
+        <Card>
+          <CardContent>Comments</CardContent>
         </Card>
       </PageLayoutSection>
       <PageLayoutSection span="1/3">
         <Card>
-          <CardContent>Sidebar · 1/3</CardContent>
+          <CardContent>Properties</CardContent>
         </Card>
       </PageLayoutSection>
       <PageLayoutSection>

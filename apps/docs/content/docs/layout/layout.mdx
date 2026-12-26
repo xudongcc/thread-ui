@@ -139,25 +139,20 @@ text with `group-data-[collapsible=icon]:hidden`. SidebarAccountMenu automatical
 reduces its default trigger to the avatar.
 
 Below 768px, Sidebar opens as the existing shadcn Sheet with Escape/outside-click
-dismissal and focus management. `LayoutSidebar` automatically enables a floating shadcn `SidebarTrigger`
-using its built-in accessible text, without an extra Tooltip or `aria-label`. The button uses native
-`variant="outline"` and `size="icon-lg"` (36px) and is fixed to the bottom-left corner, with a 16px gap plus device safe-area insets. It
-stays visible while content scrolls and sits below the drawer overlay.
-
-`LayoutContent` keeps the viewport full-height and automatically adds 80px plus the
-bottom safe-area inset as padding to its inner scrolling content. The button and
-padding are both disabled on desktop. No extra button or spacer is needed in pages.
+dismissal and focus management. For a collapsible `LayoutSidebar`, `LayoutContent`
+places the shadcn `SidebarTrigger` in a mobile bar above the scrolling viewport.
+The bar stays in view without covering page controls. Pass `mobileTitle` to
+`LayoutContent` to display a workspace or application name next to the trigger.
+Only the bottom safe-area inset is reserved inside the viewport on mobile.
 
 `LayoutSidebar` accepts the native shadcn Sidebar props and children, including
 `side`, `variant`, `collapsible`, and `className`. Continue using shadcn
 `SidebarContent` and `SidebarFooter` inside it. Use `LayoutSidebarHeader` for the
-built-in branding behavior, or shadcn `SidebarHeader` for a fully custom header. Floating navigation
-and content spacing are coordinated automatically through Layout.
+built-in branding behavior, or shadcn `SidebarHeader` for a fully custom header.
 
-When LayoutSidebar is omitted or unmounted, both the floating button and its
-content padding are removed. A non-collapsible sidebar (`collapsible="none"`)
-also leaves them disabled. You can use the original shadcn Sidebar when you need
-to implement mobile navigation yourself.
+Omitting `LayoutSidebar` or using `collapsible="none"` leaves the viewport
+at full height with no mobile bar or extra padding. Desktop layouts also use
+the full content height.
 
 ```tsx
 <Layout>

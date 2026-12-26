@@ -33,6 +33,7 @@ const registryPackages = [
   },
   {
     name: "data-table",
+    requiredFiles: ["index.tsx", "types.ts", "list.tsx"],
     dependencies: ["react-i18next"],
     repoDependencies: ["@repo/app-provider", "@repo/empty"],
   },

@@ -47,7 +47,7 @@ function render(showSidebar: boolean, fixed = false) {
         <I18nextProvider i18n={i18n}>
           <Layout>
             {showSidebar && <Navigation fixed={fixed} />}
-            <LayoutContent>
+            <LayoutContent mobileTitle="Design team">
               <div className="h-500 shrink-0">Long content</div>
             </LayoutContent>
           </Layout>
@@ -137,7 +137,7 @@ test.each([375, 1280])(
   },
 );
 
-test("composed sidebar adds floating navigation and scroll padding, then cleans up when removed", async () => {
+test("mobile navigation stays above the scrolling viewport and cleans up when removed", async () => {
   await page.viewport(375, 812);
   render(false);
   expect(contentPadding()).toBe("0px");
@@ -147,13 +147,21 @@ test("composed sidebar adds floating navigation and scroll padding, then cleans 
   render(true);
   const trigger = page.getByRole("button", { name: "Toggle Sidebar" });
   await expect.element(trigger).toBeVisible();
-  await expect.poll(contentPadding).toBe("80px");
+  expect(contentPadding()).toBe("0px");
   const viewport = container.querySelector(
     '[data-slot="layout-content-viewport"]',
   )!;
-  expect(viewport.getBoundingClientRect().height).toBe(812);
+  expect(trigger.element().getBoundingClientRect().bottom).toBeLessThanOrEqual(
+    viewport.getBoundingClientRect().top,
+  );
+  await expect.element(page.getByText("Design team")).toBeVisible();
+  expect(viewport.getBoundingClientRect().bottom).toBe(812);
+  expect(viewport.parentElement!.getBoundingClientRect().top).toBe(
+    viewport.getBoundingClientRect().top,
+  );
   const y = trigger.element().getBoundingClientRect().y;
   viewport.scrollTop = 300;
+  expect(viewport.scrollTop).toBe(300);
   expect(trigger.element().getBoundingClientRect().y).toBe(y);
   await trigger.click();
   await expect.element(page.getByRole("dialog")).toBeVisible();
@@ -165,17 +173,17 @@ test("composed sidebar adds floating navigation and scroll padding, then cleans 
   await expect.poll(contentPadding).toBe("0px");
 });
 
-test("desktop has no floating navigation or reserved padding", async () => {
+test("desktop has no mobile navigation or reserved padding", async () => {
   await page.viewport(1280, 900);
   render(true);
   await expect
-    .poll(() => {
-      const navigation = container.querySelector(
-        '[data-slot="layout-mobile-navigation"]',
-      );
-      return navigation ? getComputedStyle(navigation).display : null;
-    })
-    .toBe("none");
+    .element(page.getByRole("button", { name: "Toggle Sidebar" }))
+    .not.toBeInTheDocument();
+  expect(
+    container
+      .querySelector('[data-slot="layout-content-viewport"]')
+      ?.getBoundingClientRect().height,
+  ).toBe(900);
   expect(contentPadding()).toBe("0px");
   expect(container.querySelector('[data-slot="sidebar"]')).not.toBeNull();
 });

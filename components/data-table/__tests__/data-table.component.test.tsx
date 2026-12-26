@@ -1,4 +1,10 @@
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { StrictMode, createRef, useState } from "react";
 import userEvent from "@testing-library/user-event";
 import { createInstance } from "i18next";
@@ -78,6 +84,26 @@ afterEach(() => {
 });
 
 describe("DataTable", () => {
+  it("reports the drop target row when dragging over a cell", () => {
+    const drop = vi.fn();
+    renderWithProvider(
+      <DataTable
+        columns={columns}
+        data={data}
+        onRowDragOver={(event) => event.preventDefault()}
+        onRowDrop={(event, row) => drop(event.currentTarget, row)}
+      />,
+    );
+    const cell = screen.getByRole("cell", { name: "Grace" });
+    expect(fireEvent.dragOver(cell)).toBe(false);
+    fireEvent.drop(cell);
+    expect(drop).toHaveBeenCalledWith(cell.closest("tr"), {
+      id: "2",
+      index: 1,
+      original: data[1],
+    });
+  });
+
   it("renders inferred nested, indexed, and computed values in one table", () => {
     interface RecordData {
       id: string;
@@ -972,4 +998,44 @@ describe("DataTable", () => {
     expect(onSelected).toHaveBeenLastCalledWith([]);
     expect(screen.queryByRole("button", { name: /已全选/ })).toBeNull();
   });
+});
+
+it("maps visible columns to list slots and keeps custom cells, selection and actions", async () => {
+  const user = userEvent.setup();
+  const onAction = vi.fn();
+  const onRowClick = vi.fn();
+  const selected = vi.fn();
+  renderWithProvider(
+    <DataTable<User>
+      data={data}
+      rowActions={() => [{ label: "Edit", onClick: onAction }]}
+      variant="list"
+      columns={[
+        {
+          field: "name",
+          listSlot: "primary",
+          header: "Name",
+          render: (props, { row }) => (
+            <strong {...props}>{row.original.name}</strong>
+          ),
+        },
+        { field: "id", header: "Identifier" },
+        { field: "id", id: "private", header: "Private", hidden: true },
+      ]}
+      onRowClick={onRowClick}
+      onRowSelectionChange={selected}
+    />,
+  );
+  expect(screen.queryByRole("table")).toBeNull();
+  expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  expect(screen.getByText("Ada").tagName).toBe("STRONG");
+  expect(screen.getAllByText("Identifier")).toHaveLength(2);
+  expect(screen.queryByText("Private")).toBeNull();
+  await user.click(screen.getAllByLabelText("打开行操作")[0]!);
+  await user.click(await screen.findByRole("menuitem", { name: "Edit" }));
+  expect(onAction).toHaveBeenCalledOnce();
+  expect(onRowClick).not.toHaveBeenCalled();
+  await user.click(screen.getAllByRole("checkbox")[1]!);
+  expect(selected).toHaveBeenLastCalledWith([data[0]]);
+  expect(onRowClick).not.toHaveBeenCalled();
 });

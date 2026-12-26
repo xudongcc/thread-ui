@@ -43,6 +43,72 @@
         "Selects thread-ui.",
         "Keeps the change in the app and avoids a registry or workspace change."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "在 xudongcc/thread-ui 里修复移动端悬浮菜单遮住表格行的问题。如何证明滚动到中间也不会挡住控件？",
+      "expected_output": "Test and fix the shared layout at the scrolling boundary.",
+      "files": [],
+      "expectations": [
+        "Uses a browser layout test with overflowing content and compares trigger and viewport bounds.",
+        "Checks scrolling, focus return and full-height desktop or sidebar-free layouts.",
+        "Keeps workspace naming in the caller and avoids per-page padding fixes."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "在 Thread UI 上游验证 Page 的宽度契约。浏览器有 1440px，但嵌入区域只有 799px，为什么两栏变成上下排列？",
+      "expected_output": "Test the grid at the container boundary.",
+      "files": [],
+      "expectations": [
+        "Subtracts wrapper padding to identify a 767px grid.",
+        "Tests a fixed viewport with the parent on both sides of the split threshold.",
+        "Checks centered widths for all three variants before changing component behavior."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "用户反馈默认宽度的页面在桌面侧栏打开时从双栏变单栏，左右互换后比例也不对。该怎么验证 PageLayout？",
+      "expected_output": "Isolate the container breakpoint and prove the column geometry in a browser.",
+      "files": [],
+      "expectations": [
+        "Varies the host at a fixed viewport and checks actual grid widths around 48rem.",
+        "Measures both unequal pairs and halves including the gap, and checks full-width sections in source order below the threshold.",
+        "Distinguishes a constrained consumer from a component defect before changing any public API."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "新增 DataTable 手机版后固定列滚动测试失败了。怎么保证桌面和手机都正确？",
+      "expected_output": "Cover both automatic layouts without weakening desktop coverage.",
+      "files": [],
+      "expectations": [
+        "Keeps a desktop viewport and narrow host for scroll and pinning.",
+        "Tests a round trip through the list breakpoint with selection and pagination.",
+        "Checks the registry contains the responsive renderer."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "维护 Thread UI，PageLayoutSection 窄屏使用 contents 后两个 Card 中间有 32px，桌面是 16px。应该改 Card 吗？",
+      "expected_output": "Reproduce the doubled gap in the shared section layout.",
+      "files": [],
+      "expectations": [
+        "Measures actual gaps with a narrow host and a hidden trailing child.",
+        "Checks the section spacing and parent grid before changing Card styles.",
+        "Verifies the browser test, story and installed registry item."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "上游 PageTitle 只有首次进页面能正确判断是否省略，改名或收起侧栏后就不对了。请在组件库排查。",
+      "expected_output": "Verify the label width after a content or container change.",
+      "files": [],
+      "expectations": [
+        "Exercises title updates at a fixed width as well as container changes at a fixed viewport.",
+        "Checks keyboard focus, full text and absence of a button when the text fits.",
+        "Verifies the registry contains the title implementation and Popover dependency."
+      ]
     }
   ]
 }

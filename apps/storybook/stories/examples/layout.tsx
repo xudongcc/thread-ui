@@ -355,7 +355,7 @@ function ApplicationContent({
           </SidebarAccountMenu>
         </SidebarFooter>
       </LayoutSidebar>
-      <LayoutContent>
+      <LayoutContent mobileTitle={current.name}>
         {page === "workspaces" ? (
           <Page title={t("sidebarAccountMenu.workspaces")} variant="compact">
             <PageLayout>

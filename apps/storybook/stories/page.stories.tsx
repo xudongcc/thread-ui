@@ -170,7 +170,7 @@ export const LongTitle: Story = {
     docs: {
       description: {
         story:
-          "The title truncates within the header while actions stay visible. The description spans a separate row and wraps at every viewport size.",
+          "Narrow the page to clip the title. Hover, tap or press Enter on the title to read it in full. The description wraps on its own row.",
       },
     },
   },
