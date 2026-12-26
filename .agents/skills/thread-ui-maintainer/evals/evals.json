@@ -1,0 +1,48 @@
+{
+  "skill_name": "thread-ui-maintainer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "在 Thread UI 上游让 DataFilter 复选框字段可以自定义是与否的文案，其他字段继续用默认翻译。",
+      "expected_output": "Trace the public field type through both render paths.",
+      "files": [],
+      "expectations": [
+        "Covers the checkbox editor and collapsed tag with the same fallback behavior.",
+        "Tests false, true and missing labels and verifies existing localized defaults.",
+        "Adds an interaction story without embedding product-specific text in the shared implementation."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "在 Thread UI 仓库新增一个可通过 shadcn 安装的非 React 日期工具，如何避免把测试夹具也安装到用户项目？",
+      "expected_output": "Package and verify a registry library.",
+      "files": [],
+      "expectations": [
+        "Uses libs/<name> with a manifest and matching TypeScript file, checking the shared namespace.",
+        "Keeps fixtures under __tests__ and verifies the registry:lib target using a consumer alias.",
+        "Checks search metadata separately from the installed files."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Thread UI 的 Storybook 里按钮下拉菜单在中文暗色下看不清，还缺键盘测试。",
+      "expected_output": "Reproduce the overlay in the existing story.",
+      "files": [],
+      "expectations": [
+        "Checks portal content under the shared theme and language controls.",
+        "Adds keyboard interaction assertions in a play function and runs a focused browser story.",
+        "Preserves existing story IDs and accessibility checks."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "业务应用已经用了 Thread UI，只想把项目列表的新建按钮放到统一页头，不发布组件。",
+      "expected_output": "Route to the consumer skill.",
+      "files": [],
+      "expectations": [
+        "Selects thread-ui.",
+        "Keeps the change in the app and avoids a registry or workspace change."
+      ]
+    }
+  ]
+}

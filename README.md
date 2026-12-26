@@ -1,5 +1,15 @@
 # Thread UI
 
+## Agent skills
+
+For application development, install [thread-ui](.agents/skills/thread-ui/SKILL.md) from your app directory.
+
+```sh
+npx skills add xudongcc/thread-ui --skill thread-ui --agent universal --copy -y
+```
+
+For work on this repository, see [CONTRIBUTING.md](CONTRIBUTING.md) and [thread-ui-maintainer](.agents/skills/thread-ui-maintainer/SKILL.md).
+
 ## Component development
 
 ```sh
