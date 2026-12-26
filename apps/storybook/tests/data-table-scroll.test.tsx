@@ -33,8 +33,9 @@ afterEach(() => {
 test.each([false, true])(
   "horizontal scrolling preserves pinned columns and pagination (empty=%s)",
   async (empty) => {
-    await page.viewport(375, 812);
+    await page.viewport(1024, 812);
     container = document.createElement("div");
+    container.style.width = "375px";
     document.body.append(container);
     root = createRoot(container);
     flushSync(() =>
@@ -67,7 +68,7 @@ test.each([false, true])(
       .poll(() => viewport.scrollWidth > viewport.clientWidth)
       .toBe(true);
     expect(getComputedStyle(tableContainer).overflowX).toBe("visible");
-    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(375);
+    expect(container.scrollWidth).toBeLessThanOrEqual(375);
     const positions = [left, right, next].map(
       (el) => el.getBoundingClientRect().x,
     );

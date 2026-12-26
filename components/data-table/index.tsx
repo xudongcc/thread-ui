@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { DataListRow, useListLayout } from "./list";
 import { createColumnFormatter, getColumnAlign } from "./format";
 import type {
   Column,
@@ -134,7 +135,10 @@ const features = tableFeatures({
 });
 
 type InternalColumn<TData extends object> = ColumnDef<typeof features, TData> &
-  Pick<DataTableColumnProps<TData>, "pinned" | "align" | "hidden">;
+  Pick<
+    DataTableColumnProps<TData>,
+    "pinned" | "align" | "hidden" | "listSlot"
+  > & { listLabel?: ReactNode };
 
 function publicRow<TData extends object>(
   row: Row<typeof features, TData>,
@@ -187,6 +191,7 @@ export function DataTable<TData extends object, TValue = unknown>({
   locale,
   timeZone,
   pagination,
+  variant = "auto",
   bulkActions,
   empty,
   onRowSelectionChange,
@@ -194,8 +199,11 @@ export function DataTable<TData extends object, TValue = unknown>({
   getRowId = defaultGetRowId,
   rowActions,
   onRowClick,
+  onRowDragOver,
+  onRowDrop,
 }: DataTableProps<TData, TValue>) {
   const { t } = useTranslation("thread-ui");
+  const list = useListLayout(variant);
   const hasRowSelection = !!onRowSelectionChange;
   const hasRowActions = !!rowActions;
 
@@ -240,6 +248,13 @@ export function DataTable<TData extends object, TValue = unknown>({
           maxSize: column.maxSize,
           pinned: column.pinned,
           hidden: column.hidden,
+          listSlot: column.listSlot,
+          listLabel:
+            typeof column.header === "function" ? (
+              <RenderContent render={column.header} state={{ column }} />
+            ) : (
+              column.header
+            ),
           align: getColumnAlign(column),
           header: () =>
             typeof column.header === "function" ? (
@@ -434,6 +449,13 @@ export function DataTable<TData extends object, TValue = unknown>({
     setSelection((current) => ({ ...current, all }));
   }, []);
 
+  const emptyState = empty ?? (
+    <Empty
+      description={t("dataTable.emptyDescription")}
+      title={t("dataTable.emptyTitle")}
+    />
+  );
+  const rows = table.getRowModel().rows;
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <div className="relative min-w-0 overflow-hidden rounded-md">
@@ -499,89 +521,149 @@ export function DataTable<TData extends object, TValue = unknown>({
           </div>
         )}
 
-        <ScrollArea className="w-full [&_[data-slot=table-container]]:overflow-visible">
-          <Table className="bg-card table-fixed">
-            <TableHeader>
-              {table.getHeaderGroups().map((headerGroup) => (
-                <TableRow
-                  key={headerGroup.id}
-                  className="group bg-card hover:bg-muted"
-                >
-                  {headerGroup.headers.map((header) => (
-                    <TableHead
-                      key={header.id}
-                      style={getCommonPinningStyles(header.column)}
-                      className={cn(
-                        "bg-card group-hover:bg-muted whitespace-normal",
-                        getColumnClassNames<TData>(header.column),
-                      )}
-                    >
-                      {header.isPlaceholder ? null : (
-                        <TableContent
-                          context={header.getContext()}
-                          render={header.column.columnDef.header}
-                        />
-                      )}
-                    </TableHead>
-                  ))}
-                </TableRow>
-              ))}
-            </TableHeader>
-            <TableBody>
-              {table.getRowModel().rows?.length ? (
-                table.getRowModel().rows.map((row) => (
-                  <TableRow
+        {list ? (
+          <div className="bg-card" data-slot="data-table-list">
+            {hasRowSelection && (
+              <div
+                className="flex h-10 items-center border-b px-3"
+                inert={selectedRowCount > 0}
+              >
+                <Checkbox
+                  aria-label={t("dataTable.selectAllRows")}
+                  checked={table.getIsAllPageRowsSelected()}
+                  onCheckedChange={(value) =>
+                    table.toggleAllPageRowsSelected(!!value)
+                  }
+                />
+              </div>
+            )}
+            {rows.length ? (
+              <ul className="divide-y">
+                {rows.map((row) => (
+                  <DataListRow
                     key={row.id}
-                    data-state={row.getIsSelected() ? "selected" : undefined}
-                    className={cn(
-                      "group bg-card hover:bg-muted",
-                      onRowClick && "cursor-pointer",
-                    )}
-                    {...(onRowClick
-                      ? { onClick: () => onRowClick?.(publicRow(row)) }
-                      : {})}
+                    selected={row.getIsSelected()}
+                    cells={row.getVisibleCells().map((cell) => {
+                      const { listSlot, listLabel } = cell.column
+                        .columnDef as InternalColumn<TData>;
+                      return {
+                        id: cell.column.id,
+                        slot: listSlot,
+                        label: listLabel,
+                        content: (
+                          <TableContent
+                            context={cell.getContext()}
+                            render={cell.column.columnDef.cell}
+                          />
+                        ),
+                      };
+                    })}
+                    onClick={onRowClick && (() => onRowClick(publicRow(row)))}
+                    onDragOver={
+                      onRowDragOver &&
+                      ((event) => onRowDragOver(event, publicRow(row)))
+                    }
+                    onDrop={
+                      onRowDrop && ((event) => onRowDrop(event, publicRow(row)))
+                    }
+                  />
+                ))}
+              </ul>
+            ) : (
+              emptyState
+            )}
+          </div>
+        ) : (
+          <ScrollArea className="w-full [&_[data-slot=table-container]]:overflow-visible">
+            <Table className="bg-card table-fixed">
+              <TableHeader inert={selectedRowCount > 0}>
+                {table.getHeaderGroups().map((headerGroup) => (
+                  <TableRow
+                    key={headerGroup.id}
+                    className="group bg-card hover:bg-muted"
                   >
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell
-                        key={cell.id}
-                        style={getCommonPinningStyles(cell.column)}
+                    {headerGroup.headers.map((header) => (
+                      <TableHead
+                        key={header.id}
+                        style={getCommonPinningStyles(header.column)}
                         className={cn(
                           "bg-card group-hover:bg-muted whitespace-normal",
-                          getColumnClassNames<TData>(cell.column),
+                          getColumnClassNames<TData>(header.column),
                         )}
-                        onClick={
-                          cell.column.id === "$actions"
-                            ? (event) => event.stopPropagation()
-                            : undefined
-                        }
                       >
-                        <TableContent
-                          context={cell.getContext()}
-                          render={cell.column.columnDef.cell}
-                        />
-                      </TableCell>
+                        {header.isPlaceholder ? null : (
+                          <TableContent
+                            context={header.getContext()}
+                            render={header.column.columnDef.header}
+                          />
+                        )}
+                      </TableHead>
                     ))}
                   </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell
-                    className="bg-card h-24 text-center"
-                    colSpan={Math.max(1, table.getVisibleLeafColumns().length)}
-                  >
-                    {empty ?? (
-                      <Empty
-                        description={t("dataTable.emptyDescription")}
-                        title={t("dataTable.emptyTitle")}
-                      />
-                    )}
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-          <ScrollBar className="z-10" orientation="horizontal" />
-        </ScrollArea>
+                ))}
+              </TableHeader>
+              <TableBody>
+                {rows.length ? (
+                  rows.map((row) => (
+                    <TableRow
+                      key={row.id}
+                      data-state={row.getIsSelected() ? "selected" : undefined}
+                      className={cn(
+                        "group bg-card hover:bg-muted",
+                        onRowClick && "cursor-pointer",
+                      )}
+                      onDragOver={
+                        onRowDragOver &&
+                        ((event) => onRowDragOver(event, publicRow(row)))
+                      }
+                      onDrop={
+                        onRowDrop &&
+                        ((event) => onRowDrop(event, publicRow(row)))
+                      }
+                      {...(onRowClick
+                        ? { onClick: () => onRowClick?.(publicRow(row)) }
+                        : {})}
+                    >
+                      {row.getVisibleCells().map((cell) => (
+                        <TableCell
+                          key={cell.id}
+                          style={getCommonPinningStyles(cell.column)}
+                          className={cn(
+                            "bg-card group-hover:bg-muted whitespace-normal",
+                            getColumnClassNames<TData>(cell.column),
+                          )}
+                          onClick={
+                            cell.column.id === "$actions"
+                              ? (event) => event.stopPropagation()
+                              : undefined
+                          }
+                        >
+                          <TableContent
+                            context={cell.getContext()}
+                            render={cell.column.columnDef.cell}
+                          />
+                        </TableCell>
+                      ))}
+                    </TableRow>
+                  ))
+                ) : (
+                  <TableRow>
+                    <TableCell
+                      className="bg-card h-24 text-center"
+                      colSpan={Math.max(
+                        1,
+                        table.getVisibleLeafColumns().length,
+                      )}
+                    >
+                      {emptyState}
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+            <ScrollBar className="z-10" orientation="horizontal" />
+          </ScrollArea>
+        )}
       </div>
 
       {pagination && (

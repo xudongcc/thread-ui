@@ -43,9 +43,45 @@ import {
 </PageContent>
 ```
 
+## Group content with Card
+
+On a canvas background, give each independent work area one shadcn `Card`.
+Keep page navigation and page actions in the header. A list usually groups
+its filters, results, empty state and pagination in one `CardContent`.
+When a separate editor already renders a Card, place it beside the list
+in the same section. Check shared components before adding another surface.
+
+```tsx
+import { Card, CardContent } from "@/components/ui/card";
+
+<PageLayout>
+  <PageLayoutSection span="2/3">
+    <Card>
+      <CardContent>Task description</CardContent>
+    </Card>
+    <Card>
+      <CardContent>Comments</CardContent>
+    </Card>
+  </PageLayoutSection>
+  <PageLayoutSection span="1/3">
+    <Card size="sm">
+      <CardContent>Properties</CardContent>
+    </Card>
+  </PageLayoutSection>
+</PageLayout>;
+```
+
+Use the theme's `bg-card` and `bg-canvas` colors in light and dark modes.
+Card provides its own surface and padding. Use dividers for rows and replies
+within the same group. A bare layout section is useful for links or a short
+status message. Keep card markup in the consuming page or shared feature.
+
 ## Layout Patterns
 
 ### One Column
+
+Choose the outer width with the [Page variant](/docs/layout/page#choose-by-task).
+A full section in a compact page still has at most 42rem of content width.
 
 Omit `span` or use `full` for banners, tables, and content that should span the
 complete layout.
@@ -55,6 +91,37 @@ complete layout.
 Pair `2/3` with `1/3` when the primary region carries the main task and the
 secondary region contains supporting details or less-frequent actions. Use a
 visually quieter surface for secondary content when hierarchy matters.
+For example, put a task description and comments together in the first section,
+then its status, assignee and labels in the second.
+
+### List and Detail
+
+When people pick an item before working on it, place the list first. Group the
+selected item’s controls and results together so a long list does not push
+those results down to a new grid row.
+
+```tsx
+<PageLayout>
+  <PageLayoutSection span="1/3">
+    <ConversationList />
+  </PageLayoutSection>
+  <PageLayoutSection span="2/3">
+    <Conversation />
+    <ReplyForm />
+  </PageLayoutSection>
+</PageLayout>
+```
+
+Keep shared notices in a full section above the pair. When setup replaces
+both regions, render one full section. Check the reading order with the
+application sidebar open and on a phone.
+
+Long navigation lists can hide the selected content when stacked. In the
+narrow layout, offer a selector for a schedule or a sheet for conversations.
+Keep the work area mounted so opening the picker preserves its draft. A detail
+view can prioritize its properties ahead of a long discussion. The layout
+responds to the **container**. A [DataTable](/docs/display/data-table#responsive-rows)
+inside a section decides its own presentation from the viewport.
 
 ### Equal Columns
 
@@ -83,9 +150,11 @@ and above, fractional sections use a six-column grid. Because the breakpoint is
 a container query, a layout inside a narrow panel remains stacked even when the
 browser viewport is wide; nested layouts respond to their own width.
 
-The root grid uses `gap-4` and each section uses `space-y-4` (`1rem` by default). Prefer that shared gap
-over adding margins to individual cards. Use `className` when a page needs a
-different spacing rhythm.
+The grid and each vertical flex section use `gap-4` (`1rem` by default).
+Only visible items take part in the gap. When a narrow view uses
+`display: contents` on a section, the outer grid provides spacing between
+its children. Keep related inline actions in a row wrapper so they retain
+their natural width.
 
 ## Accessibility
 

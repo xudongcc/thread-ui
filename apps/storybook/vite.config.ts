@@ -13,6 +13,7 @@ export default defineConfig({
     include: [
       "@repo/shadcn-ui > @base-ui/react",
       "@repo/shadcn-ui > @base-ui/react/menu",
+      "@repo/shadcn-ui > @base-ui/react/popover",
       "@repo/shadcn-ui > @base-ui/react/radio",
       "@repo/shadcn-ui > @base-ui/react/radio-group",
       "@repo/shadcn-ui > @base-ui/react/tooltip",

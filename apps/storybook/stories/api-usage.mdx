@@ -147,10 +147,9 @@ content. It supplies SidebarProvider with a viewport-height layout. Compose Layo
 with its default variant and LayoutContent directly; LayoutContent uses
 SidebarInset with an independent ScrollArea. Place SidebarAccountMenu in SidebarFooter.
 LayoutContent provides the independently scrolling main landmark. Omitting Sidebar
-allows content to fill the width. LayoutSidebar automatically enables floating
-mobile navigation, safe-area spacing, and inner
-content bottom padding. Omit LayoutSidebar to omit the button and padding; there
-is no separate switch. Desktop navigation can collapse to an icon rail using
+allows content to fill the width. A collapsible LayoutSidebar enables a mobile
+navigation bar above the scrolling viewport. Use LayoutContent's `mobileTitle`
+to show the current workspace name beside the trigger. Desktop navigation can collapse to an icon rail using
 `collapsible="icon"`. Compose `LayoutSidebarHeader`, `LayoutSidebarLogo`, and
 `LayoutSidebarTitle` for branding with a built-in desktop toggle. When collapsed,
 the logo switches to the toggle on hover or keyboard focus. Without a logo, the
