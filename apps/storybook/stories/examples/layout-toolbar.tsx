@@ -7,7 +7,7 @@ import {
   LayoutSidebar,
 } from "@/components/thread-ui/layout";
 import { Page } from "@/components/thread-ui/page";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 import { SidebarContent } from "@/components/ui/sidebar";
 
 export function LayoutToolbarExample(args: LayoutProps) {

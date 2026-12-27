@@ -19,7 +19,7 @@ import {
 import type { ComponentProps, FC, KeyboardEvent } from "react";
 import type { TimeParts, TimePeriod } from "./time-utils";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 

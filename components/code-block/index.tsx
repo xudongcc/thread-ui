@@ -87,7 +87,7 @@ import type { BundledLanguage, CodeOptionsMultipleThemes } from "shiki";
 import type { IconType } from "react-icons";
 import type { ComponentProps, HTMLAttributes, ReactNode } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 import {
   Select,
   SelectContent,

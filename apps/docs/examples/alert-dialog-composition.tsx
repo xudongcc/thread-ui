@@ -13,7 +13,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/thread-ui/alert-dialog";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 
 export default function Example() {
   const [open, setOpen] = useState(false);

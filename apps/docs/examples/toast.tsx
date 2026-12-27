@@ -1,7 +1,7 @@
 "use client";
 
 import { toast } from "@/components/thread-ui/toast";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 
 const Example = () => (
   <Button

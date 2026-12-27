@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
+    "@repo/button": "workspace:*",
     "@repo/date-picker": "workspace:*",
     "dayjs": "^1.11.23",
     "lucide-react": "^1.48.0",

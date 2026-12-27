@@ -7,7 +7,7 @@ import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { FC, ReactNode } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -60,8 +60,7 @@ export type ComplexFilterGroupValue = {
 };
 
 export type ComplexFilterValue =
-  | ComplexFilterGroupValue
-  | ComplexFilterCondition;
+  ComplexFilterGroupValue | ComplexFilterCondition;
 
 export type ComplexFilterValueFormat = "object" | "string";
 

@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 
 import type { FileUploadHandle } from "@/components/thread-ui/file-upload";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 import { FileUpload } from "@/components/thread-ui/file-upload";
 
 // This demo simulates a backend; it never sends selected files over the network.

@@ -8,7 +8,7 @@ import {
 import type { FC } from "react";
 
 import type { DataFilterField, DataFilterOperator } from "../types";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,

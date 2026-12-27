@@ -8,7 +8,7 @@ import {
   FileUploadItem,
   useFileUpload,
 } from "@/components/thread-ui/file-upload";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 
 const samples = [
   { name: "selected-file.pdf", status: "idle", priority: 4 },
