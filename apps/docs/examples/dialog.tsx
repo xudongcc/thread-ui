@@ -12,7 +12,7 @@ import {
 } from "@/components/thread-ui/dialog";
 import { Button } from "@/components/thread-ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Label } from "@/components/thread-ui/label";
 
 const Example = () => (
   <Dialog>

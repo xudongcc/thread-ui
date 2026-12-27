@@ -40,3 +40,46 @@ test("Card installs independently of shadcn Card and Page Layout", async () => {
   );
   assert.doesNotMatch(card.files[0].content, /components\/ui\/card/);
 });
+
+test("List and Select install a complete Thread UI dependency tree without shadcn components", async () => {
+  const graph = {
+    list: ["select"],
+    select: ["field"],
+    field: ["label", "separator"],
+    label: [],
+    separator: [],
+  };
+  for (const [name, dependencies] of Object.entries(graph)) {
+    const item = await getItem(name);
+    assert.deepEqual(
+      item.registryDependencies,
+      dependencies.map(
+        (dep) => "https://thread-ui.vercel.app/r/" + dep + ".json",
+      ),
+    );
+    assert.ok(
+      item.dependencies.some((dep) =>
+        dep.startsWith("class-variance-authority@"),
+      ),
+    );
+    const sources =
+      name === "select" ? ["index.tsx", "primitives.tsx"] : ["index.tsx"];
+    assert.deepEqual(
+      item.files.map((file) => file.target).sort(),
+      sources.map((source) => "components/thread-ui/" + name + "/" + source),
+    );
+    for (const file of item.files) {
+      assert.doesNotMatch(file.content, /components\/ui\//);
+      for (const [, dep] of file.content.matchAll(
+        /from "(@base-ui\/react|lucide-react)(?:\/[^"]*)?"/g,
+      )) {
+        assert.ok(
+          item.dependencies.some((specifier) =>
+            specifier.startsWith(dep + "@"),
+          ),
+          name + " needs " + dep,
+        );
+      }
+    }
+  }
+});

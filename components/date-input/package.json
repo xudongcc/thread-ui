@@ -6,6 +6,7 @@
   "dependencies": {
     "@repo/button": "workspace:*",
     "@repo/date-picker": "workspace:*",
+    "@repo/field": "workspace:*",
     "dayjs": "^1.11.23",
     "lucide-react": "^1.48.0",
     "react": "^19.3.0",

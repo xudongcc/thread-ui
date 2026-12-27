@@ -16,7 +16,7 @@ import {
   FieldLabel,
   FieldLegend,
   FieldSet,
-} from "@/components/ui/field";
+} from "@/components/thread-ui/field";
 import { cn } from "@/lib/utils";
 
 export type RadioGroupOptionProps<Value extends string | null> = {

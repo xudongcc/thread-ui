@@ -1,0 +1,40 @@
+---
+title: List
+description: Group short settings, navigation links and inline choices.
+---
+
+<Preview path="list" />
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add @thread-ui/list
+```
+
+List uses CVA for row styles and Base UI for the full-row trigger.
+The registry installs [Thread UI Select](/docs/form/select) for the popup, options and scroll arrows.
+Review local changes to existing registry items before updating.
+It can stand alone or sit inside a [Card](/docs/layout/card).
+
+## Data and composition
+
+Pass `items` with stable IDs for data-driven rows. For custom rows, pass children instead.
+Give the list an accessible name with `aria-label` or `aria-labelledby`.
+
+```tsx
+import { List } from "@/components/thread-ui/list";
+
+<List
+  aria-label="Workspace"
+  items={[
+    { id: "owner", title: "Owner", description: "Alex" },
+    { id: "plan", title: "Plan", description: "Team" },
+  ]}
+/>;
+```
+
+- For navigation, render a `ListItem` as a link with `render={<a href="/profile" />}`. Place `ListItemValue` in `actions` for a summary and directional chevron.
+- For a single choice, use `ListSelect`. Pass a label, optional description, string-valued items, value and `onValueChange`. The entire row is one combobox. Keep the draft and save action in the form.
+- For an independent switch, use `actions` on a plain row and label the switch. Keep interactive controls outside links and other interactive rows.
+
+Titles occupy one line and descriptions up to two. Keep irreversible consequences fully visible in a separate Card with its own footer action. Use [Data Table](/docs/display/data-table) for sortable or paginated records.

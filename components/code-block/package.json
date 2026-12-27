@@ -7,6 +7,7 @@
     "@radix-ui/react-use-controllable-state": "^1.2.6",
     "@repo/button": "workspace:*",
     "@repo/locales": "workspace:*",
+    "@repo/select": "workspace:*",
     "@shikijs/transformers": "^4.4.3",
     "lucide-react": "^1.48.0",
     "react": "^19.3.0",

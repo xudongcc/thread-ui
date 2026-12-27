@@ -1,0 +1,31 @@
+---
+title: Field
+description: Connect form labels, descriptions, controls and validation errors.
+---
+
+```bash
+pnpm dlx shadcn@latest add @thread-ui/field
+```
+
+Field installs `@thread-ui/label` and `@thread-ui/separator`. Use the individual
+items for standalone labels and dividers. Form controls such as
+[Select](/docs/form/select) already include their own field.
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@/components/thread-ui/field";
+
+<Field>
+  <FieldLabel htmlFor="alias">Display name</FieldLabel>
+  <input id="alias" aria-describedby="alias-help" />
+  <FieldDescription id="alias-help">Visible to teammates.</FieldDescription>
+</Field>;
+```
+
+- Use `FieldSet` and `FieldLegend` for related controls, and `FieldGroup` for spacing.
+- Use `orientation="horizontal"` for a row or `orientation="responsive"` inside a group. The default is vertical.
+- Use `FieldContent` to group text, `FieldTitle` for a non-label title and `FieldSeparator` between sections.
+- Associate error messages with the control using `aria-describedby`. `FieldError` accepts children or an array of errors with messages and removes duplicate messages.
