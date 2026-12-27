@@ -5,6 +5,7 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { XIcon } from "lucide-react";
 import { cva } from "class-variance-authority";
 import type * as React from "react";
+import { mergeClassName } from "@/components/thread-ui/common";
 import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/thread-ui/button";
@@ -50,7 +51,7 @@ function DialogOverlay({
 }: DialogPrimitive.Backdrop.Props) {
   return (
     <DialogPrimitive.Backdrop
-      className={cn(dialogOverlayVariants(), className)}
+      className={mergeClassName(dialogOverlayVariants(), className)}
       data-slot="dialog-overlay"
       {...props}
     />
@@ -70,7 +71,7 @@ function DialogContent({
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Popup
-        className={cn(dialogContentVariants(), className)}
+        className={mergeClassName(dialogContentVariants(), className)}
         data-slot="dialog-content"
         {...props}
       >
@@ -135,7 +136,7 @@ function DialogFooter({
 function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
-      className={cn(dialogTitleVariants(), className)}
+      className={mergeClassName(dialogTitleVariants(), className)}
       data-slot="dialog-title"
       {...props}
     />
@@ -148,7 +149,7 @@ function DialogDescription({
 }: DialogPrimitive.Description.Props) {
   return (
     <DialogPrimitive.Description
-      className={cn(dialogDescriptionVariants(), className)}
+      className={mergeClassName(dialogDescriptionVariants(), className)}
       data-slot="dialog-description"
       {...props}
     />

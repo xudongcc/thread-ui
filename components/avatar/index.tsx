@@ -3,6 +3,7 @@
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 import { cva } from "class-variance-authority";
 import type * as React from "react";
+import { mergeClassName } from "@/components/thread-ui/common";
 import { cn } from "@/lib/utils";
 
 const avatarVariants = cva(
@@ -33,7 +34,7 @@ function Avatar({
 }) {
   return (
     <AvatarPrimitive.Root
-      className={cn(avatarVariants(), className)}
+      className={mergeClassName(avatarVariants(), className)}
       data-size={size}
       data-slot="avatar"
       {...props}
@@ -44,7 +45,7 @@ function Avatar({
 function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
   return (
     <AvatarPrimitive.Image
-      className={cn(avatarImageVariants(), className)}
+      className={mergeClassName(avatarImageVariants(), className)}
       data-slot="avatar-image"
       {...props}
     />
@@ -57,7 +58,7 @@ function AvatarFallback({
 }: AvatarPrimitive.Fallback.Props) {
   return (
     <AvatarPrimitive.Fallback
-      className={cn(avatarFallbackVariants(), className)}
+      className={mergeClassName(avatarFallbackVariants(), className)}
       data-slot="avatar-fallback"
       {...props}
     />

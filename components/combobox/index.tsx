@@ -5,6 +5,7 @@ import * as React from "react";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
 import { cva } from "class-variance-authority";
+import { mergeClassName } from "@/components/thread-ui/common";
 import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/thread-ui/button";
@@ -66,7 +67,7 @@ function ComboboxTrigger({
 }: ComboboxPrimitive.Trigger.Props) {
   return (
     <ComboboxPrimitive.Trigger
-      className={cn(comboboxTriggerVariants(), className)}
+      className={mergeClassName(comboboxTriggerVariants(), className)}
       data-slot="combobox-trigger"
       {...props}
     >
@@ -81,7 +82,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   return (
     <ComboboxPrimitive.Clear
       aria-label={t("primitives.clearSelection", "Clear selection")}
-      className={cn(className)}
+      className={className}
       data-slot="combobox-clear"
       render={<InputGroupButton size="icon-xs" variant="ghost" />}
       {...props}
@@ -104,8 +105,14 @@ function ComboboxInput({
 }) {
   const { t } = useTranslation("thread-ui");
   return (
-    <InputGroup className={cn(comboboxInputVariants(), className)}>
+    <InputGroup
+      className={cn(
+        comboboxInputVariants(),
+        typeof className === "string" ? className : undefined,
+      )}
+    >
       <ComboboxPrimitive.Input
+        className={typeof className === "function" ? className : undefined}
         render={<InputGroupInput disabled={disabled} />}
         {...props}
       />
@@ -152,7 +159,7 @@ function ComboboxContent({
         sideOffset={sideOffset}
       >
         <ComboboxPrimitive.Popup
-          className={cn(comboboxContentVariants(), className)}
+          className={mergeClassName(comboboxContentVariants(), className)}
           data-chips={!!anchor}
           data-slot="combobox-content"
           {...props}
@@ -165,7 +172,7 @@ function ComboboxContent({
 function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   return (
     <ComboboxPrimitive.List
-      className={cn(comboboxListVariants(), className)}
+      className={mergeClassName(comboboxListVariants(), className)}
       data-slot="combobox-list"
       {...props}
     />
@@ -179,7 +186,7 @@ function ComboboxItem({
 }: ComboboxPrimitive.Item.Props) {
   return (
     <ComboboxPrimitive.Item
-      className={cn(comboboxItemVariants(), className)}
+      className={mergeClassName(comboboxItemVariants(), className)}
       data-slot="combobox-item"
       {...props}
     >
@@ -196,7 +203,7 @@ function ComboboxItem({
 function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
   return (
     <ComboboxPrimitive.Group
-      className={cn(className)}
+      className={className}
       data-slot="combobox-group"
       {...props}
     />
@@ -209,7 +216,7 @@ function ComboboxLabel({
 }: ComboboxPrimitive.GroupLabel.Props) {
   return (
     <ComboboxPrimitive.GroupLabel
-      className={cn(comboboxLabelVariants(), className)}
+      className={mergeClassName(comboboxLabelVariants(), className)}
       data-slot="combobox-label"
       {...props}
     />
@@ -225,7 +232,7 @@ function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
 function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   return (
     <ComboboxPrimitive.Empty
-      className={cn(comboboxEmptyVariants(), className)}
+      className={mergeClassName(comboboxEmptyVariants(), className)}
       data-slot="combobox-empty"
       {...props}
     />
@@ -238,7 +245,7 @@ function ComboboxSeparator({
 }: ComboboxPrimitive.Separator.Props) {
   return (
     <ComboboxPrimitive.Separator
-      className={cn(comboboxSeparatorVariants(), className)}
+      className={mergeClassName(comboboxSeparatorVariants(), className)}
       data-slot="combobox-separator"
       {...props}
     />
@@ -252,7 +259,7 @@ function ComboboxChips({
   ComboboxPrimitive.Chips.Props) {
   return (
     <ComboboxPrimitive.Chips
-      className={cn(comboboxChipsVariants(), className)}
+      className={mergeClassName(comboboxChipsVariants(), className)}
       data-slot="combobox-chips"
       {...props}
     />
@@ -263,19 +270,32 @@ function ComboboxChip({
   className,
   children,
   showRemove = true,
+  removeLabel,
   ...props
 }: ComboboxPrimitive.Chip.Props & {
   showRemove?: boolean;
+  removeLabel?: string;
 }) {
+  const { t } = useTranslation("thread-ui");
+  const label =
+    removeLabel ??
+    (typeof children === "string" || typeof children === "number"
+      ? t("primitives.removeItem", {
+          defaultValue: "Remove {{item}}",
+          item: children,
+          interpolation: { escapeValue: false },
+        })
+      : t("primitives.removeSelection", "Remove selection"));
   return (
     <ComboboxPrimitive.Chip
-      className={cn(comboboxChipVariants(), className)}
+      className={mergeClassName(comboboxChipVariants(), className)}
       data-slot="combobox-chip"
       {...props}
     >
       {children}
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
+          aria-label={label}
           className={removeChipVariants()}
           data-slot="combobox-chip-remove"
           render={<Button size="icon-xs" variant="ghost" />}
@@ -293,7 +313,7 @@ function ComboboxChipsInput({
 }: ComboboxPrimitive.Input.Props) {
   return (
     <ComboboxPrimitive.Input
-      className={cn(comboboxChipsInputVariants(), className)}
+      className={mergeClassName(comboboxChipsInputVariants(), className)}
       data-slot="combobox-chip-input"
       {...props}
     />

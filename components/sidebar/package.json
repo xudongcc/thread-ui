@@ -6,6 +6,7 @@
   "dependencies": {
     "@base-ui/react": "^1.8.0",
     "@repo/button": "workspace:*",
+    "@repo/common": "workspace:*",
     "@repo/input": "workspace:*",
     "@repo/locales": "workspace:*",
     "@repo/separator": "workspace:*",

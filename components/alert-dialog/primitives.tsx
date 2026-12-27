@@ -3,6 +3,7 @@
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
 import { cva } from "class-variance-authority";
 import type * as React from "react";
+import { mergeClassName } from "@/components/thread-ui/common";
 import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/thread-ui/button";
@@ -51,7 +52,7 @@ function AlertDialogOverlay({
 }: AlertDialogPrimitive.Backdrop.Props) {
   return (
     <AlertDialogPrimitive.Backdrop
-      className={cn(alertDialogOverlayVariants(), className)}
+      className={mergeClassName(alertDialogOverlayVariants(), className)}
       data-slot="alert-dialog-overlay"
       {...props}
     />
@@ -69,7 +70,7 @@ function AlertDialogContent({
     <AlertDialogPortal>
       <AlertDialogOverlay />
       <AlertDialogPrimitive.Popup
-        className={cn(alertDialogContentVariants(), className)}
+        className={mergeClassName(alertDialogContentVariants(), className)}
         data-size={size}
         data-slot="alert-dialog-content"
         {...props}
@@ -123,7 +124,7 @@ function AlertDialogTitle({
 }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
   return (
     <AlertDialogPrimitive.Title
-      className={cn(alertDialogTitleVariants(), className)}
+      className={mergeClassName(alertDialogTitleVariants(), className)}
       data-slot="alert-dialog-title"
       {...props}
     />
@@ -136,7 +137,7 @@ function AlertDialogDescription({
 }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
   return (
     <AlertDialogPrimitive.Description
-      className={cn(alertDialogDescriptionVariants(), className)}
+      className={mergeClassName(alertDialogDescriptionVariants(), className)}
       data-slot="alert-dialog-description"
       {...props}
     />
@@ -148,11 +149,7 @@ function AlertDialogAction({
   ...props
 }: React.ComponentProps<typeof Button>) {
   return (
-    <Button
-      className={cn(className)}
-      data-slot="alert-dialog-action"
-      {...props}
-    />
+    <Button className={className} data-slot="alert-dialog-action" {...props} />
   );
 }
 
@@ -165,7 +162,7 @@ function AlertDialogCancel({
   Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
   return (
     <AlertDialogPrimitive.Close
-      className={cn(className)}
+      className={className}
       data-slot="alert-dialog-cancel"
       render={<Button size={size} variant={variant} />}
       {...props}

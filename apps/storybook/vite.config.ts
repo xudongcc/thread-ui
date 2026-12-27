@@ -17,6 +17,7 @@ export default defineConfig({
       "@repo/radio-group > @base-ui/react/radio",
       "@repo/radio-group > @base-ui/react/radio-group",
       "@repo/tooltip > @base-ui/react/tooltip",
+      "@repo/switch > @base-ui/react/switch",
       "@repo/data-filter > lodash-es",
       "@repo/data-table > @tanstack/react-table",
       "@repo/code-block > @radix-ui/react-use-controllable-state",

@@ -2,7 +2,7 @@
 
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 import { cva } from "class-variance-authority";
-import { cn } from "@/lib/utils";
+import { mergeClassName } from "@/components/thread-ui/common";
 
 const scrollAreaVariants = cva("relative");
 const scrollAreaViewportVariants = cva(
@@ -20,7 +20,7 @@ function ScrollArea({
 }: ScrollAreaPrimitive.Root.Props) {
   return (
     <ScrollAreaPrimitive.Root
-      className={cn(scrollAreaVariants(), className)}
+      className={mergeClassName(scrollAreaVariants(), className)}
       data-slot="scroll-area"
       {...props}
     >
@@ -43,7 +43,7 @@ function ScrollBar({
 }: ScrollAreaPrimitive.Scrollbar.Props) {
   return (
     <ScrollAreaPrimitive.Scrollbar
-      className={cn(scrollBarVariants(), className)}
+      className={mergeClassName(scrollBarVariants(), className)}
       data-orientation={orientation}
       data-slot="scroll-area-scrollbar"
       orientation={orientation}

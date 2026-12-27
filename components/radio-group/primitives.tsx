@@ -3,7 +3,7 @@
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import { cva } from "class-variance-authority";
-import { cn } from "@/lib/utils";
+import { mergeClassName } from "@/components/thread-ui/common";
 
 const radioGroupVariants = cva("grid w-full gap-3");
 const radioGroupItemVariants = cva(
@@ -19,7 +19,7 @@ const radioGroupItemLabelVariants = cva(
 function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   return (
     <RadioGroupPrimitive
-      className={cn(radioGroupVariants(), className)}
+      className={mergeClassName(radioGroupVariants(), className)}
       data-slot="radio-group"
       {...props}
     />
@@ -29,7 +29,7 @@ function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
 function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
   return (
     <RadioPrimitive.Root
-      className={cn(radioGroupItemVariants(), className)}
+      className={mergeClassName(radioGroupItemVariants(), className)}
       data-slot="radio-group-item"
       {...props}
     >

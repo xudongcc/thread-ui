@@ -6,6 +6,7 @@
   "dependencies": {
     "@repo/avatar": "workspace:*",
     "@repo/button": "workspace:*",
+    "@repo/common": "workspace:*",
     "@repo/dropdown-menu": "workspace:*",
     "@repo/locales": "workspace:*",
     "@repo/spinner": "workspace:*",

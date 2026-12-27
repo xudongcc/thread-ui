@@ -3,6 +3,7 @@
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { cva } from "class-variance-authority";
+import { mergeClassName } from "@/components/thread-ui/common";
 import { cn } from "@/lib/utils";
 
 const accordionVariants = cva(
@@ -29,7 +30,7 @@ const accordionContentVariants = cva(
 function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
   return (
     <AccordionPrimitive.Root
-      className={cn(accordionVariants(), className)}
+      className={mergeClassName(accordionVariants(), className)}
       data-slot="accordion"
       {...props}
     />
@@ -39,7 +40,7 @@ function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
 function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
   return (
     <AccordionPrimitive.Item
-      className={cn(accordionItemVariants(), className)}
+      className={mergeClassName(accordionItemVariants(), className)}
       data-slot="accordion-item"
       {...props}
     />
@@ -54,7 +55,7 @@ function AccordionTrigger({
   return (
     <AccordionPrimitive.Header className={accordionTriggerHeaderVariants()}>
       <AccordionPrimitive.Trigger
-        className={cn(accordionTriggerVariants(), className)}
+        className={mergeClassName(accordionTriggerVariants(), className)}
         data-slot="accordion-trigger"
         {...props}
       >
@@ -79,11 +80,19 @@ function AccordionContent({
 }: AccordionPrimitive.Panel.Props) {
   return (
     <AccordionPrimitive.Panel
-      className={accordionContentPanelVariants()}
       data-slot="accordion-content"
+      className={mergeClassName(
+        accordionContentPanelVariants(),
+        typeof className === "function" ? className : undefined,
+      )}
       {...props}
     >
-      <div className={cn(accordionContentVariants(), className)}>
+      <div
+        className={cn(
+          accordionContentVariants(),
+          typeof className === "string" ? className : undefined,
+        )}
+      >
         {children}
       </div>
     </AccordionPrimitive.Panel>

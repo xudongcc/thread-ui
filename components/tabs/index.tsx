@@ -3,7 +3,7 @@
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { cva } from "class-variance-authority";
 import type { VariantProps } from "class-variance-authority";
-import { cn } from "@/lib/utils";
+import { mergeClassName } from "@/components/thread-ui/common";
 
 const tabsVariants = cva("group/tabs flex gap-2 data-horizontal:flex-col");
 const tabsTriggerVariants = cva(
@@ -18,7 +18,7 @@ function Tabs({
 }: TabsPrimitive.Root.Props) {
   return (
     <TabsPrimitive.Root
-      className={cn(tabsVariants(), className)}
+      className={mergeClassName(tabsVariants(), className)}
       data-orientation={orientation}
       data-slot="tabs"
       {...props}
@@ -48,7 +48,7 @@ function TabsList({
 }: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
   return (
     <TabsPrimitive.List
-      className={cn(tabsListVariants({ variant }), className)}
+      className={mergeClassName(tabsListVariants({ variant }), className)}
       data-slot="tabs-list"
       data-variant={variant}
       {...props}
@@ -59,7 +59,7 @@ function TabsList({
 function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
   return (
     <TabsPrimitive.Tab
-      className={cn(tabsTriggerVariants(), className)}
+      className={mergeClassName(tabsTriggerVariants(), className)}
       data-slot="tabs-trigger"
       {...props}
     />
@@ -69,7 +69,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
 function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel
-      className={cn(tabsContentVariants(), className)}
+      className={mergeClassName(tabsContentVariants(), className)}
       data-slot="tabs-content"
       {...props}
     />

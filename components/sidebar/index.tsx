@@ -7,6 +7,7 @@ import { cva } from "class-variance-authority";
 import { PanelLeftIcon } from "lucide-react";
 import { SidebarProvider, useSidebar } from "./provider";
 import type * as React from "react";
+import { mergeClassName } from "@/components/thread-ui/common";
 import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/thread-ui/button";
@@ -114,9 +115,10 @@ function Sidebar({
 
   if (isMobile) {
     return (
-      <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
+      <Sheet open={openMobile} onOpenChange={setOpenMobile}>
         <SheetContent
-          className={sidebarSheetContentVariants()}
+          {...props}
+          className={cn(sidebarSheetContentVariants(), className)}
           data-mobile="true"
           data-sidebar="sidebar"
           data-slot="sidebar"
@@ -125,11 +127,14 @@ function Sidebar({
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
+              ...props.style,
             } as React.CSSProperties
           }
         >
           <SheetHeader className={visuallyHiddenVariants()}>
-            <SheetTitle>{t("primitives.sidebar", "Sidebar")}</SheetTitle>
+            <SheetTitle>
+              {props["aria-label"] ?? t("primitives.sidebar", "Sidebar")}
+            </SheetTitle>
             <SheetDescription>
               {t(
                 "primitives.sidebarDescription",
@@ -188,7 +193,7 @@ function SidebarTrigger({
 
   return (
     <Button
-      className={cn(className)}
+      className={className}
       data-sidebar="trigger"
       data-slot="sidebar-trigger"
       size="icon-sm"
@@ -277,7 +282,7 @@ function SidebarSeparator({
 }: React.ComponentProps<typeof Separator>) {
   return (
     <Separator
-      className={cn(sidebarSeparatorVariants(), className)}
+      className={mergeClassName(sidebarSeparatorVariants(), className)}
       data-sidebar="separator"
       data-slot="sidebar-separator"
       {...props}

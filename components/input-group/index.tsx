@@ -3,6 +3,7 @@
 import { cva } from "class-variance-authority";
 import type { VariantProps } from "class-variance-authority";
 import type * as React from "react";
+import { mergeClassName } from "@/components/thread-ui/common";
 import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/thread-ui/button";
@@ -105,7 +106,7 @@ function InputGroupButton({
   }) {
   return (
     <Button
-      className={cn(inputGroupButtonVariants({ size }), className)}
+      className={mergeClassName(inputGroupButtonVariants({ size }), className)}
       data-size={size}
       type={type}
       variant={variant}

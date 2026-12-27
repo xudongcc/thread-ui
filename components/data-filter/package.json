@@ -8,6 +8,7 @@
     "@repo/button": "workspace:*",
     "@repo/calendar": "workspace:*",
     "@repo/combobox": "workspace:*",
+    "@repo/common": "workspace:*",
     "@repo/dropdown-menu": "workspace:*",
     "@repo/input": "workspace:*",
     "@repo/input-group": "workspace:*",

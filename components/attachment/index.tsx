@@ -157,7 +157,7 @@ function AttachmentAction({
 }: React.ComponentProps<typeof Button>) {
   return (
     <Button
-      className={cn(className)}
+      className={className}
       data-slot="attachment-action"
       size={size}
       variant={variant ?? "ghost"}

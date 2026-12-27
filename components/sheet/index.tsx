@@ -5,6 +5,7 @@ import { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
 import { XIcon } from "lucide-react";
 import { cva } from "class-variance-authority";
 import type * as React from "react";
+import { mergeClassName } from "@/components/thread-ui/common";
 import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/thread-ui/button";
@@ -43,7 +44,7 @@ function SheetPortal({ ...props }: SheetPrimitive.Portal.Props) {
 function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
   return (
     <SheetPrimitive.Backdrop
-      className={cn(sheetOverlayVariants(), className)}
+      className={mergeClassName(sheetOverlayVariants(), className)}
       data-slot="sheet-overlay"
       {...props}
     />
@@ -65,7 +66,7 @@ function SheetContent({
     <SheetPortal>
       <SheetOverlay />
       <SheetPrimitive.Popup
-        className={cn(sheetContentVariants(), className)}
+        className={mergeClassName(sheetContentVariants(), className)}
         data-side={side}
         data-slot="sheet-content"
         {...props}
@@ -116,7 +117,7 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
 function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
   return (
     <SheetPrimitive.Title
-      className={cn(sheetTitleVariants(), className)}
+      className={mergeClassName(sheetTitleVariants(), className)}
       data-slot="sheet-title"
       {...props}
     />
@@ -129,7 +130,7 @@ function SheetDescription({
 }: SheetPrimitive.Description.Props) {
   return (
     <SheetPrimitive.Description
-      className={cn(sheetDescriptionVariants(), className)}
+      className={mergeClassName(sheetDescriptionVariants(), className)}
       data-slot="sheet-description"
       {...props}
     />

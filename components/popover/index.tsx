@@ -3,6 +3,7 @@
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { cva } from "class-variance-authority";
 import type * as React from "react";
+import { mergeClassName } from "@/components/thread-ui/common";
 import { cn } from "@/lib/utils";
 
 const popoverContentPositionerVariants = cva("isolate z-50");
@@ -43,7 +44,7 @@ function PopoverContent({
         sideOffset={sideOffset}
       >
         <PopoverPrimitive.Popup
-          className={cn(popoverContentVariants(), className)}
+          className={mergeClassName(popoverContentVariants(), className)}
           data-slot="popover-content"
           {...props}
         />
@@ -65,7 +66,7 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
 function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
   return (
     <PopoverPrimitive.Title
-      className={cn(popoverTitleVariants(), className)}
+      className={mergeClassName(popoverTitleVariants(), className)}
       data-slot="popover-title"
       {...props}
     />
@@ -78,7 +79,7 @@ function PopoverDescription({
 }: PopoverPrimitive.Description.Props) {
   return (
     <PopoverPrimitive.Description
-      className={cn(popoverDescriptionVariants(), className)}
+      className={mergeClassName(popoverDescriptionVariants(), className)}
       data-slot="popover-description"
       {...props}
     />

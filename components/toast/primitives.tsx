@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { cva } from "class-variance-authority";
 import type * as React from "react";
-import { cn } from "@/lib/utils";
+import { mergeClassName } from "@/components/thread-ui/common";
 
 import { Button } from "@/components/thread-ui/button";
 
@@ -51,7 +51,7 @@ function ToastPortal({ ...props }: ToastPrimitive.Portal.Props) {
 function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
   return (
     <ToastPrimitive.Viewport
-      className={cn(toastViewportVariants(), className)}
+      className={mergeClassName(toastViewportVariants(), className)}
       data-slot="toast-viewport"
       {...props}
     />
@@ -61,7 +61,7 @@ function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
 function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
   return (
     <ToastPrimitive.Root
-      className={cn(toastVariants(), className)}
+      className={mergeClassName(toastVariants(), className)}
       data-slot="toast"
       {...props}
     />
@@ -71,7 +71,7 @@ function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
 function ToastContent({ className, ...props }: ToastPrimitive.Content.Props) {
   return (
     <ToastPrimitive.Content
-      className={cn(toastContentVariants(), className)}
+      className={mergeClassName(toastContentVariants(), className)}
       data-slot="toast-content"
       {...props}
     />
@@ -81,7 +81,7 @@ function ToastContent({ className, ...props }: ToastPrimitive.Content.Props) {
 function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props) {
   return (
     <ToastPrimitive.Title
-      className={cn(toastTitleVariants(), className)}
+      className={mergeClassName(toastTitleVariants(), className)}
       data-slot="toast-title"
       {...props}
     />
@@ -94,7 +94,7 @@ function ToastDescription({
 }: ToastPrimitive.Description.Props) {
   return (
     <ToastPrimitive.Description
-      className={cn(toastDescriptionVariants(), className)}
+      className={mergeClassName(toastDescriptionVariants(), className)}
       data-slot="toast-description"
       {...props}
     />
@@ -108,7 +108,7 @@ function ToastAction({
 }: ToastPrimitive.Action.Props) {
   return (
     <ToastPrimitive.Action
-      className={cn(toastActionVariants(), className)}
+      className={mergeClassName(toastActionVariants(), className)}
       data-slot="toast-action"
       render={render}
       {...props}
@@ -126,7 +126,7 @@ function ToastClose({
   return (
     <ToastPrimitive.Close
       aria-label={t("primitives.closeToast", "Close toast")}
-      className={cn(toastCloseVariants(), className)}
+      className={mergeClassName(toastCloseVariants(), className)}
       data-slot="toast-close"
       render={render}
       {...props}

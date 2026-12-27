@@ -2,7 +2,7 @@
 
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import { cva } from "class-variance-authority";
-import { cn } from "@/lib/utils";
+import { mergeClassName } from "@/components/thread-ui/common";
 
 const tooltipContentPositionerVariants = cva("isolate z-50");
 const tooltipContentVariants = cva(
@@ -56,7 +56,7 @@ function TooltipContent({
         sideOffset={sideOffset}
       >
         <TooltipPrimitive.Popup
-          className={cn(tooltipContentVariants(), className)}
+          className={mergeClassName(tooltipContentVariants(), className)}
           data-slot="tooltip-content"
           {...props}
         >

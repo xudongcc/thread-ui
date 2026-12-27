@@ -21,6 +21,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/thread-ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/thread-ui/avatar";
+import { mergeClassName } from "@/components/thread-ui/common";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -264,7 +265,7 @@ function AccountMenuContent({
       side={isMobile ? "top" : "right"}
       sideOffset={8}
       {...props}
-      className={cn(
+      className={mergeClassName(
         "w-72 max-w-[calc(100vw-2rem)] overflow-x-hidden overflow-y-auto overscroll-contain",
         className,
       )}
@@ -342,7 +343,7 @@ function WorkspaceItem({
       {...props}
       disabled={workspace.disabled || disabled}
       value={workspace.id}
-      className={cn(
+      className={mergeClassName(
         "focus:[&_[data-slot=workspace-icon]]:text-primary-foreground focus:[&_[data-slot=workspace-icon]_*]:text-primary-foreground min-h-12 gap-2",
         className,
       )}

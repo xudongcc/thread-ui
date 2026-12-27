@@ -5,7 +5,7 @@ import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import type { VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { mergeClassName } from "@/components/thread-ui/common";
 
 const groupVariants = cva("scroll-my-1.5 p-1");
 const valueVariants = cva("flex flex-1 text-left");
@@ -45,7 +45,7 @@ const SelectRoot = SelectPrimitive.Root;
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
     <SelectPrimitive.Group
-      className={cn(groupVariants(), className)}
+      className={mergeClassName(groupVariants(), className)}
       data-slot="select-group"
       {...props}
     />
@@ -55,7 +55,7 @@ function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
 function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
-      className={cn(valueVariants(), className)}
+      className={mergeClassName(valueVariants(), className)}
       data-slot="select-value"
       {...props}
     />
@@ -70,9 +70,12 @@ function SelectTrigger({
 }: SelectPrimitive.Trigger.Props & VariantProps<typeof triggerVariants>) {
   return (
     <SelectPrimitive.Trigger
-      className={cn(triggerVariants({ size: size ?? "default" }), className)}
       data-size={size ?? "default"}
       data-slot="select-trigger"
+      className={mergeClassName(
+        triggerVariants({ size: size ?? "default" }),
+        className,
+      )}
       {...props}
     >
       {children}
@@ -108,7 +111,7 @@ function SelectContent({
         sideOffset={sideOffset}
       >
         <SelectPrimitive.Popup
-          className={cn(popupVariants(), className)}
+          className={mergeClassName(popupVariants(), className)}
           data-align-trigger={alignItemWithTrigger}
           data-slot="select-content"
           {...props}
@@ -130,7 +133,7 @@ function SelectLabel({
 }: SelectPrimitive.GroupLabel.Props) {
   return (
     <SelectPrimitive.GroupLabel
-      className={cn(labelVariants(), className)}
+      className={mergeClassName(labelVariants(), className)}
       data-slot="select-label"
       {...props}
     />
@@ -144,7 +147,7 @@ function SelectItem({
 }: SelectPrimitive.Item.Props) {
   return (
     <SelectPrimitive.Item
-      className={cn(optionVariants(), className)}
+      className={mergeClassName(optionVariants(), className)}
       data-slot="select-item"
       {...props}
     >
@@ -166,7 +169,7 @@ function SelectSeparator({
 }: SelectPrimitive.Separator.Props) {
   return (
     <SelectPrimitive.Separator
-      className={cn(separatorVariants(), className)}
+      className={mergeClassName(separatorVariants(), className)}
       data-slot="select-separator"
       {...props}
     />
@@ -179,7 +182,7 @@ function SelectScrollUpButton({
 }: ComponentProps<typeof SelectPrimitive.ScrollUpArrow>) {
   return (
     <SelectPrimitive.ScrollUpArrow
-      className={cn(scrollVariants({ side: "top" }), className)}
+      className={mergeClassName(scrollVariants({ side: "top" }), className)}
       data-slot="select-scroll-up-button"
       {...props}
     >
@@ -194,7 +197,7 @@ function SelectScrollDownButton({
 }: ComponentProps<typeof SelectPrimitive.ScrollDownArrow>) {
   return (
     <SelectPrimitive.ScrollDownArrow
-      className={cn(scrollVariants({ side: "bottom" }), className)}
+      className={mergeClassName(scrollVariants({ side: "bottom" }), className)}
       data-slot="select-scroll-down-button"
       {...props}
     >

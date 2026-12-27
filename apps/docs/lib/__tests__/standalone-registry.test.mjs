@@ -18,7 +18,9 @@ async function getItem(name) {
 
 test("Button installs with Base UI and CVA without shadcn components", async () => {
   const button = await getItem("button");
-  assert.deepEqual(button.registryDependencies, []);
+  assert.deepEqual(button.registryDependencies, [
+    "https://thread-ui.vercel.app/r/common.json",
+  ]);
   for (const dependency of [
     "@base-ui/react",
     "class-variance-authority",
@@ -44,10 +46,10 @@ test("Card installs independently of shadcn Card and Page Layout", async () => {
 test("List and Select install a complete Thread UI dependency tree without shadcn components", async () => {
   const graph = {
     list: ["select"],
-    select: ["field"],
+    select: ["common", "field"],
     field: ["label", "separator"],
     label: [],
-    separator: [],
+    separator: ["common"],
   };
   for (const [name, dependencies] of Object.entries(graph)) {
     const item = await getItem(name);

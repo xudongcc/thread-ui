@@ -4,6 +4,7 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { CheckIcon, ChevronRightIcon } from "lucide-react";
 import { cva } from "class-variance-authority";
 import type * as React from "react";
+import { mergeClassName } from "@/components/thread-ui/common";
 import { cn } from "@/lib/utils";
 
 const dropdownMenuContentPositionerVariants = cva("isolate z-50 outline-none");
@@ -68,7 +69,7 @@ function DropdownMenuContent({
         sideOffset={sideOffset}
       >
         <MenuPrimitive.Popup
-          className={cn(dropdownMenuContentVariants(), className)}
+          className={mergeClassName(dropdownMenuContentVariants(), className)}
           data-slot="dropdown-menu-content"
           {...props}
         />
@@ -90,7 +91,7 @@ function DropdownMenuLabel({
 }) {
   return (
     <MenuPrimitive.GroupLabel
-      className={cn(dropdownMenuLabelVariants(), className)}
+      className={mergeClassName(dropdownMenuLabelVariants(), className)}
       data-inset={inset}
       data-slot="dropdown-menu-label"
       {...props}
@@ -109,7 +110,7 @@ function DropdownMenuItem({
 }) {
   return (
     <MenuPrimitive.Item
-      className={cn(dropdownMenuItemVariants(), className)}
+      className={mergeClassName(dropdownMenuItemVariants(), className)}
       data-inset={inset}
       data-slot="dropdown-menu-item"
       data-variant={variant}
@@ -132,7 +133,7 @@ function DropdownMenuSubTrigger({
 }) {
   return (
     <MenuPrimitive.SubmenuTrigger
-      className={cn(dropdownMenuSubTriggerVariants(), className)}
+      className={mergeClassName(dropdownMenuSubTriggerVariants(), className)}
       data-inset={inset}
       data-slot="dropdown-menu-sub-trigger"
       {...props}
@@ -157,7 +158,7 @@ function DropdownMenuSubContent({
     <DropdownMenuContent
       align={align}
       alignOffset={alignOffset}
-      className={cn(dropdownMenuSubContentVariants(), className)}
+      className={mergeClassName(dropdownMenuSubContentVariants(), className)}
       data-slot="dropdown-menu-sub-content"
       side={side}
       sideOffset={sideOffset}
@@ -178,7 +179,7 @@ function DropdownMenuCheckboxItem({
   return (
     <MenuPrimitive.CheckboxItem
       checked={checked}
-      className={cn(dropdownMenuCheckboxItemVariants(), className)}
+      className={mergeClassName(dropdownMenuCheckboxItemVariants(), className)}
       data-inset={inset}
       data-slot="dropdown-menu-checkbox-item"
       {...props}
@@ -215,7 +216,7 @@ function DropdownMenuRadioItem({
 }) {
   return (
     <MenuPrimitive.RadioItem
-      className={cn(dropdownMenuCheckboxItemVariants(), className)}
+      className={mergeClassName(dropdownMenuCheckboxItemVariants(), className)}
       data-inset={inset}
       data-slot="dropdown-menu-radio-item"
       {...props}
@@ -239,7 +240,7 @@ function DropdownMenuSeparator({
 }: MenuPrimitive.Separator.Props) {
   return (
     <MenuPrimitive.Separator
-      className={cn(dropdownMenuSeparatorVariants(), className)}
+      className={mergeClassName(dropdownMenuSeparatorVariants(), className)}
       data-slot="dropdown-menu-separator"
       {...props}
     />

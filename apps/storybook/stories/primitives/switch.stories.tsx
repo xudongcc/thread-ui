@@ -30,7 +30,9 @@ export const Default: StoryObj = {
     const input = canvas.getByRole("switch", { name: "Email updates" });
     await userEvent.click(input);
     await expect(input).toBeChecked();
+    await expect(input).toHaveClass("ring-2");
     await userEvent.keyboard(" ");
     await expect(input).not.toBeChecked();
+    await expect(input).not.toHaveClass("ring-2");
   }),
 };

@@ -16,7 +16,7 @@ const meta = {
         component: registryDocs(
           "combobox",
           "Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList",
-          "Filter a collection by typing. Pass the source array to items and render the filtered items inside the list.",
+          "Filter a collection by typing. Pass the source array to items and render the filtered items inside the list. With multiple selections, ComboboxChip names its remove button from text children. Pass removeLabel for rich content.",
         ),
       },
     },

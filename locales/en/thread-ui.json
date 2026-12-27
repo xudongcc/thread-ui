@@ -284,6 +284,8 @@
     "sidebar": "Sidebar",
     "sidebarDescription": "Displays the mobile sidebar.",
     "toggleOptions": "Toggle options",
+    "removeItem": "Remove {{item}}",
+    "removeSelection": "Remove selection",
     "clearSelection": "Clear selection"
   }
 }

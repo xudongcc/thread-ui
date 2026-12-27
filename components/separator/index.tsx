@@ -2,7 +2,7 @@
 
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator";
 import { cva } from "class-variance-authority";
-import { cn } from "@/lib/utils";
+import { mergeClassName } from "@/components/thread-ui/common";
 
 const separatorVariants = cva("shrink-0 bg-border", {
   variants: {
@@ -18,7 +18,7 @@ function Separator({
 }: SeparatorPrimitive.Props) {
   return (
     <SeparatorPrimitive
-      className={cn(separatorVariants({ orientation }), className)}
+      className={mergeClassName(separatorVariants({ orientation }), className)}
       data-slot="separator"
       orientation={orientation}
       {...props}

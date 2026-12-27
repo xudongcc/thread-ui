@@ -5,6 +5,7 @@
   "private": true,
   "dependencies": {
     "@repo/button": "workspace:*",
+    "@repo/common": "workspace:*",
     "@repo/input": "workspace:*",
     "@repo/textarea": "workspace:*",
     "class-variance-authority": "^0.7.1",

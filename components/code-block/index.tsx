@@ -95,6 +95,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/thread-ui/select";
+import { mergeClassName } from "@/components/thread-ui/common";
 import { cn } from "@/lib/utils";
 
 export type { BundledLanguage } from "shiki";
@@ -440,7 +441,7 @@ export const CodeBlockSelectTrigger = ({
       aria-label={
         ariaLabel ?? t("codeBlock.selectLanguage", "Select code language")
       }
-      className={cn(
+      className={mergeClassName(
         "text-muted-foreground w-fit border-none text-xs shadow-none",
         className,
       )}
@@ -477,7 +478,7 @@ export const CodeBlockSelectItem = ({
   className,
   ...props
 }: CodeBlockSelectItemProps) => (
-  <SelectItem className={cn("text-sm", className)} {...props} />
+  <SelectItem className={mergeClassName("text-sm", className)} {...props} />
 );
 
 export type CodeBlockCopyButtonProps = Omit<
@@ -525,7 +526,7 @@ export const CodeBlockCopyButton = ({
   return (
     <Button
       {...props}
-      className={cn("shrink-0", className)}
+      className={mergeClassName("shrink-0", className)}
       size="icon"
       variant="ghost"
       aria-label={

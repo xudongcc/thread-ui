@@ -1,6 +1,6 @@
 {
   "name": "@repo/common",
-  "description": "Shared types for Thread UI components.",
+  "description": "Shared types and class name utilities for Thread UI components.",
   "version": "0.0.0",
   "private": true,
   "devDependencies": {
