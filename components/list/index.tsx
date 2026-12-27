@@ -1,0 +1,255 @@
+"use client";
+
+import { Select } from "@base-ui/react/select";
+import { useRender } from "@base-ui/react/use-render";
+import { cva } from "class-variance-authority";
+import {
+  Check,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  ChevronsUpDown,
+} from "lucide-react";
+import { useId } from "react";
+import type { ComponentProps, Key, ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+const listVariants = cva("flex w-full flex-col");
+const rowVariants = cva("group/row not-last-of-type:border-b");
+const itemVariants = cva(
+  "flex w-full flex-wrap items-center gap-3 py-3 text-sm transition-colors outline-none group-first/row:pt-1 group-last-of-type/row:pb-1 focus-visible:ring-2 focus-visible:ring-ring [&:is(a,button)]:hover:bg-muted/50",
+);
+const bodyVariants = cva("flex min-w-24 flex-1 items-center gap-3");
+const mediaVariants = cva(
+  "bg-muted/50 text-muted-foreground flex size-7 shrink-0 items-center justify-center rounded-lg [&_svg]:size-4",
+);
+const contentVariants = cva("flex min-w-0 flex-1 flex-col gap-1");
+const titleVariants = cva("truncate text-sm leading-snug font-medium");
+const secondaryText =
+  "text-[color:color-mix(in_oklch,var(--muted-foreground),var(--foreground)_10%)]";
+const descriptionVariants = cva([
+  secondaryText,
+  "line-clamp-2 text-xs leading-relaxed text-balance wrap-anywhere",
+]);
+const actionsVariants = cva(
+  "ms-auto flex max-w-full min-w-0 items-center gap-2",
+);
+const valueVariants = cva([
+  secondaryText,
+  "min-w-0 text-end text-sm wrap-anywhere",
+]);
+const arrowVariants = cva(
+  "text-muted-foreground size-4 shrink-0 rtl:rotate-180",
+);
+
+export type ListItemProps = {
+  render?: useRender.ComponentProps<"div">["render"];
+  icon?: ReactNode;
+  children: ReactNode;
+  description?: ReactNode;
+  actions?: ReactNode;
+};
+
+export type ListItemData = Omit<ListItemProps, "children"> & {
+  id: Key;
+  title: ReactNode;
+};
+
+export type ListProps = Omit<ComponentProps<"div">, "children"> &
+  (
+    | { items: ReadonlyArray<ListItemData>; children?: never }
+    | { items?: never; children: ReactNode }
+  );
+
+export function List({ items, children, className, ...props }: ListProps) {
+  return (
+    <div
+      data-slot="item-group"
+      role="list"
+      {...props}
+      className={cn(listVariants(), className)}
+    >
+      {items
+        ? items.map(({ id, title, ...item }) => (
+            <ListItem key={id} {...item}>
+              {title}
+            </ListItem>
+          ))
+        : children}
+    </div>
+  );
+}
+
+export function ListItem({
+  render,
+  icon,
+  children,
+  description,
+  actions,
+}: ListItemProps) {
+  const item = useRender({
+    defaultTagName: "div",
+    render,
+    props: {
+      "data-slot": "item",
+      className: itemVariants(),
+      children: (
+        <>
+          <div className={bodyVariants()}>
+            {icon && (
+              <div className={mediaVariants()} data-slot="item-media">
+                {icon}
+              </div>
+            )}
+            <div className={contentVariants()} data-slot="item-content">
+              <div className={titleVariants()} data-slot="item-title">
+                {children}
+              </div>
+              {description && (
+                <p
+                  className={descriptionVariants()}
+                  data-slot="item-description"
+                >
+                  {description}
+                </p>
+              )}
+            </div>
+          </div>
+          {actions && (
+            <div className={actionsVariants()} data-slot="item-actions">
+              {actions}
+            </div>
+          )}
+        </>
+      ),
+    },
+  });
+  return (
+    <div className={rowVariants()} role="listitem">
+      {item}
+    </div>
+  );
+}
+
+export function ListItemValue({
+  children,
+  id,
+  icon: Icon = ChevronRight,
+}: {
+  icon?: typeof ChevronRight;
+  children?: ReactNode;
+  id?: string;
+}) {
+  return (
+    <>
+      {children != null && (
+        <span className={valueVariants()} id={id}>
+          {children}
+        </span>
+      )}
+      <Icon aria-hidden="true" className={arrowVariants()} />
+    </>
+  );
+}
+
+const triggerVariants = cva(
+  "hover:bg-muted/50 cursor-pointer text-start select-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
+);
+const positionerVariants = cva("isolate z-50");
+const popupVariants = cva(
+  "relative isolate overflow-hidden bg-popover text-popover-foreground ring-foreground/5 dark:ring-foreground/10 max-h-(--available-height) w-max max-w-(--anchor-width) min-w-36 rounded-2xl shadow-lg ring-1",
+);
+const optionsVariants = cva(
+  "max-h-(--available-height) overflow-x-hidden overflow-y-auto",
+);
+const scrollVariants = cva(
+  "bg-popover z-10 flex w-full items-center justify-center py-1 [&_svg]:size-4",
+  { variants: { side: { top: "top-0", bottom: "bottom-0" } } },
+);
+const optionVariants = cva(
+  "data-highlighted:bg-accent data-highlighted:text-accent-foreground relative flex min-h-10 cursor-default items-center rounded-xl py-1.5 ps-2 pe-8 text-sm wrap-anywhere outline-none select-none",
+);
+const indicatorVariants = cva(
+  "absolute end-2 flex items-center [&_svg]:size-4",
+);
+
+export type ListSelectProps<Value extends string> = Pick<
+  Select.Root.Props<Value>,
+  "value" | "onValueChange" | "disabled"
+> & {
+  items: Array<{ value: string; label: ReactNode }>;
+  icon?: ReactNode;
+  label: string;
+  description?: ReactNode;
+};
+
+export function ListSelect<Value extends string>({
+  icon,
+  label,
+  description,
+  items,
+  ...props
+}: ListSelectProps<Value>) {
+  const hintId = useId();
+  return (
+    <Select.Root<Value> items={items} {...props}>
+      <ListItem
+        description={description && <span id={hintId}>{description}</span>}
+        icon={icon}
+        actions={
+          <ListItemValue icon={ChevronsUpDown}>
+            <Select.Value data-slot="select-value" />
+          </ListItemValue>
+        }
+        render={
+          <Select.Trigger
+            aria-describedby={description ? hintId : undefined}
+            aria-label={label}
+            className={triggerVariants()}
+            nativeButton={false}
+            render={<div />}
+          />
+        }
+      >
+        {label}
+      </ListItem>
+      <Select.Portal>
+        <Select.Positioner
+          align="end"
+          className={positionerVariants()}
+          sideOffset={4}
+        >
+          <Select.Popup className={popupVariants()} data-slot="select-content">
+            <Select.ScrollUpArrow
+              className={scrollVariants({ side: "top" })}
+              data-slot="select-scroll-up-button"
+            >
+              <ChevronUp />
+            </Select.ScrollUpArrow>
+            <Select.List className={optionsVariants()}>
+              {items.map(({ value, label }) => (
+                <Select.Item
+                  key={value}
+                  className={optionVariants()}
+                  data-slot="select-item"
+                  value={value}
+                >
+                  <Select.ItemText>{label}</Select.ItemText>
+                  <Select.ItemIndicator className={indicatorVariants()}>
+                    <Check />
+                  </Select.ItemIndicator>
+                </Select.Item>
+              ))}
+            </Select.List>
+            <Select.ScrollDownArrow
+              className={scrollVariants({ side: "bottom" })}
+              data-slot="select-scroll-down-button"
+            >
+              <ChevronDown />
+            </Select.ScrollDownArrow>
+          </Select.Popup>
+        </Select.Positioner>
+      </Select.Portal>
+    </Select.Root>
+  );
+}

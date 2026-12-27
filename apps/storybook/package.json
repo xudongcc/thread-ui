@@ -36,6 +36,7 @@
     "@repo/form-layout": "workspace:*",
     "@repo/input": "workspace:*",
     "@repo/layout": "workspace:*",
+    "@repo/list": "workspace:*",
     "@repo/locales": "workspace:*",
     "@repo/number-input": "workspace:*",
     "@repo/page": "workspace:*",

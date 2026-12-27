@@ -12,7 +12,7 @@ When implementing or adapting installed Thread UI components, use `cva()` from `
 ## Choose a starting point
 
 - [Page and navigation](references/page.md) for the mobile sidebar, page actions, overflow and section layouts.
-- [List interactions](references/list.md) for filtering, sorting, pagination, row actions and manual reordering.
+- [List interactions](references/list.md) for settings rows, inline choices, filtering, sorting, pagination, row actions and manual reordering.
 - [Forms](references/form.md) for responsive fields, controlled values and submission.
 - [Feedback](references/feedback.md) for confirmations, toast, loading, failures and empty states.
 - [Component selection and installation](references/component-design.md) when a capability seems missing or local changes need to survive an update.

@@ -1,0 +1,156 @@
+import { Languages, UserRound } from "lucide-react";
+import { useState } from "react";
+import { expect, waitFor, within } from "storybook/test";
+import { testOnly } from "./utils/test-only";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import {
+  List,
+  ListItem,
+  ListItemValue,
+  ListSelect,
+} from "@/components/thread-ui/list";
+import { Switch } from "@/components/ui/switch";
+
+const meta = {
+  id: "components-list",
+  title: "Display/List",
+  component: List,
+} satisfies Meta<typeof List>;
+export default meta;
+type Story = StoryObj;
+
+const languages = [
+  { value: "en", label: "English" },
+  { value: "zh", label: "中文" },
+];
+
+function Preferences() {
+  const [language, setLanguage] = useState("en");
+  return (
+    <List aria-label="Preferences" className="w-80 max-w-full">
+      <ListItem
+        actions={<ListItemValue>Alex</ListItemValue>}
+        icon={<UserRound />}
+        render={<a href="#profile" />}
+      >
+        Profile
+      </ListItem>
+      <ListSelect
+        description="Choose a display language."
+        icon={<Languages />}
+        items={languages}
+        label="Language"
+        value={language}
+        onValueChange={(next) => {
+          if (next !== null) setLanguage(next);
+        }}
+      />
+      <ListSelect
+        disabled
+        items={languages}
+        label="Default language"
+        value="en"
+      />
+      <ListItem actions={<Switch aria-label="Notifications" />}>
+        Notifications
+      </ListItem>
+    </List>
+  );
+}
+
+export const Settings: Story = {
+  render: () => <Preferences />,
+  play: testOnly(async ({ canvas, canvasElement, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(4);
+    await expect(canvas.getByRole("link", { name: /Profile/ })).toHaveAttribute(
+      "href",
+      "#profile",
+    );
+    const row = canvas.getByRole("combobox", { name: "Language" });
+    await expect(row).toHaveAccessibleDescription("Choose a display language.");
+    await expect(
+      canvas.getByRole("combobox", { name: "Default language" }),
+    ).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(canvas.getByText("Choose a display language."));
+    await body.findByRole("listbox");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(row).toHaveFocus());
+    await userEvent.keyboard("{Enter}");
+    const current = await body.findByRole("option", { name: "English" });
+    await waitFor(() => expect(current).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    await waitFor(() => expect(row).toHaveTextContent("中文"));
+    await waitFor(() => expect(row).toHaveFocus());
+    const toggle = canvas.getByRole("switch");
+    await userEvent.click(toggle);
+    await expect(toggle).toBeChecked();
+  }),
+};
+
+export const DataRows: Story = {
+  render: () => (
+    <List
+      aria-label="People"
+      className="w-72"
+      items={[
+        {
+          id: "owner",
+          title: "Alexandria@example.long-domain-name.test",
+          description:
+            "Manage access to this workspace and review the current owner's permissions for all existing projects.",
+          actions: <ListItemValue>Owner</ListItemValue>,
+          render: <a href="#owner" />,
+        },
+        { id: "team", title: "Product team", description: "6 people" },
+      ]}
+    />
+  ),
+  play: testOnly(async ({ canvas }) => {
+    const list = canvas.getByRole("list");
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(2);
+    const title = canvas.getByText(/Alexandria/);
+    const hint = canvas.getByText(/Manage access/);
+    await expect(title.scrollWidth).toBeGreaterThan(title.clientWidth);
+    await expect(hint.scrollHeight).toBeGreaterThan(hint.clientHeight);
+    await expect(list.scrollWidth).toBeLessThanOrEqual(list.clientWidth);
+  }),
+};
+
+export const LongMenu: Story = {
+  render: () => (
+    <List aria-label="Regional preferences" className="w-72">
+      <ListSelect
+        label="Time zone"
+        value="UTC"
+        items={["UTC", ...Intl.supportedValuesOf("timeZone")].map((value) => ({
+          value,
+          label: value,
+        }))}
+      />
+    </List>
+  ),
+  play: testOnly(async ({ canvas, canvasElement, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole("combobox"));
+    const list = await body.findByRole("listbox");
+    const popup = list.closest('[data-slot="select-content"]')!;
+    const checkArrow = async (direction: "up" | "down") => {
+      await waitFor(async () => {
+        const arrow = popup.querySelector(
+          `[data-slot="select-scroll-${direction}-button"]`,
+        );
+        await expect(arrow).toBeVisible();
+        const edge = direction === "up" ? "top" : "bottom";
+        const offset =
+          arrow!.getBoundingClientRect()[edge] -
+          popup.getBoundingClientRect()[edge];
+        await expect(Math.abs(offset)).toBeLessThan(1);
+      });
+    };
+    await checkArrow("down");
+    list.scrollTop = list.scrollHeight;
+    await checkArrow("up");
+    await userEvent.keyboard("{Escape}");
+  }),
+};

@@ -40,3 +40,21 @@ test("Card installs independently of shadcn Card and Page Layout", async () => {
   );
   assert.doesNotMatch(card.files[0].content, /components\/ui\/card/);
 });
+
+test("List installs standalone with Base UI and CVA", async () => {
+  const list = await getItem("list");
+  assert.deepEqual(list.registryDependencies, []);
+  assert.deepEqual(
+    list.files.map((file) => file.target),
+    ["components/thread-ui/list/index.tsx"],
+  );
+  for (const dependency of [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react",
+  ]) {
+    assert.ok(
+      list.dependencies.some((item) => item.startsWith(dependency + "@")),
+    );
+  }
+});
