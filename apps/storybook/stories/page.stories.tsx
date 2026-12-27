@@ -20,7 +20,7 @@ import {
 } from "@/components/thread-ui/page";
 import { Input } from "@/components/thread-ui/input";
 import { FormLayout, FormLayoutItem } from "@/components/thread-ui/form-layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/thread-ui/card";
 
 const meta = {
   id: "components-page",

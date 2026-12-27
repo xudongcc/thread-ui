@@ -47,7 +47,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/components/thread-ui/card";
 import {
   PageLayout,
   PageLayoutSection,

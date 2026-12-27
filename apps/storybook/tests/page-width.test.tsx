@@ -12,7 +12,7 @@ import {
   CardContent,
   CardFooter,
   CardHeader,
-} from "@/components/ui/card";
+} from "@/components/thread-ui/card";
 import "../styles.css";
 
 for (const [variant, maximum, left, right, ratio] of [

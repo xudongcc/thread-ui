@@ -18,7 +18,7 @@ semantic structure.
 ## Installation
 
 ```bash
-pnpm dlx shadcn@latest add @thread-ui/page-layout
+pnpm dlx shadcn@latest add @thread-ui/page-layout @thread-ui/card
 ```
 
 ## Usage
@@ -60,14 +60,14 @@ no heading. The section consumes `title` instead of forwarding a native tooltip.
 
 ## Group content with Card
 
-On a canvas background, give each independent work area one shadcn `Card`.
+On a canvas background, give each independent work area one [Thread UI Card](/docs/layout/card).
 Keep page navigation and page actions in the header. A list usually groups
 its filters, results, empty state and pagination in one `CardContent`.
 When a separate editor already renders a Card, place it beside the list
 in the same section. Check shared components before adding another surface.
 
 ```tsx
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/thread-ui/card";
 
 <PageLayout>
   <PageLayoutSection span="2/3">
@@ -171,10 +171,8 @@ Plain sections have a 16px gap. Stacked sections with a heading group have
 28px above them on phones and 32px from the `md` breakpoint. The first section
 has no extra top margin. Side-by-side sections keep their top edges aligned.
 
-The Card primitive in these examples uses 12px padding on phones and 16px
-from `md`. Remove the `size` prop from existing Card instances. Set `[--card-spacing:--spacing(3)] md:[--card-spacing:--spacing(4)]`
-on your local Card and remove any size-specific spacing override.
-Installing `page-layout` leaves the app’s Card unchanged.
+[Card](/docs/layout/card) controls its own padding, including outside a section.
+Install it alongside `page-layout` when using the card examples.
 
 Only visible items take part in the gap. When a narrow view uses
 `display: contents` on a section, the outer grid provides spacing between

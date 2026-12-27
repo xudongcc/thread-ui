@@ -19,6 +19,7 @@
     "@repo/badge": "workspace:*",
     "@repo/button": "workspace:*",
     "@repo/calendar": "workspace:*",
+    "@repo/card": "workspace:*",
     "@repo/checkbox-group": "workspace:*",
     "@repo/code-block": "workspace:*",
     "@repo/common": "workspace:*",

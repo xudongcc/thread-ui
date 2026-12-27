@@ -1,0 +1,49 @@
+---
+title: Card
+description: Group related content and actions in one responsive surface.
+---
+
+<Preview path="card" />
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add @thread-ui/card
+```
+
+Thread UI owns the Card implementation. When migrating from shadcn, change
+the import for all Card parts together and remove the `size` prop. You can
+remove the previous Card file once nothing imports it.
+
+## Composition
+
+```tsx
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/thread-ui/card";
+
+<Card>
+  <CardHeader>
+    <CardTitle>Workspace</CardTitle>
+    <CardDescription>Regional preferences</CardDescription>
+    <CardAction>Active</CardAction>
+  </CardHeader>
+  <CardContent>Language: English</CardContent>
+  <CardFooter>Time zone: UTC</CardFooter>
+</Card>;
+```
+
+Each part accepts native div props, including refs and ARIA attributes.
+Place the title, description and optional action in the header. Use the
+content for fields or results and the footer for actions or supporting text.
+For a form outside the footer, associate its submit button using the form ID.
+
+Card uses 12px padding and spacing below `md` and 16px from `md` onward.
+The same spacing applies outside [Page Layout](/docs/layout/page-layout).
+Use a section title for a group of cards and avoid duplicating it in the card.

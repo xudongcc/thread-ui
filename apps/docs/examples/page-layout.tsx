@@ -8,7 +8,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/components/thread-ui/card";
 
 const Example = () => (
   <PageLayout className="w-full max-w-5xl">
