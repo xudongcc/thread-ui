@@ -439,6 +439,12 @@ importers:
 
   components/button:
     dependencies:
+      '@base-ui/react':
+        specifier: ^1.8.0
+        version: 1.8.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      class-variance-authority:
+        specifier: ^0.7.1
+        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -563,6 +569,9 @@ importers:
       '@radix-ui/react-use-controllable-state':
         specifier: ^1.2.6
         version: 1.2.6(@types/react@19.3.0)(react@19.3.0)
+      '@repo/button':
+        specifier: workspace:*
+        version: link:../button
       '@repo/locales':
         specifier: workspace:*
         version: link:../../locales
@@ -612,6 +621,9 @@ importers:
 
   components/complex-filter:
     dependencies:
+      '@repo/button':
+        specifier: workspace:*
+        version: link:../button
       '@repo/locales':
         specifier: workspace:*
         version: link:../../locales
@@ -646,6 +658,9 @@ importers:
       '@repo/app-provider':
         specifier: workspace:*
         version: link:../app-provider
+      '@repo/button':
+        specifier: workspace:*
+        version: link:../button
       '@repo/calendar':
         specifier: workspace:*
         version: link:../calendar
@@ -719,6 +734,9 @@ importers:
       '@repo/app-provider':
         specifier: workspace:*
         version: link:../app-provider
+      '@repo/button':
+        specifier: workspace:*
+        version: link:../button
       '@repo/empty':
         specifier: workspace:*
         version: link:../empty
@@ -777,6 +795,9 @@ importers:
 
   components/date-input:
     dependencies:
+      '@repo/button':
+        specifier: workspace:*
+        version: link:../button
       '@repo/date-picker':
         specifier: workspace:*
         version: link:../date-picker
@@ -833,6 +854,9 @@ importers:
 
   components/date-time-picker:
     dependencies:
+      '@repo/button':
+        specifier: workspace:*
+        version: link:../button
       '@repo/calendar':
         specifier: workspace:*
         version: link:../calendar
@@ -914,6 +938,9 @@ importers:
 
   components/file-upload:
     dependencies:
+      '@repo/button':
+        specifier: workspace:*
+        version: link:../button
       '@repo/locales':
         specifier: workspace:*
         version: link:../../locales
@@ -998,6 +1025,9 @@ importers:
       '@base-ui/react':
         specifier: ^1.8.0
         version: 1.8.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@repo/button':
+        specifier: workspace:*
+        version: link:../button
       '@repo/locales':
         specifier: workspace:*
         version: link:../../locales
@@ -1187,6 +1217,9 @@ importers:
 
   components/sidebar-account-menu:
     dependencies:
+      '@repo/button':
+        specifier: workspace:*
+        version: link:../button
       '@repo/locales':
         specifier: workspace:*
         version: link:../../locales
@@ -1240,6 +1273,9 @@ importers:
 
   components/time-picker:
     dependencies:
+      '@repo/button':
+        specifier: workspace:*
+        version: link:../button
       '@repo/locales':
         specifier: workspace:*
         version: link:../../locales

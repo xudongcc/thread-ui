@@ -29,7 +29,7 @@ import type {
   DataFilterOperator,
 } from "../types";
 import type { FC, ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 import {
   Tooltip,
   TooltipContent,
@@ -78,8 +78,7 @@ export const DataFilterTagItem: FC<DataFilterTagItemProps> = ({
   const operator = getOperator(fieldValue);
   const rawValue = getDataFilterCondition(fieldValue).value;
   const renderValue = item.renderValue as
-    | DataFilterItemBaseProps<unknown>["renderValue"]
-    | undefined;
+    DataFilterItemBaseProps<unknown>["renderValue"] | undefined;
 
   const getDefaultValue = (): unknown => {
     return getDataFilterDefaultRenderValue({
@@ -128,8 +127,7 @@ export const DataFilterTagItem: FC<DataFilterTagItemProps> = ({
   };
 
   const render = item.render as
-    | DataFilterItemBaseProps<unknown>["render"]
-    | undefined;
+    DataFilterItemBaseProps<unknown>["render"] | undefined;
   const isFieldValueEmpty = isEmptyDataFilterValue(fieldValue);
   const value = getValue();
   const operatorLabel =

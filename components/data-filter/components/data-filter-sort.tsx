@@ -13,7 +13,7 @@ import type {
 } from "../types";
 import type { FC } from "react";
 import { RadioGroup } from "@/components/thread-ui/radio-group";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 import {
   Popover,
   PopoverContent,

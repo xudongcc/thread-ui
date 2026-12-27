@@ -194,7 +194,9 @@ assert.ok(!tagList.includes("DataFilterConnectedTagItem"));
 assert.ok(tagList.includes('import { useTranslation } from "react-i18next";'));
 assert.ok(tagList.includes('useTranslation("thread-ui")'));
 assert.ok(!tagList.includes("useThreadUITranslation"));
-assert.ok(tagList.includes('import { Button } from "@/components/ui/button";'));
+assert.ok(
+  tagList.includes('import { Button } from "@/components/thread-ui/button";'),
+);
 assert.ok(
   tagList.includes('<Button size="xs" type="button" variant="secondary">'),
 );

@@ -6,7 +6,7 @@ import { useId } from "react";
 import type { ComponentProps, FC } from "react";
 
 import { DatePicker } from "@/components/thread-ui/date-picker";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 

@@ -73,7 +73,11 @@ test("public registry dependencies keep package versions", async () => {
     assert.ok(pagePackage.registryDependencies?.includes("popover"));
     assert.ok(pagePackage.registryDependencies?.includes("use-mobile"));
     const layout = await getPackage("layout");
-    assert.ok(layout.registryDependencies?.includes("button"));
+    assert.ok(
+      layout.registryDependencies?.includes(
+        "https://thread-ui.vercel.app/r/button.json",
+      ),
+    );
     assert.ok(
       layout.dependencies?.some((dep) => dep.startsWith("lucide-react@")),
     );

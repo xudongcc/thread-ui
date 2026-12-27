@@ -13,7 +13,7 @@ test("standalone sidebar user menu installs its mobile hook and menu dependencie
       await getPackage("sidebar-account-menu"),
     );
     for (const dependency of [
-      "button",
+      "https://thread-ui.vercel.app/r/button.json",
       "dropdown-menu",
       "avatar",
       "spinner",

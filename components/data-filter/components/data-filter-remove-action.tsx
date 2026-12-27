@@ -3,7 +3,7 @@
 import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { ComponentProps } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 
 export type DataFilterRemoveActionProps = ComponentProps<typeof Button>;
 

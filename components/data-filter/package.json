@@ -5,6 +5,7 @@
   "private": true,
   "dependencies": {
     "@repo/app-provider": "workspace:*",
+    "@repo/button": "workspace:*",
     "@repo/calendar": "workspace:*",
     "@repo/number-input": "workspace:*",
     "@repo/radio-group": "workspace:*",

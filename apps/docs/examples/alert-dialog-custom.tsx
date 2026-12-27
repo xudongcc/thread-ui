@@ -1,7 +1,7 @@
 "use client";
 
 import { alertDialog } from "@/components/thread-ui/alert-dialog";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 
 const Example = () => {
   const handleLogout = async () => {

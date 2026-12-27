@@ -10,7 +10,7 @@ import {
   formatTimeValue,
   parseTimeValue,
 } from "@/components/thread-ui/time-picker";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 import {
   Popover,
   PopoverContent,

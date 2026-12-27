@@ -12,7 +12,7 @@ import {
 import type { ComponentProps, FC } from "react";
 import type { TimePanelProps } from "./time-panel";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 import {
   Popover,
   PopoverContent,

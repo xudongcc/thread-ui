@@ -6,7 +6,7 @@ import {
   DataTable,
   createDataTableColumnHelper,
 } from "@/components/thread-ui/data-table";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 
 interface User {
   id: string;

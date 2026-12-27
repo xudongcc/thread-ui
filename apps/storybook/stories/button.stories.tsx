@@ -42,7 +42,28 @@ export const Default: Story = {
 export const Loading: Story = {
   args: { loading: true },
   play: testOnly(async ({ canvas }) => {
-    await expect(canvas.getByRole("button")).toBeDisabled();
+    const button = canvas.getByRole("button", { name: "Save changes" });
+    await expect(button).toBeDisabled();
+    await expect(button).toHaveAttribute("aria-busy", "true");
+    await expect(button.querySelector('[data-slot="spinner"]')).toBeVisible();
+  }),
+};
+
+export const Link: Story = {
+  args: {
+    nativeButton: false,
+    render: <a href="#settings" />,
+    variant: "outline",
+    size: "icon-lg",
+    className: "size-10",
+    "aria-label": "Settings",
+    children: <Plus />,
+  },
+  play: testOnly(async ({ canvas }) => {
+    const link = canvas.getByRole("button", { name: "Settings" });
+    await expect(link).toHaveAttribute("href", "#settings");
+    await expect(link).toHaveClass("size-10", "border-border");
+    await expect(link).not.toHaveClass("size-9");
   }),
 };
 

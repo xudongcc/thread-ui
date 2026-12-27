@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { DatePicker } from "@/components/thread-ui/date-picker";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 
 const Example = () => {
   const [selected, setSelected] = useState<Date | undefined>(undefined);

@@ -10,7 +10,7 @@ import {
   CodeBlockItem,
 } from "@/components/thread-ui/code-block";
 
-const code = `import { Button } from "@/components/ui/button";
+const code = `import { Button } from "@/components/thread-ui/button";
 
 export function Example() {
   return (

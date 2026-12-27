@@ -8,7 +8,7 @@ import type {
 import { DataFilter } from "@/components/thread-ui/data-filter";
 import { Select } from "@/components/thread-ui/select";
 import { DatePicker } from "@/components/thread-ui/date-picker";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/thread-ui/button";
 
 const formatDate = (value: Date | string) => {
   const date = value instanceof Date ? value : new Date(value);

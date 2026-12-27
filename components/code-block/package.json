@@ -5,6 +5,7 @@
   "private": true,
   "dependencies": {
     "@radix-ui/react-use-controllable-state": "^1.2.6",
+    "@repo/button": "workspace:*",
     "@repo/locales": "workspace:*",
     "@shikijs/transformers": "^4.4.3",
     "lucide-react": "^1.48.0",
