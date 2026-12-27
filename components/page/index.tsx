@@ -24,7 +24,6 @@ import type { BreadcrumbActionProps } from "./breadcrumb-actions";
 import type { PagePaginationActionProps } from "./pagination";
 
 import type { DataAttributes } from "@/components/thread-ui/common";
-import { allowNullVariants } from "@/components/thread-ui/common";
 import { Button } from "@/components/thread-ui/button";
 import {
   DropdownMenu,
@@ -34,21 +33,19 @@ import {
 } from "@/components/thread-ui/dropdown-menu";
 import { useIsMobile } from "@/hooks/use-mobile";
 
-const pageVariants = allowNullVariants(
-  tv({
-    base: "mx-auto flex min-h-min w-full min-w-0 flex-1 flex-col @container/page",
-    variants: {
-      variant: {
-        full: "w-full",
-        default: "max-w-5xl",
-        compact: "max-w-2xl",
-      },
+const pageVariants = tv({
+  base: "mx-auto flex min-h-min w-full min-w-0 flex-1 flex-col @container/page",
+  variants: {
+    variant: {
+      full: "w-full",
+      default: "max-w-5xl",
+      compact: "max-w-2xl",
     },
-    defaultVariants: {
-      variant: "default",
-    },
-  }),
-);
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
 
 export type PagePrimaryActionConfig = Omit<
   PagePrimaryActionProps,

@@ -1,7 +1,6 @@
 import { tv, twMerge } from "tailwind-variants";
 import type { VariantProps } from "tailwind-variants";
 import type { ComponentProps, ReactNode } from "react";
-import { allowNullVariants } from "@/components/thread-ui/common";
 
 export type PageLayoutProps = ComponentProps<"div">;
 
@@ -19,22 +18,20 @@ export function PageLayout({ className, ...props }: PageLayoutProps) {
   );
 }
 
-const sectionVariants = allowNullVariants(
-  tv({
-    base: "col-span-full flex min-w-0 flex-col gap-4",
-    variants: {
-      span: {
-        full: "",
-        "1/2": "@3xl/page-layout:col-span-3",
-        "1/3": "@3xl/page-layout:col-span-2",
-        "2/3": "@3xl/page-layout:col-span-4",
-      },
+const sectionVariants = tv({
+  base: "col-span-full flex min-w-0 flex-col gap-4",
+  variants: {
+    span: {
+      full: "",
+      "1/2": "@3xl/page-layout:col-span-3",
+      "1/3": "@3xl/page-layout:col-span-2",
+      "2/3": "@3xl/page-layout:col-span-4",
     },
-    defaultVariants: {
-      span: "full",
-    },
-  }),
-);
+  },
+  defaultVariants: {
+    span: "full",
+  },
+});
 
 export type PageLayoutSectionProps = Omit<ComponentProps<"div">, "title"> &
   VariantProps<typeof sectionVariants> & {

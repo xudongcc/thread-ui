@@ -1,6 +1,5 @@
 import { tv } from "tailwind-variants";
 import type { VariantProps } from "tailwind-variants";
-import { allowNullVariants } from "@/components/thread-ui/common";
 
 const emptyVariants = tv({
   base: "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-3xl border-dashed p-12 text-center text-balance",
@@ -38,20 +37,18 @@ function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-const emptyMediaVariants = allowNullVariants(
-  tv({
-    base: "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
-    variants: {
-      variant: {
-        default: "bg-transparent",
-        icon: "flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground [&_svg:not([class*='size-'])]:size-5",
-      },
+const emptyMediaVariants = tv({
+  base: "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  variants: {
+    variant: {
+      default: "bg-transparent",
+      icon: "flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground [&_svg:not([class*='size-'])]:size-5",
     },
-    defaultVariants: {
-      variant: "default",
-    },
-  }),
-);
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
 
 function EmptyMedia({
   className,

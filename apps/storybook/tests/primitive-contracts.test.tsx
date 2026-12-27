@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, expect, test, vi } from "vitest";
+import { afterEach, beforeAll, expect, expectTypeOf, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { createRef } from "react";
 import { createRoot } from "react-dom/client";
@@ -9,6 +9,7 @@ import en from "@repo/locales/en/thread-ui.json";
 import zh from "@repo/locales/zh/thread-ui.json";
 import type { ReactNode } from "react";
 import type { Root } from "react-dom/client";
+import type { ButtonProps } from "@/components/thread-ui/button";
 import {
   Sidebar,
   SidebarProvider,
@@ -229,9 +230,8 @@ test.each([
   });
 });
 
-test("explicit null omits the default Button size", () => {
-  mount(<Button size={null}>Save</Button>);
-  const button = page.getByRole("button").element();
-  expect(button).toHaveClass("inline-flex");
-  expect(button).not.toHaveClass("h-8");
+test("Button uses the default size when omitted and accepts only declared sizes", () => {
+  expectTypeOf<null>().not.toMatchTypeOf<ButtonProps["size"]>();
+  mount(<Button>Save</Button>);
+  expect(page.getByRole("button").element()).toHaveClass("h-8");
 });

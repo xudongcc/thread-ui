@@ -62,11 +62,13 @@ without variants. Prefer Base UI behavior and native HTML semantics.
 Define reusable styles at module scope with `tv` from `tailwind-variants`.
 Pass caller classes to the recipe with `{ className }`. For a control like
 [Switch](?path=/docs/primitives-switch--docs), use slots so a single size
-sets the track and thumb together. Omit a variant to use its default. For
-Button, an explicit `size={null}` skips the default size.
-Use Base UI data attributes for checked,
+sets the track and thumb together. Use Base UI data attributes for checked,
 disabled and open states. When a caller supplies a callback, resolve it
 with the current Base UI state before merging overrides.
+
+Variant props follow the types inferred by Tailwind Variants. Replace
+`size={null}` with an explicit size such as `size="sm"`, or omit the prop
+to use its default. For a custom height, pass `className="h-10"`.
 
 When upgrading, reinstall the affected components together with their registry
 dependencies. Check application imports before removing any old class helpers

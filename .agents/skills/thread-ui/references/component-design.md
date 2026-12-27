@@ -26,6 +26,6 @@ function Body({ className, ...props }: ComponentProps<"div">) {
 }
 ```
 
-For existing nullable variants, wrap the recipe with `allowNullVariants` from Thread UI common so explicit `null` skips the default. For real options such as Button’s `variant` and `size`, use `variants`, `defaultVariants` and `VariantProps<typeof buttonVariants>`. Keep responsive and state selectors in the class strings. Preserve existing public props and defaults. A single appearance needs no empty configuration, artificial variant or extra prop.
+Infer variant props directly from the recipe. Omit a prop to use its default. Do not widen variant types to accept `null`. For real options such as Button’s `variant` and `size`, use `variants`, `defaultVariants` and `VariantProps<typeof buttonVariants>`. Keep responsive and state selectors in the class strings. Preserve existing public props and defaults. A single appearance needs no empty configuration, artificial variant or extra prop.
 
 Check that the application declares `tailwind-variants` before importing it. Screens that only consume a component can continue passing `className` directly.

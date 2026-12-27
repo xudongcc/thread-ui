@@ -1,7 +1,6 @@
 import { tv, twMerge } from "tailwind-variants";
 import type { VariantProps } from "tailwind-variants";
 import type { ComponentProps } from "react";
-import { allowNullVariants } from "@/components/thread-ui/common";
 
 export type FormLayoutProps = ComponentProps<"div">;
 
@@ -19,20 +18,18 @@ export function FormLayout({ className, ...props }: FormLayoutProps) {
   );
 }
 
-const itemVariants = allowNullVariants(
-  tv({
-    base: "col-span-full min-w-0",
-    variants: {
-      span: {
-        full: "",
-        "1/2": "@lg/form-layout:col-span-3",
-        "1/3": "@3xl/form-layout:col-span-2",
-        "2/3": "@3xl/form-layout:col-span-4",
-      },
+const itemVariants = tv({
+  base: "col-span-full min-w-0",
+  variants: {
+    span: {
+      full: "",
+      "1/2": "@lg/form-layout:col-span-3",
+      "1/3": "@3xl/form-layout:col-span-2",
+      "2/3": "@3xl/form-layout:col-span-4",
     },
-    defaultVariants: { span: "full" },
-  }),
-);
+  },
+  defaultVariants: { span: "full" },
+});
 
 export type FormLayoutItemProps = ComponentProps<"div"> &
   VariantProps<typeof itemVariants>;

@@ -50,7 +50,7 @@ test("List and Select install a complete Thread UI dependency tree without shadc
   const graph = {
     list: ["select"],
     select: ["common", "field"],
-    field: ["common", "label", "separator"],
+    field: ["label", "separator"],
     label: [],
     separator: ["common"],
   };

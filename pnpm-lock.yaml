@@ -550,9 +550,6 @@ importers:
       '@repo/button':
         specifier: workspace:*
         version: link:../button
-      '@repo/common':
-        specifier: workspace:*
-        version: link:../common
       react:
         specifier: ^19.3.0
         version: 19.3.0
@@ -612,9 +609,6 @@ importers:
       '@base-ui/react':
         specifier: ^1.8.0
         version: 1.8.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@repo/common':
-        specifier: workspace:*
-        version: link:../common
       react:
         specifier: ^19.3.0
         version: 19.3.0
@@ -1395,9 +1389,6 @@ importers:
       '@repo/button':
         specifier: workspace:*
         version: link:../button
-      '@repo/common':
-        specifier: workspace:*
-        version: link:../common
       react:
         specifier: ^19.3.0
         version: 19.3.0
@@ -1423,9 +1414,6 @@ importers:
 
   components/field:
     dependencies:
-      '@repo/common':
-        specifier: workspace:*
-        version: link:../common
       '@repo/label':
         specifier: workspace:*
         version: link:../label
@@ -1503,9 +1491,6 @@ importers:
 
   components/form-layout:
     dependencies:
-      '@repo/common':
-        specifier: workspace:*
-        version: link:../common
       react:
         specifier: ^19.3.0
         version: 19.3.0
@@ -1805,9 +1790,6 @@ importers:
 
   components/page-layout:
     dependencies:
-      '@repo/common':
-        specifier: workspace:*
-        version: link:../common
       react:
         specifier: ^19.3.0
         version: 19.3.0

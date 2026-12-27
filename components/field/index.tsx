@@ -3,7 +3,6 @@
 import { tv } from "tailwind-variants";
 import type { VariantProps } from "tailwind-variants";
 import type { ComponentProps } from "react";
-import { allowNullVariants } from "@/components/thread-ui/common";
 
 import { Label } from "@/components/thread-ui/label";
 import { Separator } from "@/components/thread-ui/separator";
@@ -41,13 +40,11 @@ function FieldSet({ className, ...props }: ComponentProps<"fieldset">) {
   );
 }
 
-const legendVariants = allowNullVariants(
-  tv({
-    base: "mb-3 font-medium",
-    variants: { variant: { label: "text-sm", legend: "text-base" } },
-    defaultVariants: { variant: "legend" },
-  }),
-);
+const legendVariants = tv({
+  base: "mb-3 font-medium",
+  variants: { variant: { label: "text-sm", legend: "text-base" } },
+  defaultVariants: { variant: "legend" },
+});
 function FieldLegend({
   className,
   variant = "legend",
@@ -73,23 +70,21 @@ function FieldGroup({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-const fieldVariants = allowNullVariants(
-  tv({
-    base: "group/field flex w-full gap-3 data-[invalid=true]:text-destructive",
-    variants: {
-      orientation: {
-        vertical: "flex-col *:w-full [&>.sr-only]:w-auto",
-        horizontal:
-          "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
-        responsive:
-          "flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
-      },
+const fieldVariants = tv({
+  base: "group/field flex w-full gap-3 data-[invalid=true]:text-destructive",
+  variants: {
+    orientation: {
+      vertical: "flex-col *:w-full [&>.sr-only]:w-auto",
+      horizontal:
+        "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
+      responsive:
+        "flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
     },
-    defaultVariants: {
-      orientation: "vertical",
-    },
-  }),
-);
+  },
+  defaultVariants: {
+    orientation: "vertical",
+  },
+});
 
 function Field({
   className,
