@@ -14,10 +14,8 @@
     "types": ["vite/client"],
     "paths": {
       "@/components/thread-ui/*": ["../../components/*"],
-      "@/components/*": ["../../packages/shadcn-ui/components/*"],
-      "@/utils/*": ["../../packages/shadcn-ui/utils/*"],
-      "@/lib/*": ["../../packages/shadcn-ui/lib/*"],
-      "@/hooks/*": ["../../packages/shadcn-ui/hooks/*"]
+      "@/lib/*": ["../../lib/*"],
+      "@/hooks/use-mobile": ["../../hooks/use-mobile/use-mobile"]
     }
   },
   "include": [

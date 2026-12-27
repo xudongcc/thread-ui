@@ -58,7 +58,7 @@ lists the primary action first, even when it is the only command. The
 description and pagination are hidden, so keep required instructions in
 the page body. For a submit action, provide the form ID in `form` because
 the menu opens in a portal. Desktop keeps its normal container-based layout.
-The registry includes the shadcn `use-mobile` hook.
+The registry includes the Thread UI `use-mobile` hook.
 
 Action configurations use `label` and `onAction`. Primary actions also support
 `icon`, `loading`, `type="submit"`, and `form`; secondary actions support `icon`,
@@ -266,7 +266,7 @@ Leave supporting text in `description` so it can wrap.
 ## Previous and next items
 
 Place `PagePagination` after the primary action inside `PageActions`. It uses
-shadcn `ButtonGroup` with two secondary icon buttons to navigate between resource
+Thread UI `ButtonGroup` with two secondary icon buttons to navigate between resource
 details, such as products or orders. The caller supplies navigation and disables
 unavailable directions; this does not paginate a table.
 

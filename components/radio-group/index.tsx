@@ -1,14 +1,14 @@
 import { useId } from "react";
+import {
+  RadioGroup as RadioGroupComponent,
+  RadioGroupItem as RadioGroupItemComponent,
+} from "./primitives";
 import type {
   RadioGroupChangeEventDetails,
   RadioGroupProps as RadioGroupPrimitiveProps,
 } from "@base-ui/react";
 import type { ReactNode } from "react";
 
-import {
-  RadioGroup as RadioGroupComponent,
-  RadioGroupItem as RadioGroupItemComponent,
-} from "@/components/ui/radio-group";
 import {
   Field,
   FieldContent,
@@ -17,7 +17,6 @@ import {
   FieldLegend,
   FieldSet,
 } from "@/components/thread-ui/field";
-import { cn } from "@/lib/utils";
 
 export type RadioGroupOptionProps<Value extends string | null> = {
   label: ReactNode;
@@ -89,11 +88,15 @@ export function RadioGroup<Value extends string | null>({
   ...props
 }: RadioGroupProps<Value>) {
   return (
-    <FieldSet className={cn(className)}>
+    <FieldSet className={typeof className === "string" ? className : undefined}>
       {label && <FieldLegend variant="label">{label}</FieldLegend>}
       {description && <FieldDescription>{description}</FieldDescription>}
 
-      <RadioGroupComponent disabled={disabled} {...props}>
+      <RadioGroupComponent
+        className={typeof className === "function" ? className : undefined}
+        disabled={disabled}
+        {...props}
+      >
         {children !== undefined
           ? children
           : items.map((item) => (

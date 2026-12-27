@@ -5,7 +5,6 @@
 @import "@fontsource-variable/inter";
 
 @source "../../components";
-@source "../../packages/shadcn-ui";
 @source "./stories";
 
 :root {

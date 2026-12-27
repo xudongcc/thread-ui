@@ -1,6 +1,6 @@
 # Thread UI
 
-Thread UI distributes React components built with shadcn/ui and Base UI, hooks, libraries and themes through a shadcn registry.
+Thread UI distributes React components built with Base UI, React and CVA, hooks, libraries and themes through a shadcn registry.
 
 ## Choose the task
 
@@ -9,7 +9,7 @@ Thread UI distributes React components built with shadcn/ui and Base UI, hooks, 
 
 ## Find the source
 
-- `components/` contains shared UI. `packages/shadcn-ui/` provides the base primitives.
+- `components/` owns the base primitives and composed UI. The excluded `packages/shadcn-ui/` snapshot is a design reference only.
 - `hooks/`, `libs/` and `themes/` share the component registry namespace.
 - `locales/` supplies English and Chinese strings. `themes/default-theme/theme.css` supplies shared tokens.
 - `apps/storybook/stories/` contains interactive examples and browser checks.

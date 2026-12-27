@@ -1,9 +1,7 @@
 "use client";
 
+import { cva } from "class-variance-authority";
 import { isValidElement } from "react";
-import type { ComponentProps, FC, ReactNode } from "react";
-
-import { Button } from "@/components/thread-ui/button";
 import {
   EmptyContent,
   EmptyDescription,
@@ -11,7 +9,21 @@ import {
   EmptyMedia,
   Empty as EmptyRoot,
   EmptyTitle,
-} from "@/components/ui/empty";
+} from "./primitives";
+import type { ComponentProps, FC, ReactNode } from "react";
+
+import { Button } from "@/components/thread-ui/button";
+
+export {
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyRoot,
+  EmptyTitle,
+};
+
+const actionsVariants = cva("flex-row flex-wrap justify-center gap-2");
 
 export type EmptyActionProps = Omit<
   ComponentProps<typeof Button>,
@@ -83,7 +95,7 @@ export const Empty: FC<EmptyProps> = ({
       </EmptyHeader>
 
       {(hasPrimaryAction || hasSecondaryAction) && (
-        <EmptyContent className="flex-row flex-wrap justify-center gap-2">
+        <EmptyContent className={actionsVariants()}>
           {hasPrimaryAction && renderEmptyAction(primaryAction)}
           {hasSecondaryAction &&
             renderEmptyAction(secondaryAction, { variant: "outline" })}

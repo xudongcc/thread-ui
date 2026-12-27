@@ -11,12 +11,13 @@ export default defineConfig({
     // These dependencies live in linked workspace packages. Prebundle them at
     // startup so opening a new story cannot invalidate modules already in use.
     include: [
-      "@repo/shadcn-ui > @base-ui/react",
-      "@repo/shadcn-ui > @base-ui/react/menu",
-      "@repo/shadcn-ui > @base-ui/react/popover",
-      "@repo/shadcn-ui > @base-ui/react/radio",
-      "@repo/shadcn-ui > @base-ui/react/radio-group",
-      "@repo/shadcn-ui > @base-ui/react/tooltip",
+      "@repo/combobox > @base-ui/react",
+      "@repo/dropdown-menu > @base-ui/react/menu",
+      "@repo/popover > @base-ui/react/popover",
+      "@repo/radio-group > @base-ui/react/radio",
+      "@repo/radio-group > @base-ui/react/radio-group",
+      "@repo/tooltip > @base-ui/react/tooltip",
+      "@repo/switch > @base-ui/react/switch",
       "@repo/data-filter > lodash-es",
       "@repo/data-table > @tanstack/react-table",
       "@repo/code-block > @radix-ui/react-use-controllable-state",

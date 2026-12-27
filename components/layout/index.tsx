@@ -21,13 +21,13 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
-} from "@/components/ui/sidebar";
-import { ScrollBar } from "@/components/ui/scroll-area";
+} from "@/components/thread-ui/sidebar";
+import { ScrollBar } from "@/components/thread-ui/scroll-area";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@/components/thread-ui/tooltip";
 import { cn } from "@/lib/utils";
 
 export type LayoutProps = ComponentProps<"div">;
@@ -59,7 +59,7 @@ function LayoutSidebarState() {
   return null;
 }
 
-/** Application shell using the native shadcn sidebar composition. */
+/** Application shell using the native Thread UI sidebar composition. */
 export function Layout({ children, className, ...props }: LayoutProps) {
   const { t } = useTranslation("thread-ui");
   const id = useId();

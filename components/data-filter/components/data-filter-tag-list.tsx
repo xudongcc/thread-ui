@@ -10,7 +10,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@/components/thread-ui/dropdown-menu";
 
 export const DataFilterTagList: FC = () => {
   const { t } = useTranslation("thread-ui");

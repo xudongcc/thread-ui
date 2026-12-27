@@ -20,7 +20,7 @@ import type { ComponentProps, FC, KeyboardEvent } from "react";
 import type { TimeParts, TimePeriod } from "./time-utils";
 
 import { Button } from "@/components/thread-ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { ScrollArea } from "@/components/thread-ui/scroll-area";
 import { cn } from "@/lib/utils";
 
 export interface TimePanelProps extends Omit<

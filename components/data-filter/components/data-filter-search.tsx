@@ -7,8 +7,8 @@ import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/components/ui/input-group";
-import { Spinner } from "@/components/ui/spinner";
+} from "@/components/thread-ui/input-group";
+import { Spinner } from "@/components/thread-ui/spinner";
 
 export interface DataFilterSearchProps {
   "aria-label"?: string;

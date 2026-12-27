@@ -1,4 +1,5 @@
 import { expect, waitFor, within } from "storybook/test";
+import { registryDocs } from "./utils/registry-docs";
 import { testOnly } from "./utils/test-only";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
@@ -22,8 +23,11 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component:
+        component: registryDocs(
+          "dialog",
+          "Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription",
           "A responsive dialog: centered on desktop and positioned near the bottom with an 8px inset on the left, right, and bottom on small screens.",
+        ),
       },
     },
   },

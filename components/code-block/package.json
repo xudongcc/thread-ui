@@ -6,6 +6,7 @@
   "dependencies": {
     "@radix-ui/react-use-controllable-state": "^1.2.6",
     "@repo/button": "workspace:*",
+    "@repo/common": "workspace:*",
     "@repo/locales": "workspace:*",
     "@repo/select": "workspace:*",
     "@shikijs/transformers": "^4.4.3",

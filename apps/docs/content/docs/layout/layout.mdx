@@ -36,7 +36,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   useSidebar,
-} from "@/components/ui/sidebar";
+} from "@/components/thread-ui/sidebar";
 
 function Navigation() {
   const { isMobile, setOpenMobile } = useSidebar();
@@ -92,7 +92,7 @@ function Navigation() {
 </Layout>;
 ```
 
-Layout does not generate navigation. Compose shadcn sidebar groups, menu items,
+Layout does not generate navigation. Compose Thread UI sidebar groups, menu items,
 and badges as needed. Framework links use the menu button's native `render` prop.
 After accepting navigation, call `setOpenMobile(false)` to dismiss the drawer.
 
@@ -102,7 +102,7 @@ The sidebar spans the full height beside the main content. Use
 `<LayoutSidebar collapsible="icon">` with the default sidebar variant. `LayoutContent`
 renders the native `SidebarInset` as its outer element, but its inset styling is
 only activated by `variant="inset"`. With the default variant, content fills the
-available space without outer margins, rounded corners, or a shadow. shadcn
+available space without outer margins, rounded corners, or a shadow. Thread UI
 handles the sidebar border and collapsed width.
 
 `Layout` uses `bg-sidebar`; `LayoutContent` uses `bg-canvas`. Customize the existing
@@ -110,7 +110,7 @@ handles the sidebar border and collapsed width.
 fill the available width. For a right-side Sidebar, compose
 LayoutContent before `<LayoutSidebar side="right">` to match the native flex layout.
 
-`LayoutContent` composes Base UI ScrollArea with shadcn scrollbars. SidebarInset is
+`LayoutContent` composes Base UI ScrollArea with Thread UI scrollbars. SidebarInset is
 the single `main` landmark; its scrolling viewport is a div. Native attributes,
 `ref`, and `className` apply to the outer main element; `onScroll` applies to the
 inner viewport (`data-slot="layout-content-viewport"`). Use one LayoutContent per
@@ -125,20 +125,20 @@ is `100svh`; the native desktop sidebar is fixed to the viewport.
 ## Collapsing and mobile
 
 Use `<LayoutSidebar collapsible="icon">` for a desktop icon rail. The default is
-expanded. `LayoutSidebarHeader` includes a shadcn `SidebarTrigger` with Tooltip. It stays
+expanded. `LayoutSidebarHeader` includes a Thread UI `SidebarTrigger` with Tooltip. It stays
 visible when expanded. On the collapsed rail, the logo appears by default;
 hovering the header or focusing its trigger reveals the expand icon. The built-in
 `aria-label` and Tooltip use `layout.expandNavigation` and `layout.collapseNavigation`
 from the locale dictionary. `LayoutSidebarTitle` truncates long titles and hides
 automatically in the icon rail. `LayoutSidebarLogo` accepts your own image, SVG,
 or logo component. Omitting the logo keeps the collapsed trigger visible.
-These three components forward native attributes and refs; Header targets shadcn
+These three components forward native attributes and refs; Header targets Thread UI
 SidebarHeader, while Logo and Title render spans.
 Add `tooltip` and `aria-label` to icon-only navigation buttons, and hide custom
 text with `group-data-[collapsible=icon]:hidden`. SidebarAccountMenu automatically
 reduces its default trigger to the avatar.
 
-Below 768px, Sidebar opens as the existing shadcn Sheet with Escape/outside-click
+Below 768px, Sidebar opens as the existing Thread UI Sheet with Escape/outside-click
 dismissal and focus management. For a collapsible `LayoutSidebar`, `LayoutContent`
 places a 44px navigation trigger at the bottom left. PageHeader stays pinned
 at the top while the main content scrolls. Move any workspace name previously
@@ -175,10 +175,10 @@ import { Page } from "@/components/thread-ui/page";
 
 ### Sidebar options
 
-`LayoutSidebar` accepts the native shadcn Sidebar props and children, including
-`side`, `variant`, `collapsible`, and `className`. Continue using shadcn
+`LayoutSidebar` accepts the native Thread UI Sidebar props and children, including
+`side`, `variant`, `collapsible`, and `className`. Continue using Thread UI
 `SidebarContent` and `SidebarFooter` inside it. Use `LayoutSidebarHeader` for the
-built-in branding behavior, or shadcn `SidebarHeader` for a fully custom header.
+built-in branding behavior, or Thread UI `SidebarHeader` for a fully custom header.
 
 Omitting `LayoutSidebar` or using `collapsible="none"` leaves the viewport
 at full height with no navigation bar. A supplied toolbar action still reserves space. Desktop layouts also use

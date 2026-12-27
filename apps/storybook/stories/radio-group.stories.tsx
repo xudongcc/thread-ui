@@ -1,4 +1,5 @@
 import { expect, fn } from "storybook/test";
+import { registryDocs } from "./utils/registry-docs";
 import { testOnly } from "./utils/test-only";
 import { ControlledRadioGroupExample } from "./examples/radio-group";
 import implementation from "./examples/radio-group.tsx?raw";
@@ -25,8 +26,11 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component:
+        component: registryDocs(
+          "radio-group",
+          "RadioGroup, RadioGroupItem",
           "### Props API\nPass an `items` array to use the default layout. The first example uses this API.\n\n### Composition API\nCompose `RadioGroupItem` children for custom content, omitting `items`. Both APIs support controlled values and disabled options.",
+        ),
       },
     },
   },

@@ -6,7 +6,12 @@ import { PreviewSource } from "./source";
 import { PreviewContent } from "./content";
 import { PreviewRender } from "./render";
 import { PreviewCode } from "./code";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/thread-ui/tabs";
 import { cn } from "@/lib/utils";
 
 interface PreviewProps {
@@ -29,19 +34,11 @@ export const Preview = async ({
     (module) => module.default,
   );
 
-  const parsedCode = code
-    .replace(/@repo\/shadcn-ui\//g, "@/")
-    .replace(/@repo\//g, "@/components/thread-ui/")
-
-    // Remove typography import
-    .replace(
-      /^import\s+["']@\/components\/ui\/thread-ui\/typography["'];?\n?/gm,
-      "",
-    );
+  const parsedCode = code.replace(/@repo\//g, "@/components/thread-ui/");
 
   const sourceComponentNames =
     parsedCode
-      .match(/@\/components\/ui\/thread-ui\/([^'"`]+)/g)
+      .match(/@\/components\/thread-ui\/[a-z0-9/-]+/g)
       ?.map((match) => match.replace("@/components/thread-ui/", "")) || [];
 
   const sourceComponents: { name: string; source: string }[] = [];
@@ -53,7 +50,7 @@ export const Preview = async ({
 
     try {
       const source = await readFile(
-        join(process.cwd(), "..", "..", "packages", fileName),
+        join(process.cwd(), "..", "..", "components", fileName),
         "utf-8",
       );
 

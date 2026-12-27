@@ -70,8 +70,16 @@ test("public registry dependencies keep package versions", async () => {
     );
 
     const pagePackage = await getPackage("page");
-    assert.ok(pagePackage.registryDependencies?.includes("popover"));
-    assert.ok(pagePackage.registryDependencies?.includes("use-mobile"));
+    assert.ok(
+      pagePackage.registryDependencies?.includes(
+        "https://thread-ui.vercel.app/r/popover.json",
+      ),
+    );
+    assert.ok(
+      pagePackage.registryDependencies?.includes(
+        "https://thread-ui.vercel.app/r/use-mobile.json",
+      ),
+    );
     const layout = await getPackage("layout");
     assert.ok(
       layout.registryDependencies?.includes(

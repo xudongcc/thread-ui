@@ -15,8 +15,8 @@ import {
   ComboboxItem,
   ComboboxList,
   ComboboxValue,
-} from "@/components/ui/combobox";
-import { Spinner } from "@/components/ui/spinner";
+} from "@/components/thread-ui/combobox";
+import { Spinner } from "@/components/thread-ui/spinner";
 
 type DataFilterDefaultSelectFieldValue = Array<string> | string | undefined;
 type DataFilterDefaultSelectFieldChangeValue = Array<string> | undefined;

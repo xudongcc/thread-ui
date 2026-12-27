@@ -27,9 +27,6 @@ const config: StorybookConfig = {
       ),
       include: [
         fileURLToPath(new URL("../../../components/**/*.tsx", import.meta.url)),
-        fileURLToPath(
-          new URL("../../../packages/shadcn-ui/**/*.tsx", import.meta.url),
-        ),
       ],
       exclude: ["**/node_modules/**", "**/__tests__/**"],
     },

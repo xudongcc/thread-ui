@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
+    "@repo/input": "workspace:*",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-number-format": "^5.4.5"

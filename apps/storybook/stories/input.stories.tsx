@@ -1,4 +1,5 @@
 import { expect } from "storybook/test";
+import { registryDocs } from "./utils/registry-docs";
 import { testOnly } from "./utils/test-only";
 import { ControlledInputExample } from "./examples/input";
 import implementation from "./examples/input.tsx?raw";
@@ -8,6 +9,17 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Input } from "@/components/thread-ui/input";
 
 const meta = {
+  parameters: {
+    docs: {
+      description: {
+        component: registryDocs(
+          "input",
+          "Input, InputControl",
+          "Use Input for a labelled field with a description and error message. InputControl renders the bare control for an existing Field.",
+        ),
+      },
+    },
+  },
   id: "components-input",
   title: "Forms/Input",
   component: Input,

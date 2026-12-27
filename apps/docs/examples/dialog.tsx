@@ -11,7 +11,7 @@ import {
   DialogTrigger,
 } from "@/components/thread-ui/dialog";
 import { Button } from "@/components/thread-ui/button";
-import { Input } from "@/components/ui/input";
+import { InputControl as Input } from "@/components/thread-ui/input";
 import { Label } from "@/components/thread-ui/label";
 
 const Example = () => (

@@ -62,7 +62,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/components/ui/sidebar";
+} from "@/components/thread-ui/sidebar";
 import { toast } from "@/components/thread-ui/toast";
 
 const workspaces = [

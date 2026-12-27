@@ -1,10 +1,11 @@
 {
   "name": "@repo/empty",
-  "description": "A props-driven empty state component built on top of shadcn/ui.",
+  "description": "An empty state with optional media, description and actions.",
   "version": "0.0.0",
   "private": true,
   "dependencies": {
     "@repo/button": "workspace:*",
+    "class-variance-authority": "^0.7.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

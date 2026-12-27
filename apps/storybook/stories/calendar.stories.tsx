@@ -1,4 +1,5 @@
 import { expect } from "storybook/test";
+import { registryDocs } from "./utils/registry-docs";
 import { testOnly } from "./utils/test-only";
 import { SingleCalendar } from "./examples/calendar";
 import { RangeCalendar } from "./examples/calendar-range";
@@ -25,8 +26,11 @@ const meta = {
     docs: {
       source: withExampleSource(implementation),
       description: {
-        component:
+        component: registryDocs(
+          "calendar",
+          "Calendar",
           "Localized calendar supporting single, multiple, and range selection. Example dates are fixed for reproducible previews; use the language toolbar to inspect translations.",
+        ),
       },
     },
   },

@@ -1,12 +1,15 @@
 {
   "name": "@repo/layout",
-  "description": "Two-column application shell with shadcn sidebar and independently scrolling content.",
+  "description": "Two-column application shell with Thread UI sidebar and independently scrolling content.",
   "version": "0.0.0",
   "private": true,
   "dependencies": {
     "@base-ui/react": "^1.8.0",
     "@repo/button": "workspace:*",
     "@repo/locales": "workspace:*",
+    "@repo/scroll-area": "workspace:*",
+    "@repo/sidebar": "workspace:*",
+    "@repo/tooltip": "workspace:*",
     "lucide-react": "^1.48.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

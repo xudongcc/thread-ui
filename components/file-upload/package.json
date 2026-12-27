@@ -4,7 +4,9 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
+    "@repo/attachment": "workspace:*",
     "@repo/button": "workspace:*",
+    "@repo/empty": "workspace:*",
     "@repo/locales": "workspace:*",
     "lucide-react": "^1.48.0",
     "p-queue": "^9.3.3",

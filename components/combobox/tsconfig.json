@@ -1,0 +1,12 @@
+{
+  "extends": "@repo/tsconfig/nextjs.json",
+  "compilerOptions": {
+    "paths": {
+      "@/components/thread-ui/*": ["../../components/*"],
+      "@/lib/*": ["../../lib/*"],
+      "@/hooks/use-mobile": ["../../hooks/use-mobile/use-mobile"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules"]
+}

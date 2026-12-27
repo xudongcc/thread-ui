@@ -1,4 +1,5 @@
 import { expect, waitFor, within } from "storybook/test";
+import { registryDocs } from "./utils/registry-docs";
 import { DestructiveAlertDialogExample } from "./examples/alert-dialog-destructive";
 import destructiveSource from "./examples/alert-dialog-destructive.tsx?raw";
 import { testOnly } from "./utils/test-only";
@@ -27,8 +28,11 @@ const meta = {
       source: withExampleSource(exampleSource),
       story: { inline: false, height: "400px" },
       description: {
-        component:
+        component: registryDocs(
+          "alert-dialog",
+          "alertDialog, AlertDialogProvider",
           "### Function API\nCall `await alertDialog(options)` after mounting AppProvider or AlertDialogProvider. It resolves to a boolean. This is the default example.\n\n### Composition API\nImport AlertDialog and its parts from the same entry point. No provider is required; control `open` to close after confirmation. This component does not have a single-component Props API.",
+        ),
       },
     },
   },

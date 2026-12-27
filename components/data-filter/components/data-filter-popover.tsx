@@ -5,7 +5,8 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@/components/thread-ui/popover";
+import { mergeClassName } from "@/components/thread-ui/common";
 import { cn } from "@/lib/utils";
 
 export type DataFilterPopoverProps = ComponentProps<typeof Popover>;
@@ -35,7 +36,7 @@ export function DataFilterPopoverContent({
     <PopoverContent
       align={align}
       data-slot="data-filter-popover-content"
-      className={cn(
+      className={mergeClassName(
         "grid w-fit max-w-64 min-w-48 gap-1 rounded-2xl p-2",
         className,
       )}

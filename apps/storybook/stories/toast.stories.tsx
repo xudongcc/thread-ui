@@ -1,4 +1,5 @@
 import { expect, waitFor, within } from "storybook/test";
+import { registryDocs } from "./utils/registry-docs";
 import { testOnly } from "./utils/test-only";
 import { functionSource, withExampleSource } from "./utils/example-source";
 import { ToastExample, restoreFile } from "./examples/toast";
@@ -27,8 +28,11 @@ const meta = {
       source: withExampleSource(exampleSource),
       story: { inline: false, height: "360px" },
       description: {
-        component:
+        component: registryDocs(
+          "toast",
+          "toast, ToastProvider",
           "### Function API\nCall `toast.add(options)` for global notifications with status types and optional actions. AppProvider or ToastProvider installs the toaster. Each docs example is isolated to prevent duplicate global notifications. Thread UI exposes this function API rather than a composed toast component.",
+        ),
       },
     },
   },

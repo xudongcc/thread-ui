@@ -7,6 +7,7 @@
     "@repo/button": "workspace:*",
     "@repo/calendar": "workspace:*",
     "@repo/locales": "workspace:*",
+    "@repo/popover": "workspace:*",
     "@repo/time-picker": "workspace:*",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

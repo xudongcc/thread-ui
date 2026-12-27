@@ -36,16 +36,16 @@ import type {
 
 import { Empty } from "@/components/thread-ui/empty";
 import { Button } from "@/components/thread-ui/button";
-import { ButtonGroup } from "@/components/ui/button-group";
-import { Checkbox } from "@/components/ui/checkbox";
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { ButtonGroup } from "@/components/thread-ui/button-group";
+import { Checkbox } from "@/components/thread-ui/checkbox";
+import { ScrollArea, ScrollBar } from "@/components/thread-ui/scroll-area";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@/components/thread-ui/dropdown-menu";
 import {
   Table,
   TableBody,
@@ -53,7 +53,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@/components/thread-ui/table";
 import { cn } from "@/lib/utils";
 
 export type * from "./types";

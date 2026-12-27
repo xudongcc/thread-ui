@@ -13,7 +13,13 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
+    "@repo/accordion": "workspace:*",
+    "@repo/attachment": "workspace:*",
     "@repo/default-theme": "workspace:*",
+    "@repo/input": "workspace:*",
+    "@repo/resizable": "workspace:*",
+    "@repo/sidebar": "workspace:*",
+    "@repo/tabs": "workspace:*",
     "@vercel/analytics": "^2.0.1",
     "fumadocs-core": "16.15.14",
     "fumadocs-mdx": "15.4.5",

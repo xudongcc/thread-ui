@@ -4,8 +4,13 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
+    "@repo/avatar": "workspace:*",
     "@repo/button": "workspace:*",
+    "@repo/common": "workspace:*",
+    "@repo/dropdown-menu": "workspace:*",
     "@repo/locales": "workspace:*",
+    "@repo/spinner": "workspace:*",
+    "@repo/use-mobile": "workspace:*",
     "lucide-react": "^1.48.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

@@ -9,6 +9,8 @@ Use `apps/docs/lib/package.ts` to trace file discovery, dependency extraction an
 | `libs/<name>/<name>.ts`   | `registry:lib` resolves the configured lib alias                             |
 | `themes/<name>/theme.css` | `registry:theme` merges tokens and CSS into the configured stylesheet        |
 
+UI imports resolve under `@/components/thread-ui/`. Declare each dependency in the owning package, including `@repo/use-mobile` for the mobile hook. The registry derives transitive item URLs from those manifests. Check the standalone registry suite for cycles, undeclared edges and vendor imports. Keep the optional shadcn reference outside application and test paths.
+
 Keep each public name unique across groups and give the item its own package manifest. Check runtime dependencies against the imports. Keep test tools out of consumer dependencies and fixtures inside `__tests__/`.
 
 ## Example: add a non-React utility

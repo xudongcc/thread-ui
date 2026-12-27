@@ -3,7 +3,7 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from "@/components/ui/resizable";
+} from "@/components/thread-ui/resizable";
 import { cn } from "@/lib/utils";
 
 interface PreviewContentProps {

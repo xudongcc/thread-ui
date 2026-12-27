@@ -10,6 +10,7 @@ Components with a Props API open with that usage first. See [API Usage](?path=/d
 for separate Props API, Composition API, and Function API examples and the supported modes of each component.
 
 - Browse components by functional area: **Actions**, **Forms**, **Data**, **Display**, **Feedback**, and **Layout**. Each component includes interactive examples, component states, and generated API documentation.
+- [Primitive migration](?path=/docs/foundations-primitive-migration--docs) explains the install graph. **Primitives** documents the building blocks and their keyboard behavior.
 - **Foundations / AppProvider** demonstrates translated confirmation dialogs and toast notifications.
 - Use **Controls** to edit props, the **theme** toolbar to switch light/dark mode, and the **language** toolbar to test English/Chinese component translations within the same story. There are no separate Chinese stories. Example labels remain as authored unless the story explicitly translates them.
 - Use the viewport toolbar to check narrow layouts, including Layout, SidebarAccountMenu, Page, PageLayout, Dialog, and Select; screen-size variations do not need separate stories.
@@ -28,6 +29,17 @@ Every visual package under `components/` has its own Storybook entry:
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td>Primitives</td>
+      <td>
+        Accordion, Attachment, Avatar, ButtonGroup, Checkbox, Combobox,
+        DropdownMenu, InputGroup, Popover, Resizable, ScrollArea, Sheet,
+        Sidebar, Skeleton, Spinner, Switch, Table, Tabs, Tooltip
+      </td>
+      <td>
+        Keyboard input, overlays, focus return, grouping, scrolling and sizing
+      </td>
+    </tr>
     <tr>
       <td>Foundations</td>
       <td>AppProvider</td>

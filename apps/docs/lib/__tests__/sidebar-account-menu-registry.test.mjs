@@ -14,10 +14,10 @@ test("standalone sidebar user menu installs its mobile hook and menu dependencie
     );
     for (const dependency of [
       "https://thread-ui.vercel.app/r/button.json",
-      "dropdown-menu",
-      "avatar",
-      "spinner",
-      "use-mobile",
+      "https://thread-ui.vercel.app/r/dropdown-menu.json",
+      "https://thread-ui.vercel.app/r/avatar.json",
+      "https://thread-ui.vercel.app/r/spinner.json",
+      "https://thread-ui.vercel.app/r/use-mobile.json",
     ]) {
       assert.ok(
         item.registryDependencies.includes(dependency),

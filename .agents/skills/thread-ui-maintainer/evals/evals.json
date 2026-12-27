@@ -130,6 +130,17 @@
         "Avoids inventing a variant or exposing a new prop.",
         "Declares class-variance-authority in the owning package and verifies the generated registry dependencies."
       ]
+    },
+    {
+      "id": 13,
+      "prompt": "上游的复合组件改用了 Thread UI 的 Popover 和 useIsMobile，本地可运行，安装后找不到模块。如何排查？",
+      "expected_output": "Verify the registry graph against a clean consumer.",
+      "files": [],
+      "expectations": [
+        "Checks the owning package for @repo/popover and @repo/use-mobile dependencies.",
+        "Checks generated registry URLs and the hook alias without adding a shadcn primitive.",
+        "Runs registry tests and installs the changed parent in a disposable project."
+      ]
     }
   ]
 }
