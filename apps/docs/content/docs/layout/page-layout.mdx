@@ -18,7 +18,7 @@ semantic structure.
 ## Installation
 
 ```bash
-pnpm dlx shadcn@latest add @thread-ui/page-layout
+pnpm dlx shadcn@latest add @thread-ui/page-layout @thread-ui/card
 ```
 
 ## Usage
@@ -60,14 +60,14 @@ no heading. The section consumes `title` instead of forwarding a native tooltip.
 
 ## Group content with Card
 
-On a canvas background, give each independent work area one shadcn `Card`.
+On a canvas background, give each independent work area one [Thread UI Card](/docs/layout/card).
 Keep page navigation and page actions in the header. A list usually groups
 its filters, results, empty state and pagination in one `CardContent`.
 When a separate editor already renders a Card, place it beside the list
 in the same section. Check shared components before adding another surface.
 
 ```tsx
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/thread-ui/card";
 
 <PageLayout>
   <PageLayoutSection span="2/3">
@@ -79,7 +79,7 @@ import { Card, CardContent } from "@/components/ui/card";
     </Card>
   </PageLayoutSection>
   <PageLayoutSection span="1/3">
-    <Card size="sm">
+    <Card>
       <CardContent>Properties</CardContent>
     </Card>
   </PageLayoutSection>
@@ -87,9 +87,9 @@ import { Card, CardContent } from "@/components/ui/card";
 ```
 
 Use the theme's `bg-card` and `bg-canvas` colors in light and dark modes.
-Card provides its own surface and padding. Use dividers for rows and replies
-within the same group. A bare layout section is useful for links or a short
-status message. Keep card markup in the consuming page or shared feature.
+Use dividers for rows and replies within the same group. A bare layout section
+is useful for links or a short status message. Keep card markup in the consuming
+page or shared feature.
 
 ## Layout Patterns
 
@@ -165,7 +165,15 @@ and above, fractional sections use a six-column grid. Because the breakpoint is
 a container query, a layout inside a narrow panel remains stacked even when the
 browser viewport is wide; nested layouts respond to their own width.
 
-The grid and plain sections use `gap-4` (`1rem` by default). Sections with a title or description use `gap-3` internally.
+Section headings and descriptions align with the card edge. Leave 2px between
+the title and description and 12px between the heading group and its content.
+Plain sections have a 16px gap. Stacked sections with a heading group have
+28px above them on phones and 32px from the `md` breakpoint. The first section
+has no extra top margin. Side-by-side sections keep their top edges aligned.
+
+[Card](/docs/layout/card) controls its own padding, including outside a section.
+Install it alongside `page-layout` when using the card examples.
+
 Only visible items take part in the gap. When a narrow view uses
 `display: contents` on a section, the outer grid provides spacing between
 its children. Keep related inline actions in a row wrapper so they retain

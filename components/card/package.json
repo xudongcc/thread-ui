@@ -1,0 +1,16 @@
+{
+  "name": "@repo/card",
+  "description": "A responsive surface for a related group of content and actions.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@repo/tsconfig": "workspace:*",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}

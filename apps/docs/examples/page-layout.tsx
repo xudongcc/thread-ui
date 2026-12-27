@@ -8,12 +8,12 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/components/thread-ui/card";
 
 const Example = () => (
   <PageLayout className="w-full max-w-5xl">
     <PageLayoutSection>
-      <Card className="bg-muted/40" size="sm">
+      <Card className="bg-muted/40">
         <CardHeader>
           <CardTitle>Summer sale is live</CardTitle>
           <CardDescription>

@@ -2,7 +2,12 @@ import {
   PageLayout,
   PageLayoutSection,
 } from "@/components/thread-ui/page-layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/thread-ui/card";
 
 const Metric = ({ label, value }: { label: string; value: string }) => (
   <Card>

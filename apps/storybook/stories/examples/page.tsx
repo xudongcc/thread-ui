@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { PageProps } from "@/components/thread-ui/page";
 import { Page } from "@/components/thread-ui/page";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/thread-ui/card";
 
 export function PagePaginationExample(args: PageProps) {
   const products = [

@@ -7,6 +7,12 @@ import {
   PageLayout,
   PageLayoutSection,
 } from "@/components/thread-ui/page-layout";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "@/components/thread-ui/card";
 import "../styles.css";
 
 for (const [variant, maximum, left, right, ratio] of [
@@ -30,10 +36,14 @@ for (const [variant, maximum, left, right, ratio] of [
       root.render(
         <Page variant={variant}>
           <PageLayout data-testid="grid">
-            <PageLayoutSection data-testid="first" span={left}>
+            <PageLayoutSection data-testid="first" span={left} title="Primary">
               Details
             </PageLayoutSection>
-            <PageLayoutSection data-testid="second" span={right}>
+            <PageLayoutSection
+              data-testid="second"
+              span={right}
+              title="Secondary"
+            >
               Options
             </PageLayoutSection>
           </PageLayout>
@@ -63,7 +73,7 @@ for (const [variant, maximum, left, right, ratio] of [
         );
         expect(second.right).toBeCloseTo(grid.right, 1);
       } else {
-        expect(second.top).toBeGreaterThan(first.bottom);
+        expect(second.top - first.bottom).toBe(32);
         expect(first.width).toBe(grid.width);
         expect(second.width).toBe(grid.width);
       }
@@ -156,4 +166,73 @@ test("Page owns the h1 and only titled sections render h2 headings", async ({
   }
   await expect.element(page.getByText("Your details")).toBeVisible();
   await expect.element(page.getByText("Additional options")).toBeVisible();
+});
+
+test("section headings align with cards and stacked groups use responsive spacing", async ({
+  onTestFinished,
+}) => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  onTestFinished(() => {
+    root.unmount();
+    host.remove();
+  });
+  flushSync(() =>
+    root.render(
+      <>
+        <PageLayout>
+          <PageLayoutSection
+            description="Choose your language"
+            title="Workspace"
+          >
+            <Card>
+              <CardContent>Language</CardContent>
+            </Card>
+          </PageLayoutSection>
+          <PageLayoutSection title="Issues">
+            <Card>
+              <CardContent>Labels</CardContent>
+            </Card>
+          </PageLayoutSection>
+          <PageLayoutSection>More settings</PageLayoutSection>
+        </PageLayout>
+        <Card>
+          <CardHeader>Standalone</CardHeader>
+          <CardContent>Content</CardContent>
+          <CardFooter>Actions</CardFooter>
+        </Card>
+      </>,
+    ),
+  );
+  const grid = host.firstElementChild!;
+  const [first, second, plain] = grid.children;
+  const box = (el: Element) => el.getBoundingClientRect();
+  for (const [width, padding, gap] of [
+    [390, 12, 28],
+    [768, 16, 32],
+  ] as const) {
+    await page.viewport(width, 800);
+    const standalone = host.lastElementChild!;
+    expect(getComputedStyle(standalone).paddingBlockStart).toBe(padding + "px");
+    for (const child of standalone.children) {
+      expect(getComputedStyle(child).paddingInlineStart).toBe(padding + "px");
+    }
+    const title = box(first.querySelector("h2")!);
+    const description = box(first.querySelector("h2")!.nextElementSibling!);
+    expect(title.top).toBe(box(grid).top);
+    expect(description.top - title.bottom).toBe(2);
+    expect(description.left).toBe(title.left);
+    expect(box(second).top - box(first).bottom).toBe(gap);
+    expect(box(plain).top - box(second).bottom).toBe(16);
+    for (const section of [first, second]) {
+      const card = section.querySelector('[data-slot="card"]')!;
+      expect(box(card).left).toBe(box(section.querySelector("h2")!).left);
+      expect(box(card).top - box(section.firstElementChild!).bottom).toBe(12);
+      expect(getComputedStyle(card).paddingBlockStart).toBe(padding + "px");
+      expect(getComputedStyle(card.firstElementChild!).paddingInlineStart).toBe(
+        padding + "px",
+      );
+    }
+  }
 });

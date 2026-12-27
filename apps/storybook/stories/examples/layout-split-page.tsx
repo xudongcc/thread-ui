@@ -23,7 +23,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/components/thread-ui/card";
 import { Badge } from "@/components/thread-ui/badge";
 import { Select } from "@/components/thread-ui/select";
 import { Textarea } from "@/components/thread-ui/textarea";

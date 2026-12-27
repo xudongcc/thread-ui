@@ -1,7 +1,12 @@
 import { FormLayout, FormLayoutItem } from "@/components/thread-ui/form-layout";
 import { Input } from "@/components/thread-ui/input";
 import { Textarea } from "@/components/thread-ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/thread-ui/card";
 
 export default function Example() {
   return (

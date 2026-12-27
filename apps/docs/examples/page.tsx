@@ -1,7 +1,7 @@
 "use client";
 
 import { Page } from "@/components/thread-ui/page";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/thread-ui/card";
 
 export default function Example() {
   return (

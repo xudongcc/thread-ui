@@ -22,7 +22,7 @@ import {
   createDataTableColumnHelper,
 } from "@/components/thread-ui/data-table";
 import { DataFilter } from "@/components/thread-ui/data-filter";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/thread-ui/card";
 import { Badge } from "@/components/thread-ui/badge";
 
 type Order = {
