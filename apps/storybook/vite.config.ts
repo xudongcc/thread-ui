@@ -12,6 +12,8 @@ export default defineConfig({
     // startup so opening a new story cannot invalidate modules already in use.
     include: [
       "@repo/combobox > @base-ui/react",
+      "@repo/bubble > @base-ui/react/merge-props",
+      "@repo/bubble > @base-ui/react/use-render",
       "@repo/dropdown-menu > @base-ui/react/menu",
       "@repo/popover > @base-ui/react/popover",
       "@repo/radio-group > @base-ui/react/radio",

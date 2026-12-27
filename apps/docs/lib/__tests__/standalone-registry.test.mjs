@@ -156,3 +156,21 @@ test("every registry dependency resolves locally without shadcn UI imports", asy
     process.chdir(cwd);
   }
 });
+
+test("conversation components and alerts install without a shadcn runtime", async () => {
+  for (const name of ["alert", "bubble", "message", "message-scroller"]) {
+    const item = await getItem(name);
+    assert.ok(
+      item.dependencies.some((dep) => dep.startsWith("tailwind-variants@")),
+    );
+    assert.ok(!item.dependencies.some((dep) => dep.startsWith("@shadcn/")));
+    assert.deepEqual(
+      item.registryDependencies,
+      name === "message-scroller"
+        ? ["button", "common"].map(
+            (part) => `https://thread-ui.vercel.app/r/${part}.json`,
+          )
+        : [],
+    );
+  }
+});
