@@ -114,3 +114,14 @@ export const WithIcon: Story = {
 export const IconOnly: Story = {
   args: { children: <Plus />, size: "icon", "aria-label": "Create project" },
 };
+
+export const DarkVariants: Story = {
+  ...Variants,
+  decorators: [
+    (Story) => (
+      <div className="dark bg-background text-foreground rounded-xl p-4">
+        <Story />
+      </div>
+    ),
+  ],
+};
