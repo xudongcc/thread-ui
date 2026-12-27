@@ -34,7 +34,7 @@ Define each component’s base classes once at module scope with `cva()`. Apply 
 ```tsx
 import { cva } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils.js";
 
 const bodyVariants = cva("min-w-0 px-3 md:px-4");
 
