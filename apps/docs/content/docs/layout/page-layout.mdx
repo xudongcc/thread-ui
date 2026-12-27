@@ -87,9 +87,9 @@ import { Card, CardContent } from "@/components/ui/card";
 ```
 
 Use the theme's `bg-card` and `bg-canvas` colors in light and dark modes.
-Card provides its own surface and padding. Use dividers for rows and replies
-within the same group. A bare layout section is useful for links or a short
-status message. Keep card markup in the consuming page or shared feature.
+Use dividers for rows and replies within the same group. A bare layout section
+is useful for links or a short status message. Keep card markup in the consuming
+page or shared feature.
 
 ## Layout Patterns
 
@@ -165,7 +165,17 @@ and above, fractional sections use a six-column grid. Because the breakpoint is
 a container query, a layout inside a narrow panel remains stacked even when the
 browser viewport is wide; nested layouts respond to their own width.
 
-The grid and plain sections use `gap-4` (`1rem` by default). Sections with a title or description use `gap-3` internally.
+Section headings and descriptions align with the card edge. Leave 2px between
+the title and description and 12px between the heading group and its content.
+Plain sections have a 16px gap. Stacked sections with a heading group have
+28px above them on phones and 32px from the `md` breakpoint. The first section
+has no extra top margin. Side-by-side sections keep their top edges aligned.
+
+The Card primitive in these examples uses 12px padding on phones and 16px
+from `md` for both sizes. To match it, set `[--card-spacing:--spacing(3)] md:[--card-spacing:--spacing(4)]`
+on your local Card and remove any size-specific spacing override.
+Installing `page-layout` leaves the app’s Card unchanged.
+
 Only visible items take part in the gap. When a narrow view uses
 `display: contents` on a section, the outer grid provides spacing between
 its children. Keep related inline actions in a row wrapper so they retain
