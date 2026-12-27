@@ -36,8 +36,6 @@ export type LayoutSidebarHeaderProps = ComponentProps<typeof SidebarHeader>;
 export type LayoutSidebarLogoProps = ComponentProps<"span">;
 export type LayoutSidebarTitleProps = ComponentProps<"span">;
 export type LayoutContentProps = ComponentProps<"main"> & {
-  mobileTitle?: string;
-  mobileNavigation?: "header" | "toolbar";
   toolbarAction?: ReactNode;
 };
 
@@ -239,8 +237,6 @@ function LayoutToolbar({
 /** SidebarInset main landmark with an independently scrolling viewport. */
 export function LayoutContent({
   id: suppliedId,
-  mobileTitle,
-  mobileNavigation = "header",
   toolbarAction,
   className,
   children,
@@ -251,8 +247,7 @@ export function LayoutContent({
   if (!context) throw new Error("LayoutContent must be inside Layout.");
   const { defaultContentId, hasMobileNavigation, registerContent } = context;
   const { isMobile } = useSidebar();
-  const toolbarNavigation =
-    isMobile && hasMobileNavigation && mobileNavigation === "toolbar";
+  const toolbarNavigation = isMobile && hasMobileNavigation;
   const hasToolbar = toolbarNavigation || Boolean(toolbarAction);
   const id = suppliedId ?? defaultContentId;
   useEffect(() => {
@@ -276,31 +271,24 @@ export function LayoutContent({
           {toolbarAction}
         </LayoutToolbar>
       )}
-      {hasMobileNavigation && mobileNavigation === "header" && (
-        <div className="bg-sidebar flex shrink-0 items-center gap-2 border-b px-3 py-2 md:hidden">
-          <SidebarTrigger data-slot="layout-mobile-navigation" size="icon-lg" />
-          {mobileTitle && (
-            <span className="truncate text-sm font-medium">{mobileTitle}</span>
-          )}
-        </div>
-      )}
       <ScrollArea.Root className="relative min-h-0 flex-1">
         <ScrollArea.Viewport
           data-slot="layout-content-viewport"
           className={cn(
-            "focus-visible:ring-ring/50 size-full overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-inset",
+            "focus-visible:ring-ring/50 size-full overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:has-data-[slot=page-header]:scroll-pt-16",
             hasToolbar && "scroll-pb-(--toolbar-clearance)",
           )}
-          onScroll={onScroll}
+          onScroll={(event) => {
+            const viewport = event.currentTarget;
+            viewport.toggleAttribute("data-scrolled", viewport.scrollTop > 0);
+            onScroll?.(event);
+          }}
         >
           <ScrollArea.Content
             data-slot="layout-content-body"
             className={cn(
               "flex min-h-full min-w-0! flex-col",
-              hasToolbar
-                ? "pb-(--toolbar-clearance)"
-                : hasMobileNavigation &&
-                    "pb-[env(safe-area-inset-bottom)] md:pb-0",
+              hasToolbar && "pb-(--toolbar-clearance)",
             )}
           >
             {children}

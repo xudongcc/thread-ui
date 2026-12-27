@@ -27,7 +27,7 @@ const meta = {
       story: { inline: false, height: "720px" },
       description: {
         component:
-          "Two-column application layout with full-height sidebar navigation and independently scrolling content. The sidebar collapses to an icon rail on desktop and opens as a drawer on mobile. Compose LayoutSidebar, SidebarAccountMenu, and LayoutContent directly. The default sidebar variant keeps content flush with the viewport. LayoutSidebar automatically enables mobile navigation above the scrolling viewport.",
+          "Two-column application layout with full-height sidebar navigation and independently scrolling content. The sidebar collapses to an icon rail on desktop and opens as a drawer on mobile. Compose LayoutSidebar, SidebarAccountMenu, and LayoutContent directly. The default sidebar variant keeps content flush with the viewport. On phones the drawer button floats at the bottom left and the page header stays at the top.",
       },
     },
   },

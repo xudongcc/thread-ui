@@ -282,9 +282,12 @@ for (const width of [320, 1024]) {
           expect(getComputedStyle(label).textOverflow).toBe("ellipsis");
           expect(getComputedStyle(label).whiteSpace).toBe("nowrap");
           expect(getComputedStyle(element).fontSize).toBe(
-            width === 320 ? "18px" : "20px",
+            width === 320 ? "14px" : "20px",
           );
-          if (ancestors === 0) expect(title.left).toBeCloseTo(header.left);
+          if (ancestors === 0)
+            expect(title.left).toBeCloseTo(
+              header.left + (width === 320 ? 16 : 0),
+            );
           else {
             const nav = page
               .getByRole("navigation")
@@ -301,17 +304,32 @@ for (const width of [320, 1024]) {
               .element()
               .getBoundingClientRect();
             expect(title.right).toBeLessThanOrEqual(buttons.left);
-            expect(buttons.right).toBeCloseTo(header.right);
+            expect(buttons.right).toBeCloseTo(
+              header.right - (width === 320 ? 16 : 0),
+            );
             expect(
               Math.abs(
                 title.top + title.height / 2 - buttons.top - buttons.height / 2,
               ),
             ).toBeLessThan(2);
             await expect
-              .element(page.getByRole("button", { name: "Save" }))
+              .element(
+                page.getByRole("button", {
+                  name: width === 320 ? "More actions" : "Save",
+                }),
+              )
               .toBeVisible();
-          } else expect(title.right).toBeCloseTo(header.right);
-          if (description) {
+          } else
+            expect(title.right).toBeCloseTo(
+              header.right - (width === 320 ? 16 : 0),
+            );
+          if (width === 320) {
+            expect(header.height).toBe(64);
+            if (description)
+              await expect
+                .element(page.getByTestId("description"))
+                .not.toBeVisible();
+          } else if (description) {
             const paragraph = page.getByTestId("description");
             await expect.element(paragraph).toBeVisible();
             const bounds = paragraph.element().getBoundingClientRect();
@@ -359,7 +377,14 @@ for (const width of [375, 1024]) {
         </Page>
       </form>,
     );
-    const save = page.getByRole("button", { name: "Save" });
+    const save = page.getByRole("button", {
+      name: width === 375 ? "More actions" : "Save",
+    });
+    await expect.element(save).toBeVisible();
+    if (width === 375)
+      await expect
+        .poll(() => save.element().getBoundingClientRect().width)
+        .toBe(40);
     const next = page.getByRole("button", { name: "Next item" });
     (save.element() as HTMLElement).focus();
     await userEvent.keyboard("{Tab}");
@@ -623,11 +648,16 @@ for (const mode of ["element", "function"] as const) {
           Content
         </Page>,
       );
-      await expect
-        .element(page.getByRole("button", { name: "Save" }))
-        .toBeDisabled();
-      if (width < 704)
+      if (width < 768) {
         await page.getByRole("button", { name: "More actions" }).click();
+        await expect
+          .element(page.getByRole("menuitem", { name: "Save" }))
+          .toHaveAttribute("aria-disabled", "true");
+      } else {
+        await expect
+          .element(page.getByRole("button", { name: "Save" }))
+          .toBeDisabled();
+      }
       const role = width < 704 ? "menuitem" : "link";
       const activity = page.getByRole(role, { name: "Activity" });
       await expect.element(activity).toHaveAttribute("href", "#activity");
@@ -779,7 +809,7 @@ test("compact header keeps one menu and preserves links and form submission acro
       <Page
         breadcrumbActions={[{ label: "Back", render: <a href="#back" /> }]}
         description="Edit details"
-        mobileHeader="compact"
+
         primaryAction={{ label: "Save", type: "submit", form: "profile" }}
         title="Profile"
         secondaryActions={[
@@ -816,7 +846,7 @@ test("compact header keeps one menu and preserves links and form submission acro
           .getBoundingClientRect().width,
     )
     .toBe(40);
-  await expect.element(page.getByText("Edit details")).not.toBeInTheDocument();
+  await expect.element(page.getByText("Edit details")).not.toBeVisible();
   await menu.click();
   await expect
     .element(page.getByRole("menuitem", { name: "Help" }))
@@ -843,7 +873,6 @@ test("a single primary link stays in More on wide phones and returns inline on d
   const action = vi.fn();
   mount(
     <Page
-      mobileHeader="compact"
       title="Team"
       primaryAction={{
         label: "Invite",

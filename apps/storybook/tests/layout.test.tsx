@@ -15,6 +15,7 @@ import {
   LayoutSidebarTitle,
 } from "@/components/thread-ui/layout";
 import { SidebarContent } from "@/components/ui/sidebar";
+import { Page } from "@/components/thread-ui/page";
 import "../styles.css";
 
 const i18n = createInstance();
@@ -47,7 +48,7 @@ function render(showSidebar: boolean, fixed = false) {
         <I18nextProvider i18n={i18n}>
           <Layout>
             {showSidebar && <Navigation fixed={fixed} />}
-            <LayoutContent mobileTitle="Design team">
+            <LayoutContent>
               <div className="h-500 shrink-0">Long content</div>
             </LayoutContent>
           </Layout>
@@ -137,24 +138,22 @@ test.each([375, 1280])(
   },
 );
 
-test("mobile navigation stays above the scrolling viewport and cleans up when removed", async () => {
+test("mobile navigation floats at the bottom and cleans up when removed", async () => {
   await page.viewport(375, 812);
   render(false);
   expect(contentPadding()).toBe("0px");
   await expect
-    .element(page.getByRole("button", { name: "Toggle Sidebar" }))
+    .element(page.getByRole("button", { name: "Toggle navigation" }))
     .not.toBeInTheDocument();
   render(true);
-  const trigger = page.getByRole("button", { name: "Toggle Sidebar" });
+  const trigger = page.getByRole("button", { name: "Toggle navigation" });
   await expect.element(trigger).toBeVisible();
-  expect(contentPadding()).toBe("0px");
+  expect(contentPadding()).toBe("60px");
   const viewport = container.querySelector(
     '[data-slot="layout-content-viewport"]',
   )!;
-  expect(trigger.element().getBoundingClientRect().bottom).toBeLessThanOrEqual(
-    viewport.getBoundingClientRect().top,
-  );
-  await expect.element(page.getByText("Design team")).toBeVisible();
+  expect(trigger.element().getBoundingClientRect().bottom).toBe(796);
+  expect(viewport.getBoundingClientRect().top).toBe(0);
   expect(viewport.getBoundingClientRect().bottom).toBe(812);
   expect(viewport.parentElement!.getBoundingClientRect().top).toBe(
     viewport.getBoundingClientRect().top,
@@ -177,7 +176,7 @@ test("desktop has no mobile navigation or reserved padding", async () => {
   await page.viewport(1280, 900);
   render(true);
   await expect
-    .element(page.getByRole("button", { name: "Toggle Sidebar" }))
+    .element(page.getByRole("button", { name: "Toggle navigation" }))
     .not.toBeInTheDocument();
   expect(
     container
@@ -192,7 +191,7 @@ test("non-collapsible sidebar does not add a drawer trigger or padding", async (
   await page.viewport(375, 812);
   render(true, true);
   await expect
-    .element(page.getByRole("button", { name: "Toggle Sidebar" }))
+    .element(page.getByRole("button", { name: "Toggle navigation" }))
     .not.toBeInTheDocument();
   expect(contentPadding()).toBe("0px");
 });
@@ -205,10 +204,7 @@ test("toolbar keeps the final row clear, with a drawer trigger only on phones", 
       <I18nextProvider i18n={i18n}>
         <Layout>
           <Navigation />
-          <LayoutContent
-            mobileNavigation="toolbar"
-            toolbarAction={<button type="button">Help</button>}
-          >
+          <LayoutContent toolbarAction={<button type="button">Help</button>}>
             <div className="h-500 shrink-0">Long content</div>
             <button type="button">Final row</button>
           </LayoutContent>
@@ -244,4 +240,51 @@ test("toolbar keeps the final row clear, with a drawer trigger only on phones", 
     ).toBeLessThanOrEqual(box.top);
   }
   await expect.element(toggle).not.toBeInTheDocument();
+});
+
+test("mobile header stays pinned and only shows a divider after scrolling", async () => {
+  await page.viewport(390, 620);
+  render(false);
+  flushSync(() =>
+    root!.render(
+      <I18nextProvider i18n={i18n}>
+        <Layout>
+          <LayoutContent>
+            <Page title="Projects">
+              <div className="h-500">Details</div>
+            </Page>
+          </LayoutContent>
+        </Layout>
+      </I18nextProvider>,
+    ),
+  );
+  const viewport = container.querySelector(
+    '[data-slot="layout-content-viewport"]',
+  )!;
+  const header = container.querySelector('[data-slot="page-header"]')!;
+  const shadow = () => getComputedStyle(header).boxShadow;
+  expect(header.getBoundingClientRect().top).toBe(0);
+  expect(shadow()).toBe("none");
+  expect(getComputedStyle(viewport).scrollPaddingTop).toBe("64px");
+  viewport.scrollTop = 300;
+  await expect.poll(shadow).not.toBe("none");
+  expect(header.getBoundingClientRect().top).toBe(0);
+  viewport.scrollTop = viewport.scrollHeight;
+  expect(header.getBoundingClientRect().top).toBe(0);
+  viewport.scrollTop = 0;
+  await expect.poll(shadow).toBe("none");
+
+  for (const width of [767, 768, 1280]) {
+    await page.viewport(width, 620);
+    viewport.scrollTop = 200;
+    expect(viewport.scrollTop).toBe(200);
+    const top = header.getBoundingClientRect().top;
+    if (width < 768) {
+      expect(top).toBe(0);
+    } else {
+      expect(top).toBeLessThan(0);
+      expect(getComputedStyle(header).position).toBe("static");
+    }
+    viewport.scrollTop = 0;
+  }
 });

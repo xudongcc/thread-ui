@@ -1,5 +1,6 @@
 "use client";
 
+import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva } from "class-variance-authority";
 import { MoreHorizontalIcon } from "lucide-react";
 import { Children, isValidElement } from "react";
@@ -89,7 +90,6 @@ export interface PagePaginationActionsConfig {
 
 export type PageProps = Omit<ComponentProps<"div">, "title"> &
   VariantProps<typeof pageVariants> & {
-    mobileHeader?: "default" | "compact";
     title?: ReactNode;
     description?: ReactNode;
     breadcrumbActions?: PageBreadcrumbActionConfig[];
@@ -98,21 +98,7 @@ export type PageProps = Omit<ComponentProps<"div">, "title"> &
     paginationActions?: PagePaginationActionsConfig;
   };
 
-export function Page({ mobileHeader, ...props }: PageProps) {
-  return mobileHeader === "compact" ? (
-    <ResponsivePage {...props} />
-  ) : (
-    <PageRoot {...props} />
-  );
-}
-
-function ResponsivePage(props: PageProps) {
-  const mobile = useIsMobile();
-  return <PageRoot {...props} compactHeader={mobile} />;
-}
-
-const PageRoot: FC<PageProps & { compactHeader?: boolean }> = ({
-  compactHeader,
+export const Page: FC<PageProps> = ({
   children,
   className,
   variant,
@@ -135,13 +121,11 @@ const PageRoot: FC<PageProps & { compactHeader?: boolean }> = ({
     paginationActions?.previous || paginationActions?.next,
   );
   const hasActions = Boolean(
-    primaryAction ||
-    secondaryActions?.length ||
-    (!compactHeader && hasPagination),
+    primaryAction || secondaryActions?.length || hasPagination,
   );
   const hasHeader =
     title != null ||
-    (!compactHeader && description != null) ||
+    description != null ||
     Boolean(breadcrumbActions?.length) ||
     hasActions;
   const {
@@ -167,21 +151,9 @@ const PageRoot: FC<PageProps & { compactHeader?: boolean }> = ({
         {configured ? (
           <>
             {hasHeader && (
-              <PageHeader
-                className={
-                  compactHeader
-                    ? "bg-sidebar -mx-4 -mt-4 mb-4 h-16 gap-x-3 py-3 pr-[calc(env(safe-area-inset-right)+1rem)] pl-[calc(env(safe-area-inset-left)+1rem)] shadow-[inset_0_-1px_0_var(--border)]"
-                    : undefined
-                }
-              >
+              <PageHeader>
                 {Boolean(breadcrumbActions?.length) && (
-                  <BreadcrumbActions
-                    className={
-                      compactHeader
-                        ? "[&_:is(a,button)]:border-border [&_:is(a,button)]:bg-background [&_:is(a,button)]:size-10 [&_:is(a,button)]:rounded-full [&_:is(a,button)_svg]:size-5"
-                        : undefined
-                    }
-                  >
+                  <BreadcrumbActions>
                     {breadcrumbActions?.map(
                       ({ key, label, onAction, ...action }, index) => (
                         <BreadcrumbAction
@@ -196,31 +168,11 @@ const PageRoot: FC<PageProps & { compactHeader?: boolean }> = ({
                   </BreadcrumbActions>
                 )}
                 {title != null && <PageTitle>{title}</PageTitle>}
-                {!compactHeader && description != null && (
+                {description != null && (
                   <PageDescription>{description}</PageDescription>
                 )}
                 {hasActions && (
-                  <PageActions
-                    key={compactHeader ? "compact" : "default"}
-                    menuOnly={compactHeader}
-                  >
-                    {compactHeader && primaryAction && (
-                      <PageSecondaryAction
-                        {...primaryProps}
-                        icon={primaryIcon}
-                        nativeButton={
-                          primaryAction.nativeButton ?? !primaryAction.render
-                        }
-                        render={
-                          primaryAction.render ?? (
-                            <button type={primaryAction.type ?? "button"} />
-                          )
-                        }
-                        onAction={onPrimaryAction}
-                      >
-                        {primaryLabel}
-                      </PageSecondaryAction>
-                    )}
+                  <PageActions>
                     {secondaryActions?.map(
                       ({ key, label, ...action }, index) => (
                         <PageSecondaryAction key={key ?? index} {...action}>
@@ -228,7 +180,7 @@ const PageRoot: FC<PageProps & { compactHeader?: boolean }> = ({
                         </PageSecondaryAction>
                       ),
                     )}
-                    {!compactHeader && primaryAction && (
+                    {primaryAction && (
                       <PagePrimaryAction
                         {...primaryProps}
                         onClick={onPrimaryAction}
@@ -237,7 +189,7 @@ const PageRoot: FC<PageProps & { compactHeader?: boolean }> = ({
                         {primaryLabel}
                       </PagePrimaryAction>
                     )}
-                    {!compactHeader && hasPagination && (
+                    {hasPagination && (
                       <PagePagination>
                         {paginationActions?.previous && (
                           <PagePreviousAction
@@ -271,7 +223,7 @@ export const PageHeader: FC<PageHeaderProps> = ({ className, ...props }) => {
     <header
       data-slot="page-header"
       className={cn(
-        "group/page-header grid grid-cols-[minmax(0,1fr)] items-center gap-1 pb-4 has-data-[slot=page-actions]:grid-cols-[minmax(0,1fr)_auto] has-data-[slot=page-breadcrumb-actions]:grid-cols-[auto_minmax(0,1fr)] has-data-[slot=page-breadcrumb-actions]:has-data-[slot=page-actions]:grid-cols-[auto_minmax(0,1fr)_auto]",
+        "group/page-header max-md:bg-canvas max-md:in-data-scrolled:bg-sidebar grid grid-cols-[minmax(0,1fr)] items-center gap-1 pb-4 has-data-[slot=page-actions]:grid-cols-[minmax(0,1fr)_auto] has-data-[slot=page-breadcrumb-actions]:grid-cols-[auto_minmax(0,1fr)] has-data-[slot=page-breadcrumb-actions]:has-data-[slot=page-actions]:grid-cols-[auto_minmax(0,1fr)_auto] max-md:sticky max-md:top-0 max-md:z-10 max-md:-mx-4 max-md:-mt-4 max-md:mb-4 max-md:h-16 max-md:shrink-0 max-md:gap-x-3 max-md:py-3 max-md:pr-[calc(env(safe-area-inset-right)+1rem)] max-md:pl-[calc(env(safe-area-inset-left)+1rem)] max-md:in-data-scrolled:shadow-[inset_0_-1px_0_var(--border)]",
         className,
       )}
       {...props}
@@ -342,7 +294,7 @@ export const PageDescription: FC<PageDescriptionProps> = ({
     <p
       data-slot="page-description"
       className={cn(
-        "text-muted-foreground col-span-full row-start-2 min-w-0 text-sm wrap-anywhere @2xl/page:group-has-data-[slot=page-breadcrumb-actions]/page-header:col-start-2",
+        "text-muted-foreground col-span-full row-start-2 min-w-0 text-sm wrap-anywhere max-md:hidden @2xl/page:group-has-data-[slot=page-breadcrumb-actions]/page-header:col-start-2",
         className,
       )}
       {...props}
@@ -356,23 +308,55 @@ export type PageActionsProps = Omit<
 > & {
   children?: ReactNode;
   secondaryMenuLabel?: string;
-  /** Show secondary commands in a single menu at every container width. */
-  menuOnly?: boolean;
 };
 
 export const PageActions: FC<PageActionsProps> = ({
   children,
   className,
   secondaryMenuLabel,
-  menuOnly,
   ...props
 }) => {
   const { t } = useTranslation("thread-ui");
+  const mobile = useIsMobile();
   const menuLabel = secondaryMenuLabel ?? t("page.moreActions", "More actions");
   const secondaryActions: Array<
     ReactElement<PageSecondaryActionProps, typeof PageSecondaryAction>
   > = [];
+  const primaryItems: ReactNode[] = [];
   const actionChildren = Children.toArray(children).filter((child) => {
+    if (
+      mobile &&
+      isValidElement<PagePrimaryActionProps>(child) &&
+      child.type === PagePrimaryAction
+    ) {
+      const {
+        disabled,
+        loading,
+        nativeButton,
+        render,
+        children: label,
+        ...action
+      } = child.props;
+      const native = nativeButton ?? !render;
+      primaryItems.push(
+        <DropdownMenuItem
+          key={child.key}
+          disabled={disabled || loading}
+          nativeButton={native}
+          render={
+            <ButtonPrimitive
+              {...action}
+              disabled={disabled || loading}
+              nativeButton={native}
+              render={render}
+            />
+          }
+        >
+          {label}
+        </DropdownMenuItem>,
+      );
+      return false;
+    }
     if (isPageSecondaryActionElement(child)) {
       secondaryActions.push(child);
       return false;
@@ -456,6 +440,24 @@ export const PageActions: FC<PageActionsProps> = ({
       ),
     );
 
+  const renderMenu = (items: ReactNode) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            aria-label={menuLabel}
+            className={mobile ? "size-10 rounded-full shadow-sm" : undefined}
+            size="icon"
+            variant={mobile ? "outline" : "secondary"}
+          >
+            <MoreHorizontalIcon className={mobile ? "size-5" : undefined} />
+          </Button>
+        }
+      />
+      <DropdownMenuContent align="end">{items}</DropdownMenuContent>
+    </DropdownMenu>
+  );
+
   return (
     <div
       {...props}
@@ -465,55 +467,30 @@ export const PageActions: FC<PageActionsProps> = ({
         className,
       )}
     >
-      {secondaryActions.length > 0 ? (
+      {secondaryActions.length > 0 || primaryItems.length > 0 ? (
         <div
           className="order-10 flex items-center gap-2"
           data-slot="page-secondary-actions"
         >
-          {!menuOnly && (
+          {!mobile && (
             <div className="hidden @2xl/page:flex @2xl/page:items-center @2xl/page:gap-2">
               {renderSecondaryButtons(inlineSecondaryActions)}
             </div>
           )}
-          <div className={menuOnly ? undefined : "@2xl/page:hidden"}>
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <Button
-                    aria-label={menuLabel}
-                    className={menuOnly ? "size-10 rounded-full" : undefined}
-                    size="icon"
-                    variant={menuOnly ? "outline" : "secondary"}
-                  >
-                    <MoreHorizontalIcon
-                      className={menuOnly ? "size-5" : undefined}
-                    />
-                  </Button>
-                }
-              />
-              <DropdownMenuContent align="end">
+          <div
+            key={mobile ? "mobile" : "desktop"}
+            className={mobile ? undefined : "@2xl/page:hidden"}
+          >
+            {renderMenu(
+              <>
+                {primaryItems}
                 {renderSecondaryMenuItems(secondaryActions)}
-              </DropdownMenuContent>
-            </DropdownMenu>
+              </>,
+            )}
           </div>
-          {!menuOnly && overflowSecondaryActions.length > 0 ? (
+          {!mobile && overflowSecondaryActions.length > 0 ? (
             <div className="hidden @2xl/page:block">
-              <DropdownMenu>
-                <DropdownMenuTrigger
-                  render={
-                    <Button
-                      aria-label={menuLabel}
-                      size="icon"
-                      variant="secondary"
-                    >
-                      <MoreHorizontalIcon />
-                    </Button>
-                  }
-                />
-                <DropdownMenuContent align="end">
-                  {renderSecondaryMenuItems(overflowSecondaryActions)}
-                </DropdownMenuContent>
-              </DropdownMenu>
+              {renderMenu(renderSecondaryMenuItems(overflowSecondaryActions))}
             </div>
           ) : null}
         </div>

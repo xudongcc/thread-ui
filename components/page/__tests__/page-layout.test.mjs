@@ -26,7 +26,7 @@ assert.match(
 assert.match(source, /hidden @2xl\/page:flex/);
 assert.match(
   pageActionsSource,
-  /<div className=\{menuOnly \? undefined : "@2xl\/page:hidden"\}>\s*<DropdownMenu>/,
+  /className=\{mobile \? undefined : "@2xl\/page:hidden"\}[^>]*>\s*\{renderMenu/,
 );
 assert.match(
   pageActionsSource,

@@ -20,7 +20,6 @@ export function LayoutToolbarExample(args: LayoutProps) {
         </SidebarContent>
       </LayoutSidebar>
       <LayoutContent
-        mobileNavigation="toolbar"
         toolbarAction={
           <Button
             aria-label="Help"
@@ -35,7 +34,7 @@ export function LayoutToolbarExample(args: LayoutProps) {
       >
         <Page
           description="Manage active projects."
-          mobileHeader="compact"
+
           title="Projects"
           primaryAction={{
             label: "Create",

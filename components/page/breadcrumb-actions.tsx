@@ -10,6 +10,7 @@ import {
 } from "react";
 import {
   ArrowLeftIcon,
+  ChevronLeftIcon,
   ChevronRightIcon,
   MoreHorizontalIcon,
 } from "lucide-react";
@@ -72,13 +73,17 @@ export function BreadcrumbActions({
               <DropdownMenuTrigger
                 render={
                   <Button
+                    className="max-md:border-border max-md:bg-background max-md:size-10 max-md:rounded-full max-md:shadow-sm"
                     size="icon"
                     variant="secondary"
                     aria-label={
                       menuLabel ?? t("page.parentPages", "Parent pages")
                     }
                   >
-                    <MoreHorizontalIcon aria-hidden="true" />
+                    <MoreHorizontalIcon
+                      aria-hidden="true"
+                      className="max-md:size-5"
+                    />
                   </Button>
                 }
               />
@@ -159,15 +164,22 @@ export function BreadcrumbAction({
       role={(nativeButton ?? render == null) ? undefined : "link"}
       title={typeof children === "string" ? children : undefined}
       {...props}
-      className={className}
       data-slot="breadcrumb-action"
       nativeButton={nativeButton ?? render == null}
       render={render}
       size="icon"
       type="button"
       variant="secondary"
+      className={cn(
+        "max-md:border-border max-md:bg-background max-md:size-10 max-md:rounded-full max-md:shadow-sm",
+        className,
+      )}
     >
-      <ArrowLeftIcon aria-hidden="true" className="rtl:rotate-180" />
+      <ChevronLeftIcon
+        aria-hidden
+        className="size-5 md:hidden rtl:rotate-180"
+      />
+      <ArrowLeftIcon aria-hidden className="max-md:hidden rtl:rotate-180" />
       <span className="sr-only">{children}</span>
     </Button>
   );

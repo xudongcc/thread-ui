@@ -140,16 +140,13 @@ reduces its default trigger to the avatar.
 
 Below 768px, Sidebar opens as the existing shadcn Sheet with Escape/outside-click
 dismissal and focus management. For a collapsible `LayoutSidebar`, `LayoutContent`
-places the shadcn `SidebarTrigger` in a mobile bar above the scrolling viewport.
-The bar stays in view without covering page controls. Pass `mobileTitle` to
-`LayoutContent` to display a workspace or application name next to the trigger.
-By default only the bottom safe-area inset is reserved inside the viewport on mobile.
+places a 44px navigation trigger at the bottom left. PageHeader stays pinned
+at the top while the main content scrolls. Move any workspace name previously
+passed as `mobileTitle` into the page title or sidebar.
 
 ### Floating toolbar
 
-Set `mobileNavigation="toolbar"` on `LayoutContent` to move the drawer trigger
-to the bottom left. Use a page title in this mode because `mobileTitle` belongs
-to the default top bar. Pass one labelled icon button as `toolbarAction` to
+Pass one labelled icon button as `toolbarAction` to
 show it at the bottom right on phones and desktop, even without a sidebar.
 The toolbar reserves 44px for the controls, 16px for the bottom gap and the
 device safe area in both content and scroll padding.
@@ -161,7 +158,6 @@ import { LayoutContent } from "@/components/thread-ui/layout";
 import { Page } from "@/components/thread-ui/page";
 
 <LayoutContent
-  mobileNavigation="toolbar"
   toolbarAction={
     <Button
       size="icon-lg"
@@ -173,7 +169,7 @@ import { Page } from "@/components/thread-ui/page";
     </Button>
   }
 >
-  <Page mobileHeader="compact" title="Projects" />
+  <Page title="Projects" />
 </LayoutContent>;
 ```
 

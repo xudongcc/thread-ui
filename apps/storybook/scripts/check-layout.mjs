@@ -30,7 +30,7 @@ try {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     const mobile = width < 768;
-    const toggleLabel = "Toggle Sidebar";
+    const toggleLabel = locale === "zh" ? "切换导航" : "Toggle navigation";
     const switchLabel = (name) =>
       locale === "zh"
         ? `工作空间与账号：${name}`
@@ -412,7 +412,7 @@ try {
     if (mobile)
       await page
         .getByRole("button", {
-          name: "Toggle Sidebar",
+          name: locale === "zh" ? "Toggle navigation" : "切换导航",
         })
         .click();
     assert(
