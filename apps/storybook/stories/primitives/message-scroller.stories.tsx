@@ -16,7 +16,7 @@ const meta = {
         component: registryDocs(
           "message-scroller",
           "MessageScrollerProvider, MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem, MessageScrollerButton",
-          "Thread UI styles the unstyled @shadcn/react message scroller. Put one viewport and one content element inside a bounded container. Keep message keys stable. Enable autoScroll to follow replies until the reader scrolls up. Earlier history preserves the reading position. Mark prompts with scrollAnchor for the last-anchor initial position. Label each scroll button.",
+          "Thread UI styles the unstyled @shadcn/react message scroller. Put one viewport and one content element inside a bounded container. Keep message keys stable. Enable autoScroll to follow replies until the reader scrolls up. Earlier history preserves the reading position. Mark prompts with scrollAnchor for the last-anchor initial position, which leaves up to 64px of context above the prompt. Scroll buttons use smooth scrolling by default. Label each scroll button.",
         ),
       },
     },
@@ -32,16 +32,16 @@ export const Default: StoryObj = {
     await userEvent.click(
       await canvas.findByRole("button", { name: "First update" }),
     );
-    await waitFor(() =>
-      expect(
-        canvas.getByRole("button", { name: "Latest update" }),
-      ).toHaveAttribute("data-active", "true"),
-    );
+    await waitFor(() => expect(viewport.scrollTop).toBe(0), { timeout: 3000 });
     await userEvent.click(
       await canvas.findByRole("button", { name: "Latest update" }),
     );
-    await expect(
-      viewport.scrollTop + viewport.clientHeight,
-    ).toBeGreaterThanOrEqual(viewport.scrollHeight - 1);
+    await waitFor(
+      () =>
+        expect(
+          viewport.scrollTop + viewport.clientHeight,
+        ).toBeGreaterThanOrEqual(viewport.scrollHeight - 1),
+      { timeout: 3000 },
+    );
   }),
 };
