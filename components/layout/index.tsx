@@ -9,9 +9,11 @@ import {
   useMemo,
   useState,
 } from "react";
+import { MenuIcon } from "lucide-react";
 import { ScrollArea } from "@base-ui/react/scroll-area";
 import { useTranslation } from "react-i18next";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Sidebar,
   SidebarHeader,
@@ -35,6 +37,8 @@ export type LayoutSidebarLogoProps = ComponentProps<"span">;
 export type LayoutSidebarTitleProps = ComponentProps<"span">;
 export type LayoutContentProps = ComponentProps<"main"> & {
   mobileTitle?: string;
+  mobileNavigation?: "header" | "toolbar";
+  toolbarAction?: ReactNode;
 };
 
 const LayoutContext = createContext<{
@@ -199,10 +203,45 @@ export function LayoutSidebarTitle({
   );
 }
 
+function LayoutToolbar({
+  navigation,
+  children,
+}: {
+  navigation: boolean;
+  children?: ReactNode;
+}) {
+  const { t } = useTranslation("thread-ui");
+  const { toggleSidebar, openMobile } = useSidebar();
+  return (
+    <div
+      className="pointer-events-none absolute right-[calc(env(safe-area-inset-right)+1rem)] bottom-[calc(env(safe-area-inset-bottom)+1rem)] left-[calc(env(safe-area-inset-left)+1rem)] z-20 flex justify-end *:pointer-events-auto *:size-11 *:rounded-full *:shadow-md"
+      data-slot="layout-toolbar"
+    >
+      {navigation && (
+        <Button
+          aria-expanded={openMobile}
+          aria-label={t("layout.toggleNavigation", "Toggle navigation")}
+          className="mr-auto"
+          data-slot="layout-mobile-navigation"
+          size="icon-lg"
+          type="button"
+          variant="outline"
+          onClick={toggleSidebar}
+        >
+          <MenuIcon aria-hidden className="size-5" />
+        </Button>
+      )}
+      {children}
+    </div>
+  );
+}
+
 /** SidebarInset main landmark with an independently scrolling viewport. */
 export function LayoutContent({
   id: suppliedId,
   mobileTitle,
+  mobileNavigation = "header",
+  toolbarAction,
   className,
   children,
   onScroll,
@@ -211,6 +250,10 @@ export function LayoutContent({
   const context = useContext(LayoutContext);
   if (!context) throw new Error("LayoutContent must be inside Layout.");
   const { defaultContentId, hasMobileNavigation, registerContent } = context;
+  const { isMobile } = useSidebar();
+  const toolbarNavigation =
+    isMobile && hasMobileNavigation && mobileNavigation === "toolbar";
+  const hasToolbar = toolbarNavigation || Boolean(toolbarAction);
   const id = suppliedId ?? defaultContentId;
   useEffect(() => {
     registerContent(id);
@@ -223,10 +266,17 @@ export function LayoutContent({
       id={id}
       className={cn(
         "bg-canvas focus-visible:ring-ring/50 min-h-0 min-w-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset",
+        hasToolbar &&
+          "[--toolbar-clearance:calc(env(safe-area-inset-bottom)+3.75rem)]",
         className,
       )}
     >
-      {hasMobileNavigation && (
+      {hasToolbar && (
+        <LayoutToolbar navigation={toolbarNavigation}>
+          {toolbarAction}
+        </LayoutToolbar>
+      )}
+      {hasMobileNavigation && mobileNavigation === "header" && (
         <div className="bg-sidebar flex shrink-0 items-center gap-2 border-b px-3 py-2 md:hidden">
           <SidebarTrigger data-slot="layout-mobile-navigation" size="icon-lg" />
           {mobileTitle && (
@@ -236,15 +286,21 @@ export function LayoutContent({
       )}
       <ScrollArea.Root className="relative min-h-0 flex-1">
         <ScrollArea.Viewport
-          className="focus-visible:ring-ring/50 size-full overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-inset"
           data-slot="layout-content-viewport"
+          className={cn(
+            "focus-visible:ring-ring/50 size-full overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-inset",
+            hasToolbar && "scroll-pb-(--toolbar-clearance)",
+          )}
           onScroll={onScroll}
         >
           <ScrollArea.Content
             data-slot="layout-content-body"
             className={cn(
               "flex min-h-full min-w-0! flex-col",
-              hasMobileNavigation && "pb-[env(safe-area-inset-bottom)] md:pb-0",
+              hasToolbar
+                ? "pb-(--toolbar-clearance)"
+                : hasMobileNavigation &&
+                    "pb-[env(safe-area-inset-bottom)] md:pb-0",
             )}
           >
             {children}

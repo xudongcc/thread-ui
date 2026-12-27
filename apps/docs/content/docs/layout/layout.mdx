@@ -143,7 +143,41 @@ dismissal and focus management. For a collapsible `LayoutSidebar`, `LayoutConten
 places the shadcn `SidebarTrigger` in a mobile bar above the scrolling viewport.
 The bar stays in view without covering page controls. Pass `mobileTitle` to
 `LayoutContent` to display a workspace or application name next to the trigger.
-Only the bottom safe-area inset is reserved inside the viewport on mobile.
+By default only the bottom safe-area inset is reserved inside the viewport on mobile.
+
+### Floating toolbar
+
+Set `mobileNavigation="toolbar"` on `LayoutContent` to move the drawer trigger
+to the bottom left. Use a page title in this mode because `mobileTitle` belongs
+to the default top bar. Pass one labelled icon button as `toolbarAction` to
+show it at the bottom right on phones and desktop, even without a sidebar.
+The toolbar reserves 44px for the controls, 16px for the bottom gap and the
+device safe area in both content and scroll padding.
+
+```tsx
+import { CircleHelpIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { LayoutContent } from "@/components/thread-ui/layout";
+import { Page } from "@/components/thread-ui/page";
+
+<LayoutContent
+  mobileNavigation="toolbar"
+  toolbarAction={
+    <Button
+      size="icon-lg"
+      variant="outline"
+      aria-label="Help"
+      onClick={openHelp}
+    >
+      <CircleHelpIcon aria-hidden className="size-5" />
+    </Button>
+  }
+>
+  <Page mobileHeader="compact" title="Projects" />
+</LayoutContent>;
+```
+
+### Sidebar options
 
 `LayoutSidebar` accepts the native shadcn Sidebar props and children, including
 `side`, `variant`, `collapsible`, and `className`. Continue using shadcn
@@ -151,7 +185,7 @@ Only the bottom safe-area inset is reserved inside the viewport on mobile.
 built-in branding behavior, or shadcn `SidebarHeader` for a fully custom header.
 
 Omitting `LayoutSidebar` or using `collapsible="none"` leaves the viewport
-at full height with no mobile bar or extra padding. Desktop layouts also use
+at full height with no navigation bar. A supplied toolbar action still reserves space. Desktop layouts also use
 the full content height.
 
 ```tsx

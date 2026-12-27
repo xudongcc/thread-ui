@@ -196,3 +196,52 @@ test("non-collapsible sidebar does not add a drawer trigger or padding", async (
     .not.toBeInTheDocument();
   expect(contentPadding()).toBe("0px");
 });
+
+test("toolbar keeps the final row clear, with a drawer trigger only on phones", async () => {
+  await page.viewport(390, 620);
+  render(false);
+  flushSync(() =>
+    root!.render(
+      <I18nextProvider i18n={i18n}>
+        <Layout>
+          <Navigation />
+          <LayoutContent
+            mobileNavigation="toolbar"
+            toolbarAction={<button type="button">Help</button>}
+          >
+            <div className="h-500 shrink-0">Long content</div>
+            <button type="button">Final row</button>
+          </LayoutContent>
+        </Layout>
+      </I18nextProvider>,
+    ),
+  );
+  const toggle = page.getByRole("button", { name: "Toggle navigation" });
+  const help = page.getByRole("button", { name: "Help" });
+  await expect.element(toggle).toBeVisible();
+  expect(toggle.element().getBoundingClientRect().left).toBe(16);
+  await toggle.click();
+  await expect.element(page.getByRole("dialog")).toBeVisible();
+  await userEvent.keyboard("{Escape}");
+  await expect.element(toggle).toHaveFocus();
+  const viewport = container.querySelector(
+    '[data-slot="layout-content-viewport"]',
+  )!;
+  for (const width of [390, 1280]) {
+    await page.viewport(width, 620);
+    await expect.poll(contentPadding).toBe("60px");
+    expect(getComputedStyle(viewport).scrollPaddingBottom).toBe("60px");
+    viewport.scrollTop = viewport.scrollHeight;
+    const box = help.element().getBoundingClientRect();
+    expect(box.width).toBe(44);
+    expect(box.right).toBe(width - 16);
+    expect(box.bottom).toBe(604);
+    expect(
+      page
+        .getByRole("button", { name: "Final row" })
+        .element()
+        .getBoundingClientRect().bottom,
+    ).toBeLessThanOrEqual(box.top);
+  }
+  await expect.element(toggle).not.toBeInTheDocument();
+});

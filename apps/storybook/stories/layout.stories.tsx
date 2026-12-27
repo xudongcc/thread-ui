@@ -1,4 +1,6 @@
 import { expect, userEvent, waitFor, within } from "storybook/test";
+import { LayoutToolbarExample } from "./examples/layout-toolbar";
+import toolbarSource from "./examples/layout-toolbar.tsx?raw";
 import { testOnly } from "./utils/test-only";
 import { LayoutExample } from "./examples/layout";
 import { LayoutOrdersExample } from "./examples/layout-orders";
@@ -196,5 +198,17 @@ export const WithoutSidebar: Story = {
     skip.focus();
     await userEvent.keyboard("{Enter}");
     await expect(main).toHaveFocus();
+  }),
+};
+
+export const Toolbar: Story = {
+  name: "Floating toolbar and compact mobile header",
+  render: (args) => <LayoutToolbarExample {...args} />,
+  parameters: { docs: { source: withExampleSource(toolbarSource) } },
+  play: testOnly(async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Help" }));
+    await expect(canvas.getByRole("status")).toHaveTextContent(
+      "Select Create to add a project.",
+    );
   }),
 };

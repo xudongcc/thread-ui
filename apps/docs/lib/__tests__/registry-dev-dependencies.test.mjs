@@ -71,6 +71,12 @@ test("public registry dependencies keep package versions", async () => {
 
     const pagePackage = await getPackage("page");
     assert.ok(pagePackage.registryDependencies?.includes("popover"));
+    assert.ok(pagePackage.registryDependencies?.includes("use-mobile"));
+    const layout = await getPackage("layout");
+    assert.ok(layout.registryDependencies?.includes("button"));
+    assert.ok(
+      layout.dependencies?.some((dep) => dep.startsWith("lucide-react@")),
+    );
     assert.ok(pagePackage.files.some((file) => file.path === "page-title.tsx"));
     assert.ok(
       pagePackage.registryDependencies?.includes(

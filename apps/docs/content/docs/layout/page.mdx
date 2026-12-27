@@ -9,7 +9,7 @@ description: A layout component for building consistent page structures with tit
 
 `Page` supports both Props and composition APIs. Use header props for standard
 pages; compose the existing subcomponents when you need a custom header.
-Both APIs share the same responsive layout and action behavior.
+Both APIs share the default responsive layout and action behavior.
 
 ## Installation
 
@@ -51,6 +51,16 @@ Providing any header prop enables the Props API: Page generates `PageHeader`
 and wraps `children` in `PageContent`. Empty action arrays do not render empty
 menus. With no header props, children are rendered directly for composition.
 Do not put `PageHeader` or `PageContent` inside a Page configured with header props.
+
+Use `mobileHeader="compact"` with the Props API to display a single 64px
+header below 768px. The back control and More button are 40px wide. More
+lists the primary action first, even when it is the only command. The
+description and pagination are hidden, so keep required instructions in
+the page body. For a submit action, provide the form ID in `form` because
+the menu opens in a portal. Desktop keeps its normal container-based layout.
+The registry includes the shadcn `use-mobile` hook. In a custom header,
+`<PageActions menuOnly>` keeps secondary actions in More at every width.
+It leaves explicitly composed primary buttons in place.
 
 Action configurations use `label` and `onAction`. Primary actions also support
 `icon`, `loading`, `type="submit"`, and `form`; secondary actions support `icon`,
