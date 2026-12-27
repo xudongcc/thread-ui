@@ -144,6 +144,16 @@ test("Page owns the h1 and only titled sections render h2 headings", async ({
     ["H2", "Profile"],
     ["H2", "Notifications"],
   ]);
+  for (const [width, size] of [
+    [390, "14px"],
+    [768, "16px"],
+  ] as const) {
+    await page.viewport(width, 800);
+    const section = page.getByRole("heading", { name: "Profile", level: 2 });
+    await expect
+      .element(section)
+      .toHaveStyle({ fontSize: size, fontWeight: "500" });
+  }
   await expect.element(page.getByText("Your details")).toBeVisible();
   await expect.element(page.getByText("Additional options")).toBeVisible();
 });

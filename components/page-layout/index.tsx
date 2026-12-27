@@ -61,7 +61,9 @@ export function PageLayoutSection({
     >
       {hasHeading && (
         <div className="space-y-1 px-4">
-          {title != null && <h2 className="text-base font-medium">{title}</h2>}
+          {title != null && (
+            <h2 className="text-sm font-medium md:text-base">{title}</h2>
+          )}
           {description != null && (
             <div className="text-muted-foreground text-sm">{description}</div>
           )}
