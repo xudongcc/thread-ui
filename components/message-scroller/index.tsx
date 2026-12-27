@@ -95,12 +95,12 @@ export function MessageScrollerViewport({
 }: DivProps & { preserveScrollOnPrepend?: boolean }) {
   const { viewport, initial, autoScroll, threshold, setEdges } = useScroller();
   useImperativeHandle(ref, () => viewport.current!, [viewport]);
-  const initialized = useRef(false);
+  const initialized = useRef<Element | null>(null);
   useLayoutEffect(() => {
     const node = viewport.current;
-    const content = node?.firstElementChild;
-    if (!node || !content) return;
-    let first = content.firstElementChild;
+    if (!node) return;
+    let observed: Element | null | undefined;
+    let first: Element | null = null;
     let following = false;
     let edges: Edges | undefined;
     const measure = () => {
@@ -115,9 +115,27 @@ export function MessageScrollerViewport({
     };
     const jump = (top: number) => node.scrollTo({ top, behavior: "instant" });
     const update = () => {
+      const content = node.firstElementChild;
+      // Observe direct children only. Token updates are handled by ResizeObserver.
+      if (content !== observed) {
+        if (observed) resize.unobserve(observed);
+        mutations.disconnect();
+        mutations.observe(node, { childList: true });
+        if (content) {
+          mutations.observe(content, { childList: true });
+          resize.observe(content);
+        }
+        observed = content;
+        first = null;
+      }
+      if (!content) {
+        initialized.current = null;
+        measure();
+        return;
+      }
       const next = content.firstElementChild;
-      if (!initialized.current && next) {
-        initialized.current = true;
+      if (initialized.current !== content && next) {
+        initialized.current = content;
         if (initial === "end") jump(node.scrollHeight);
         if (initial === "last-anchor") {
           const anchors = content.querySelectorAll("[data-scroll-anchor]");
@@ -147,12 +165,10 @@ export function MessageScrollerViewport({
       first = next;
       measure();
     };
-    update();
     const resize = new ResizeObserver(update);
     resize.observe(node);
-    resize.observe(content);
     const mutations = new MutationObserver(update);
-    mutations.observe(content, { childList: true });
+    update();
     node.addEventListener("scroll", measure);
     return () => {
       node.removeEventListener("scroll", measure);

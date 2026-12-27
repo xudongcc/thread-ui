@@ -126,3 +126,22 @@ test("applies the initial position when data arrives and honors disabled followi
   await render({ autoScroll: false, count: 13 });
   expect(viewport.scrollTop).toBe(top);
 });
+
+test("initializes and follows replies when the log mounts after its viewport", async () => {
+  flushSync(() =>
+    root.render(
+      <div style={{ height: 240 }}>
+        <MessageScrollerProvider autoScroll>
+          <MessageScroller>
+            <MessageScrollerViewport />
+            <MessageScrollerButton aria-label="Jump to latest" />
+          </MessageScroller>
+        </MessageScrollerProvider>
+      </div>,
+    ),
+  );
+  const viewport = await render();
+  expect(atBottom(viewport)).toBe(true);
+  await render({ height: 156 });
+  expect(atBottom(viewport)).toBe(true);
+});
