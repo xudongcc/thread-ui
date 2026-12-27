@@ -6,6 +6,7 @@
   "dependencies": {
     "@repo/button": "workspace:*",
     "@repo/common": "workspace:*",
+    "@shadcn/react": "^0.3.1",
     "lucide-react": "^1.48.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
