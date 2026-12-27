@@ -282,8 +282,9 @@ for (const width of [320, 1024]) {
           expect(getComputedStyle(label).textOverflow).toBe("ellipsis");
           expect(getComputedStyle(label).whiteSpace).toBe("nowrap");
           expect(getComputedStyle(element).fontSize).toBe(
-            width === 320 ? "14px" : "20px",
+            width === 320 ? "16px" : "20px",
           );
+          expect(getComputedStyle(element).fontWeight).toBe("600");
           if (ancestors === 0)
             expect(title.left).toBeCloseTo(
               header.left + (width === 320 ? 16 : 0),
