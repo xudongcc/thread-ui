@@ -1,5 +1,9 @@
 import { FileUpload } from "@/components/thread-ui/file-upload";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@/components/thread-ui/field";
 
 const Example = () => (
   <Field data-disabled className="w-full max-w-md">

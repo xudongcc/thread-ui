@@ -9,9 +9,9 @@ import type { ComponentProps, Key, ReactNode } from "react";
 import {
   SelectContent,
   SelectItem,
-  Select as SelectRoot,
+  SelectRoot,
   SelectValue,
-} from "@/components/ui/select";
+} from "@/components/thread-ui/select";
 import { cn } from "@/lib/utils";
 
 const listVariants = cva("flex w-full flex-col");
@@ -155,9 +155,7 @@ export function ListItemValue({
 const triggerVariants = cva(
   "hover:bg-muted/50 cursor-pointer text-start select-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
 );
-const popupVariants = cva(
-  "w-max max-w-(--anchor-width) overflow-hidden [&>[role=listbox]]:max-h-(--available-height) [&>[role=listbox]]:overflow-y-auto",
-);
+const popupVariants = cva("w-max max-w-(--anchor-width)");
 const optionVariants = cva("min-h-10");
 
 export type ListSelectProps<Value extends string> = Pick<

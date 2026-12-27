@@ -217,6 +217,17 @@
         "Keeps the labeled switch outside interactive rows.",
         "Places deletion in a separate Card with an unclamped description and a footer action."
       ]
+    },
+    {
+      "id": 21,
+      "prompt": "表单里的语言选择和设置列表里的语言行要共用样式，如何迁移已有的 shadcn Select 和 Field？",
+      "expected_output": "Reuse Thread UI Select and Field across form and list consumers.",
+      "files": [],
+      "expectations": [
+        "Uses Select for the labeled field, SelectRoot for composition and ListSelect for a settings row.",
+        "Installs Thread UI dependencies without pulling in shadcn Select or Field.",
+        "Verifies that the trigger stays labeled and Escape restores focus."
+      ]
     }
   ]
 }

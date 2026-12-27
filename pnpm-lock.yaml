@@ -207,6 +207,9 @@ importers:
       '@repo/empty':
         specifier: workspace:*
         version: link:../../components/empty
+      '@repo/field':
+        specifier: workspace:*
+        version: link:../../components/field
       '@repo/file-upload':
         specifier: workspace:*
         version: link:../../components/file-upload
@@ -216,6 +219,9 @@ importers:
       '@repo/input':
         specifier: workspace:*
         version: link:../../components/input
+      '@repo/label':
+        specifier: workspace:*
+        version: link:../../components/label
       '@repo/layout':
         specifier: workspace:*
         version: link:../../components/layout
@@ -240,6 +246,9 @@ importers:
       '@repo/select':
         specifier: workspace:*
         version: link:../../components/select
+      '@repo/separator':
+        specifier: workspace:*
+        version: link:../../components/separator
       '@repo/shadcn-ui':
         specifier: workspace:*
         version: link:../../packages/shadcn-ui
@@ -547,6 +556,9 @@ importers:
       '@base-ui/react':
         specifier: ^1.8.0
         version: 1.8.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@repo/field':
+        specifier: workspace:*
+        version: link:../field
       react:
         specifier: ^19.3.0
         version: 19.3.0
@@ -578,6 +590,9 @@ importers:
       '@repo/locales':
         specifier: workspace:*
         version: link:../../locales
+      '@repo/select':
+        specifier: workspace:*
+        version: link:../select
       '@shikijs/transformers':
         specifier: ^4.4.3
         version: 4.4.3
@@ -630,6 +645,9 @@ importers:
       '@repo/locales':
         specifier: workspace:*
         version: link:../../locales
+      '@repo/select':
+        specifier: workspace:*
+        version: link:../select
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -673,6 +691,9 @@ importers:
       '@repo/radio-group':
         specifier: workspace:*
         version: link:../radio-group
+      '@repo/separator':
+        specifier: workspace:*
+        version: link:../separator
       dayjs:
         specifier: ^1.11.23
         version: 1.11.23
@@ -804,6 +825,9 @@ importers:
       '@repo/date-picker':
         specifier: workspace:*
         version: link:../date-picker
+      '@repo/field':
+        specifier: workspace:*
+        version: link:../field
       dayjs:
         specifier: ^1.11.23
         version: 1.11.23
@@ -939,6 +963,37 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
+  components/field:
+    dependencies:
+      '@repo/label':
+        specifier: workspace:*
+        version: link:../label
+      '@repo/separator':
+        specifier: workspace:*
+        version: link:../separator
+      class-variance-authority:
+        specifier: ^0.7.1
+        version: 0.7.1
+      react:
+        specifier: ^19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: ^19.3.0
+        version: 19.3.0(react@19.3.0)
+    devDependencies:
+      '@repo/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/tsconfig
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
   components/file-upload:
     dependencies:
       '@repo/button':
@@ -1003,6 +1058,34 @@ importers:
 
   components/input:
     dependencies:
+      '@repo/field':
+        specifier: workspace:*
+        version: link:../field
+      react:
+        specifier: ^19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: ^19.3.0
+        version: 19.3.0(react@19.3.0)
+    devDependencies:
+      '@repo/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/tsconfig
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
+  components/label:
+    dependencies:
+      class-variance-authority:
+        specifier: ^0.7.1
+        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
@@ -1065,6 +1148,9 @@ importers:
       '@base-ui/react':
         specifier: ^1.8.0
         version: 1.8.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@repo/select':
+        specifier: workspace:*
+        version: link:../select
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -1204,6 +1290,9 @@ importers:
       '@base-ui/react':
         specifier: ^1.8.0
         version: 1.8.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@repo/field':
+        specifier: workspace:*
+        version: link:../field
       react:
         specifier: ^19.3.0
         version: 19.3.0
@@ -1229,6 +1318,43 @@ importers:
       '@base-ui/react':
         specifier: ^1.8.0
         version: 1.8.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@repo/field':
+        specifier: workspace:*
+        version: link:../field
+      class-variance-authority:
+        specifier: ^0.7.1
+        version: 0.7.1
+      lucide-react:
+        specifier: ^1.48.0
+        version: 1.48.0(react@19.3.0)
+      react:
+        specifier: ^19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: ^19.3.0
+        version: 19.3.0(react@19.3.0)
+    devDependencies:
+      '@repo/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/tsconfig
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
+  components/separator:
+    dependencies:
+      '@base-ui/react':
+        specifier: ^1.8.0
+        version: 1.8.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      class-variance-authority:
+        specifier: ^0.7.1
+        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
@@ -1285,6 +1411,9 @@ importers:
 
   components/textarea:
     dependencies:
+      '@repo/field':
+        specifier: workspace:*
+        version: link:../field
       react:
         specifier: ^19.3.0
         version: 19.3.0

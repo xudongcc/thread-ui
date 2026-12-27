@@ -6,6 +6,7 @@
   "dependencies": {
     "@repo/button": "workspace:*",
     "@repo/locales": "workspace:*",
+    "@repo/select": "workspace:*",
     "lucide-react": "^1.48.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

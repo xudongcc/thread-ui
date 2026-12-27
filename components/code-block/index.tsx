@@ -89,12 +89,12 @@ import type { ComponentProps, HTMLAttributes, ReactNode } from "react";
 
 import { Button } from "@/components/thread-ui/button";
 import {
-  Select,
+  SelectRoot as Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@/components/thread-ui/select";
 import { cn } from "@/lib/utils";
 
 export type { BundledLanguage } from "shiki";

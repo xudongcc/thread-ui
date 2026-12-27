@@ -3,7 +3,11 @@
 import { useId, useState } from "react";
 
 import { FileUpload } from "@/components/thread-ui/file-upload";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@/components/thread-ui/field";
 
 const Example = () => {
   const id = useId();

@@ -30,6 +30,8 @@ import {
 } from "@/components/thread-ui/page";
 import { Select } from "@/components/thread-ui/select";
 
+vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => false }));
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();

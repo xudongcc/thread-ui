@@ -16,6 +16,10 @@ through `items`; the component owns the trigger, value, and menu structure.
 pnpm dlx shadcn@latest add @thread-ui/select
 ```
 
+The registry installs [Field](/docs/form/field), Label and Separator from Thread UI.
+Select uses Base UI for focus and selection and CVA for styling. Existing
+shadcn Select files can remain in place for other consumers.
+
 ## Usage
 
 ```tsx
@@ -62,6 +66,36 @@ Use the `value` and `onValueChange` props for controlled state.
 - **Accessible**: Proper ARIA attributes and label associations
 - **Keyboard Navigation**: Full keyboard support for option selection
 - **Controlled & Uncontrolled**: Works in both controlled and uncontrolled modes
+
+## Custom triggers
+
+Use the composable exports for custom layout. Keep the form-level `Select`
+for the usual labeled control. During migration, import `SelectRoot` for a
+previous shadcn `Select` that wraps children.
+
+```tsx
+import {
+  SelectRoot,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/thread-ui/select";
+
+<SelectRoot defaultValue="en">
+  <SelectTrigger aria-label="Language" size="sm">
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="en">English</SelectItem>
+    <SelectItem value="zh">中文</SelectItem>
+  </SelectContent>
+</SelectRoot>;
+```
+
+The default trigger is 32px high and `sm` is 28px. Use `SelectGroup`,
+`SelectLabel` and `SelectSeparator` inside the popup to group options.
+[Inline list choices](/docs/display/list) share the same option and scroll behavior.
 
 ## Best Practices
 

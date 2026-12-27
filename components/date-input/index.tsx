@@ -7,7 +7,11 @@ import type { ComponentProps, FC } from "react";
 
 import { DatePicker } from "@/components/thread-ui/date-picker";
 import { Button } from "@/components/thread-ui/button";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@/components/thread-ui/field";
 import { cn } from "@/lib/utils";
 
 export interface DateInputProps
