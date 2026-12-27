@@ -75,6 +75,19 @@ async function frames() {
   );
 }
 
+async function scrollUp(viewport: HTMLElement, top: number) {
+  // Signal user intent before moving the viewport during a programmatic jump.
+  viewport.dispatchEvent(
+    new WheelEvent("wheel", {
+      bubbles: true,
+      deltaY: top - viewport.scrollTop,
+    }),
+  );
+  viewport.scrollTop = top;
+  await frames();
+  expect(viewport.scrollTop).toBe(top);
+}
+
 function atBottom(node: HTMLElement) {
   return node.scrollHeight - node.scrollTop - node.clientHeight <= 1;
 }
@@ -84,8 +97,7 @@ test("follows streamed text only while the reader stays at the end", async () =>
   expect(atBottom(viewport)).toBe(true);
   await render({ height: 156 });
   expect(atBottom(viewport)).toBe(true);
-  viewport.scrollTop = 100;
-  await frames();
+  await scrollUp(viewport, 100);
   await render({ height: 300 });
   await render({ count: 13 });
   expect(viewport.scrollTop).toBe(100);
@@ -96,8 +108,7 @@ test("follows streamed text only while the reader stays at the end", async () =>
 });
 test("keeps the same item in place when prepending a history page", async () => {
   const viewport = await render();
-  viewport.scrollTop = 280;
-  await frames();
+  await scrollUp(viewport, 280);
   const message = page.getByText("Message 5", { exact: true }).element();
   const offset = () =>
     message.getBoundingClientRect().top - viewport.getBoundingClientRect().top;

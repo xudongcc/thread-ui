@@ -130,7 +130,7 @@ test("every registry dependency resolves locally without shadcn UI imports", asy
         }
         assert.doesNotMatch(
           source,
-          /@\/components\/ui\/|@repo\/shadcn-ui|@shadcn\/react/,
+          /@\/components\/ui\/|@repo\/shadcn-ui/,
           `${name}/${file.path}`,
         );
         for (const [, target] of source.matchAll(
@@ -157,13 +157,16 @@ test("every registry dependency resolves locally without shadcn UI imports", asy
   }
 });
 
-test("conversation components and alerts install without a shadcn runtime", async () => {
+test("only the conversation scroller installs the unstyled React primitive", async () => {
   for (const name of ["alert", "bubble", "message", "message-scroller"]) {
     const item = await getItem(name);
     assert.ok(
       item.dependencies.some((dep) => dep.startsWith("tailwind-variants@")),
     );
-    assert.ok(!item.dependencies.some((dep) => dep.startsWith("@shadcn/")));
+    assert.equal(
+      item.dependencies.some((dep) => dep.startsWith("@shadcn/react@")),
+      name === "message-scroller",
+    );
     assert.deepEqual(
       item.registryDependencies,
       name === "message-scroller"
