@@ -20,7 +20,11 @@ const meta = {
   },
   render: (args) => (
     <PageLayout {...args}>
-      <PageLayoutSection span="2/3">
+      <PageLayoutSection
+        description="Review the details and comments."
+        span="2/3"
+        title="Task"
+      >
         <Card>
           <CardContent>Task description</CardContent>
         </Card>
@@ -28,7 +32,7 @@ const meta = {
           <CardContent>Comments</CardContent>
         </Card>
       </PageLayoutSection>
-      <PageLayoutSection span="1/3">
+      <PageLayoutSection span="1/3" title="Details">
         <Card>
           <CardContent>Properties</CardContent>
         </Card>

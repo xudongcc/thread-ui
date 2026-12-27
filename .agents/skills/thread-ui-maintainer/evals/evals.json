@@ -109,6 +109,16 @@
         "Checks keyboard focus, full text and absence of a button when the text fits.",
         "Verifies the registry contains the title implementation and Popover dependency."
       ]
+    },
+    {
+      "id": 11,
+      "prompt": "上游 Page 的组合写法与 title 属性在页面标题层级上需要一致，如何回归？",
+      "expected_output": "Exercise both rendering paths in the shared Page package and Storybook.",
+      "files": [],
+      "expectations": [
+        "Checks the public element type and level-one heading for props and composition.",
+        "Exercises a clipped title and verifies its accessible name on resize."
+      ]
     }
   ]
 }

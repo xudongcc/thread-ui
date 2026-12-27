@@ -105,3 +105,45 @@ test("stacked sections and flattened cards keep one gap between visible blocks",
     expect(box(second).top - box(comments).bottom).toBe(gap);
   }
 });
+
+test("Page owns the h1 and only titled sections render h2 headings", async ({
+  onTestFinished,
+}) => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  onTestFinished(() => {
+    root.unmount();
+    host.remove();
+  });
+  flushSync(() =>
+    root.render(
+      <Page title="Settings">
+        <PageLayout>
+          <PageLayoutSection
+            description="Your details"
+            title={<span>Profile</span>}
+          >
+            Name
+          </PageLayoutSection>
+          <PageLayoutSection title="Notifications">Email</PageLayoutSection>
+          <PageLayoutSection description="Additional options">
+            Language
+          </PageLayoutSection>
+        </PageLayout>
+      </Page>,
+    ),
+  );
+  expect(
+    Array.from(host.querySelectorAll("h1,h2"), (el) => [
+      el.tagName,
+      el.textContent,
+    ]),
+  ).toEqual([
+    ["H1", "Settings"],
+    ["H2", "Profile"],
+    ["H2", "Notifications"],
+  ]);
+  await expect.element(page.getByText("Your details")).toBeVisible();
+  await expect.element(page.getByText("Additional options")).toBeVisible();
+});

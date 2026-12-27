@@ -95,7 +95,9 @@ it("composes ReactNode headers and forwards action configuration without DOM pro
       <article>Project content</article>
     </Page>,
   );
-  expect(screen.getByRole("heading").textContent).toBe("Project settings");
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+    "Project settings",
+  );
   expect(
     screen.getByRole("link", { name: "your team" }).closest("p"),
   ).not.toBeNull();

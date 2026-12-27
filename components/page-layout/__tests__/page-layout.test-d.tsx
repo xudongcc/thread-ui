@@ -9,6 +9,8 @@ const layoutProps: PageLayoutProps = {
 
 const sectionProps: PageLayoutSectionProps = {
   id: "primary-content",
+  title: <span>Profile</span>,
+  description: "Manage your details.",
   span: "2/3",
 };
 

@@ -769,7 +769,7 @@ test("only clipped titles offer the full text as the page and its title change",
     mount(<Page primaryAction={{ label: "Save" }} title={title} />);
   const title = "Project settings for all international storefronts";
   render(title);
-  const heading = page.getByRole("heading", { name: title });
+  const heading = page.getByRole("heading", { name: title, level: 1 });
   const trigger = heading.getByRole("button");
   const popup = page.getByRole("dialog");
   await expect.element(heading).toHaveTextContent(title);

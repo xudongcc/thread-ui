@@ -138,6 +138,11 @@ export const Composition: Story = {
       </PageContent>
     </Page>
   ),
+  play: testOnly(async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("heading", { name: "Project settings", level: 1 }),
+    ).toBeVisible();
+  }),
 };
 export const Compact: Story = { args: { variant: "compact" } };
 export const FullWidth: Story = { args: { variant: "full" } };
