@@ -3,7 +3,6 @@
   "compilerOptions": {
     "paths": {
       "@/components/thread-ui/*": ["../../components/*"],
-      "@/lib/*": ["../../lib/*"],
       "@/hooks/use-mobile": ["../../hooks/use-mobile/use-mobile"]
     }
   },

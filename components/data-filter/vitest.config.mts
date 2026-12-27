@@ -12,7 +12,6 @@ export default defineConfig({
       "@/hooks/use-mobile": fileURLToPath(
         new URL("../../hooks/use-mobile/use-mobile.ts", import.meta.url),
       ),
-      "@/lib": fileURLToPath(new URL("../../lib", import.meta.url)),
     },
   },
   test: {

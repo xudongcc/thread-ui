@@ -1,5 +1,5 @@
+import { tv } from "tailwind-variants";
 import { useId } from "react";
-import { cva } from "class-variance-authority";
 import { Textarea as TextareaComponent } from "./primitives";
 import type { ComponentProps, FC } from "react";
 
@@ -11,7 +11,8 @@ import {
 
 export { TextareaComponent as TextareaControl };
 
-const descriptionVariants = cva("", {
+const descriptionVariants = tv({
+  base: "",
   variants: { invalid: { true: "text-destructive" } },
 });
 

@@ -1,10 +1,10 @@
+import { twMerge } from "tailwind-variants";
 import type { ReactNode } from "react";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/thread-ui/resizable";
-import { cn } from "@/lib/utils";
 
 interface PreviewContentProps {
   children: ReactNode;
@@ -26,7 +26,7 @@ export const PreviewContent = ({ children, id, type }: PreviewContentProps) => {
         id={`${groupId}-content`}
         maxSize="100%"
         minSize="40%"
-        className={cn(
+        className={twMerge(
           "not-fumadocs-codeblock peer size-full",
           type === "component" ? "overflow-hidden!" : "overflow-auto!",
         )}

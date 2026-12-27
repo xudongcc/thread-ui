@@ -1,5 +1,6 @@
 "use client";
 
+import { twMerge } from "tailwind-variants";
 import dayjs from "dayjs";
 import { ChevronDownIcon } from "lucide-react";
 import { useId } from "react";
@@ -12,7 +13,6 @@ import {
   FieldDescription,
   FieldLabel,
 } from "@/components/thread-ui/field";
-import { cn } from "@/lib/utils";
 
 export interface DateInputProps
   extends
@@ -55,7 +55,7 @@ export const DateInput: FC<DateInputProps> = ({
 
   return (
     <Field
-      className={cn(className)}
+      className={className}
       data-disabled={disabled}
       data-invalid={!!error}
     >
@@ -71,7 +71,7 @@ export const DateInput: FC<DateInputProps> = ({
             disabled={disabled}
             id={id}
             variant="outline"
-            className={cn(
+            className={twMerge(
               "data-[empty=true]:text-muted-foreground w-full justify-between text-left font-normal",
               className,
             )}
@@ -90,7 +90,7 @@ export const DateInput: FC<DateInputProps> = ({
 
       {(error || description) && (
         <FieldDescription
-          className={cn(error && "text-destructive")}
+          className={twMerge(error && "text-destructive")}
           id={descriptionId}
           role={error ? "alert" : undefined}
         >

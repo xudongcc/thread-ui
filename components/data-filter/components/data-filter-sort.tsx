@@ -1,3 +1,4 @@
+import { twMerge } from "tailwind-variants";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -20,7 +21,6 @@ import {
   PopoverTrigger,
 } from "@/components/thread-ui/popover";
 import { Separator } from "@/components/thread-ui/separator";
-import { cn } from "@/lib/utils";
 
 export interface DataFilterSortProps {
   options: Array<DataFilterSortOptions>;
@@ -118,7 +118,7 @@ export const DataFilterSort: FC<DataFilterSortViewProps> = ({
                         key={`${option.field}:${option.direction}`}
                         disabled={option.disabled}
                         type="button"
-                        className={cn(
+                        className={twMerge(
                           "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm transition-colors",
                           option.disabled && "pointer-events-none opacity-50",
                           isActive

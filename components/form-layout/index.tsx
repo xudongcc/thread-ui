@@ -1,8 +1,7 @@
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import { tv, twMerge } from "tailwind-variants";
+import type { VariantProps } from "tailwind-variants";
 import type { ComponentProps } from "react";
-
-import { cn } from "@/lib/utils";
+import { allowNullVariants } from "@/components/thread-ui/common";
 
 export type FormLayoutProps = ComponentProps<"div">;
 
@@ -12,7 +11,7 @@ export function FormLayout({ className, ...props }: FormLayoutProps) {
     <div
       {...props}
       data-slot="form-layout"
-      className={cn(
+      className={twMerge(
         "@container/form-layout grid min-w-0 grid-cols-6 items-start gap-4",
         className,
       )}
@@ -20,17 +19,20 @@ export function FormLayout({ className, ...props }: FormLayoutProps) {
   );
 }
 
-const itemVariants = cva("col-span-full min-w-0", {
-  variants: {
-    span: {
-      full: "",
-      "1/2": "@lg/form-layout:col-span-3",
-      "1/3": "@3xl/form-layout:col-span-2",
-      "2/3": "@3xl/form-layout:col-span-4",
+const itemVariants = allowNullVariants(
+  tv({
+    base: "col-span-full min-w-0",
+    variants: {
+      span: {
+        full: "",
+        "1/2": "@lg/form-layout:col-span-3",
+        "1/3": "@3xl/form-layout:col-span-2",
+        "2/3": "@3xl/form-layout:col-span-4",
+      },
     },
-  },
-  defaultVariants: { span: "full" },
-});
+    defaultVariants: { span: "full" },
+  }),
+);
 
 export type FormLayoutItemProps = ComponentProps<"div"> &
   VariantProps<typeof itemVariants>;
@@ -44,7 +46,7 @@ export function FormLayoutItem({
   return (
     <div
       {...props}
-      className={cn(itemVariants({ span }), className)}
+      className={itemVariants({ span, className })}
       data-slot="form-layout-item"
     />
   );

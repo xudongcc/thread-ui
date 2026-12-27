@@ -19,12 +19,12 @@ const registryPackages = [
   },
   {
     name: "form-layout",
-    dependencies: ["class-variance-authority"],
+    dependencies: ["tailwind-variants"],
     repoDependencies: [],
   },
   {
     name: "page-layout",
-    dependencies: ["class-variance-authority"],
+    dependencies: ["tailwind-variants"],
     repoDependencies: [],
   },
   {

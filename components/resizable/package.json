@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
-    "class-variance-authority": "^0.7.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "react-resizable-panels": "^4.13.3"
+    "react-resizable-panels": "^4.13.3",
+    "tailwind-variants": "^4.2.1"
   },
   "devDependencies": {
     "@repo/tsconfig": "workspace:*",

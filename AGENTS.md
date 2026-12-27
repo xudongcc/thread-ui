@@ -1,6 +1,6 @@
 # Thread UI
 
-Thread UI distributes React components built with Base UI, React and CVA, hooks, libraries and themes through a shadcn registry.
+Thread UI distributes React components built with Base UI, React and Tailwind Variants, hooks, libraries and themes through a shadcn registry.
 
 ## Choose the task
 

@@ -1,24 +1,26 @@
 "use client";
 
+import { tv } from "tailwind-variants";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
-import { mergeClassName } from "@/components/thread-ui/common";
-import { cn } from "@/lib/utils";
+import type { VariantProps } from "tailwind-variants";
+import {
+  allowNullVariants,
+  mergeClassName,
+} from "@/components/thread-ui/common";
 
 import { Separator } from "@/components/thread-ui/separator";
 
-const buttonGroupTextVariants = cva(
-  "flex items-center gap-2 rounded-2xl border bg-muted px-2.5 text-sm font-medium [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
-);
-const buttonGroupSeparatorVariants = cva(
-  "relative self-stretch bg-input data-horizontal:mx-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto",
-);
+const buttonGroupTextVariants = tv({
+  base: "flex items-center gap-2 rounded-2xl border bg-muted px-2.5 text-sm font-medium [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+});
+const buttonGroupSeparatorVariants = tv({
+  base: "relative self-stretch bg-input data-horizontal:mx-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto",
+});
 
-const buttonGroupVariants = cva(
-  "flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 has-[>[data-slot=button-group]]:gap-2 has-[>[data-variant=outline]]:*:data-[slot=input-group]:border-border has-[>[data-variant=outline]]:*:data-[slot=select-trigger]:border-border has-[>[data-variant=outline]]:[&>[data-slot=input-group]:has(:focus-visible)]:border-ring has-[>[data-variant=outline]]:[&>[data-slot=select-trigger]:focus-visible]:border-ring has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-2xl [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1 has-[>[data-variant=outline]]:[&>input]:border-border has-[>[data-variant=outline]]:[&>input:focus-visible]:border-ring",
-  {
+const buttonGroupVariants = allowNullVariants(
+  tv({
+    base: "flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 has-[>[data-slot=button-group]]:gap-2 has-[>[data-variant=outline]]:*:data-[slot=input-group]:border-border has-[>[data-variant=outline]]:*:data-[slot=select-trigger]:border-border has-[>[data-variant=outline]]:[&>[data-slot=input-group]:has(:focus-visible)]:border-ring has-[>[data-variant=outline]]:[&>[data-slot=select-trigger]:focus-visible]:border-ring has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-2xl [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1 has-[>[data-variant=outline]]:[&>input]:border-border has-[>[data-variant=outline]]:[&>input:focus-visible]:border-ring",
     variants: {
       orientation: {
         horizontal:
@@ -30,7 +32,7 @@ const buttonGroupVariants = cva(
     defaultVariants: {
       orientation: "horizontal",
     },
-  },
+  }),
 );
 
 function ButtonGroup({
@@ -40,7 +42,7 @@ function ButtonGroup({
 }: React.ComponentProps<"div"> & VariantProps<typeof buttonGroupVariants>) {
   return (
     <div
-      className={cn(buttonGroupVariants({ orientation }), className)}
+      className={buttonGroupVariants({ orientation, className })}
       data-orientation={orientation}
       data-slot="button-group"
       role="group"
@@ -58,7 +60,7 @@ function ButtonGroupText({
     defaultTagName: "div",
     props: mergeProps<"div">(
       {
-        className: cn(buttonGroupTextVariants(), className),
+        className: buttonGroupTextVariants({ className }),
       },
       props,
     ),

@@ -1,6 +1,7 @@
 /* eslint shadcn/no-raw-colors: "off" -- Code annotations intentionally use blue highlights and green/red diff colors independently of the application palette. */
 "use client";
 
+import { twMerge } from "tailwind-variants";
 import { useControllableState } from "@radix-ui/react-use-controllable-state";
 import {
   transformerNotationDiff,
@@ -96,7 +97,6 @@ import {
   SelectValue,
 } from "@/components/thread-ui/select";
 import { mergeClassName } from "@/components/thread-ui/common";
-import { cn } from "@/lib/utils";
 
 export type { BundledLanguage } from "shiki";
 
@@ -176,7 +176,7 @@ const filenameIconMap = {
   "*.wasm": SiWebassembly,
 };
 
-const lineNumberClassNames = cn(
+const lineNumberClassNames = twMerge(
   "[&_code]:[counter-reset:line]",
   "[&_code]:[counter-increment:line_0]",
   "[&_:is(.line,[data-slot=code-block-line])]:before:content-[counter(line)]",
@@ -191,7 +191,7 @@ const lineNumberClassNames = cn(
   "[&_:is(.line,[data-slot=code-block-line])]:before:select-none",
 );
 
-const darkModeClassNames = cn(
+const darkModeClassNames = twMerge(
   "dark:[&_.shiki]:!text-[var(--shiki-dark)]",
   // "dark:[&_.shiki]:!bg-[var(--shiki-dark-bg)]",
   "dark:[&_.shiki]:![font-style:var(--shiki-dark-font-style)]",
@@ -203,7 +203,7 @@ const darkModeClassNames = cn(
   "dark:[&_.shiki_span]:![text-decoration:var(--shiki-dark-text-decoration)]",
 );
 
-const lineHighlightClassNames = cn(
+const lineHighlightClassNames = twMerge(
   "[&_.line.highlighted]:bg-blue-50",
   "[&_.line.highlighted]:after:bg-blue-500",
   "[&_.line.highlighted]:after:absolute",
@@ -214,7 +214,7 @@ const lineHighlightClassNames = cn(
   "dark:[&_.line.highlighted]:!bg-blue-500/10",
 );
 
-const lineDiffClassNames = cn(
+const lineDiffClassNames = twMerge(
   "[&_.line.diff]:after:absolute",
   "[&_.line.diff]:after:left-0",
   "[&_.line.diff]:after:top-0",
@@ -228,17 +228,17 @@ const lineDiffClassNames = cn(
   "dark:[&_.line.diff.remove]:!bg-rose-500/10",
 );
 
-const lineFocusedClassNames = cn(
+const lineFocusedClassNames = twMerge(
   "[&_code:has(.focused)_.line]:blur-[2px]",
   "[&_code:has(.focused)_.line.focused]:blur-none",
 );
 
-const wordHighlightClassNames = cn(
+const wordHighlightClassNames = twMerge(
   "[&_.highlighted-word]:bg-blue-50",
   "dark:[&_.highlighted-word]:!bg-blue-500/10",
 );
 
-const codeBlockClassName = cn(
+const codeBlockClassName = twMerge(
   "mt-0 bg-background text-sm",
   "[&_pre]:py-4",
   // "[&_.shiki]:!bg-[var(--shiki-bg)]",
@@ -324,7 +324,10 @@ export const CodeBlock = ({
   return (
     <CodeBlockContext.Provider value={{ value, onValueChange, data }}>
       <div
-        className={cn("size-full overflow-hidden rounded-md border", className)}
+        className={twMerge(
+          "size-full overflow-hidden rounded-md border",
+          className,
+        )}
         {...props}
       />
     </CodeBlockContext.Provider>
@@ -338,7 +341,7 @@ export const CodeBlockHeader = ({
   ...props
 }: CodeBlockHeaderProps) => (
   <div
-    className={cn(
+    className={twMerge(
       "bg-secondary flex flex-row items-center border-b p-1",
       className,
     )}
@@ -362,7 +365,7 @@ export const CodeBlockFiles = ({
 
   return (
     <div
-      className={cn("flex grow flex-row items-center gap-2", className)}
+      className={twMerge("flex grow flex-row items-center gap-2", className)}
       {...props}
     >
       {data.map(children)}
@@ -592,7 +595,7 @@ export const CodeBlockItem = ({
 
   return (
     <div
-      className={cn(
+      className={twMerge(
         codeBlockClassName,
         lineHighlightClassNames,
         lineDiffClassNames,

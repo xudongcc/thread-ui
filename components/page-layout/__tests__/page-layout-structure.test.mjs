@@ -35,7 +35,7 @@ test("page-layout is packaged, documented, and registered", () => {
 
   assert.equal(packageJson.name, "@repo/page-layout");
   assert.equal(packageJson.private, true);
-  assert.ok(packageJson.dependencies["class-variance-authority"]);
+  assert.ok(packageJson.dependencies["tailwind-variants"]);
 
   assert.match(docs, /@thread-ui\/page-layout/);
 });

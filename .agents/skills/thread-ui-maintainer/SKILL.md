@@ -10,7 +10,7 @@ Start with the affected consumer interaction or installed file. Read the checkou
 - [Component and Storybook changes](references/components.md) for public props, composition, keyboard interaction, localization and visual states.
 - [Registry and installation](references/registry.md) for item discovery, dependency mapping, targets, themes and consumer checks.
 
-When implementing or reviewing shared components, use `cva()` from `class-variance-authority` for every component and styled subcomponent, including those with no variants. See [component styles](references/components.md#component-styles).
+When implementing or reviewing shared components, use `tv()` from `tailwind-variants` for every component and styled subcomponent, including those with no variants. See [component styles](references/components.md#component-styles).
 
 Trace one representative case through the source and its test before generalizing. If an app can express the requirement with an existing slot, show that usage. Extend the shared contract when the same behavior needs coordinated changes across internal surfaces.
 

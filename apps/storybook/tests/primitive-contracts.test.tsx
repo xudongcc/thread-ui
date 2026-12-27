@@ -15,6 +15,8 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "@/components/thread-ui/sidebar";
+import { Card, CardContent } from "@/components/thread-ui/card";
+import { Button } from "@/components/thread-ui/button";
 import { Checkbox } from "@/components/thread-ui/checkbox";
 import { Switch } from "@/components/thread-ui/switch";
 import {
@@ -183,4 +185,53 @@ test("rich chips accept a specific removal label", () => {
   expect(
     page.getByRole("button", { name: "Delete London" }).query(),
   ).not.toBeNull();
+});
+
+test("Card slots merge caller classes independently", () => {
+  mount(
+    <Card className="gap-0">
+      <CardContent className="px-0">Body</CardContent>
+    </Card>,
+  );
+  const body = page.getByText("Body").element();
+  expect(body).toHaveClass("px-0");
+  expect(body).not.toHaveClass("px-(--card-spacing)");
+  expect(body.parentElement).toHaveClass("gap-0", "flex");
+  expect(body.parentElement).not.toHaveClass("gap-(--card-spacing)");
+});
+
+test("Button resolves state overrides after size variants", () => {
+  mount(
+    <Button
+      disabled
+      className={({ disabled }) => (disabled ? "h-10" : undefined)}
+      size="sm"
+    >
+      Save
+    </Button>,
+  );
+  const button = page.getByRole("button").element();
+  expect(button).toHaveClass("h-10");
+  expect(button).not.toHaveClass("h-7");
+});
+
+test.each([
+  ["sm", 24, 16, 12],
+  ["default", 32, 20, 16],
+] as const)("Switch %s sizes both slots", (size, width, height, diameter) => {
+  mount(<Switch aria-label="Updates" size={size} />);
+  const root = page.getByRole("switch").element();
+  const thumb = root.querySelector('[data-slot="switch-thumb"]');
+  expect(root.getBoundingClientRect()).toMatchObject({ width, height });
+  expect(thumb?.getBoundingClientRect()).toMatchObject({
+    width: diameter,
+    height: diameter,
+  });
+});
+
+test("explicit null omits the default Button size", () => {
+  mount(<Button size={null}>Save</Button>);
+  const button = page.getByRole("button").element();
+  expect(button).toHaveClass("inline-flex");
+  expect(button).not.toHaveClass("h-8");
 });

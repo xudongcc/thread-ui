@@ -1,12 +1,11 @@
 "use client";
+import { tv } from "tailwind-variants";
 import * as React from "react";
-import { cva } from "class-variance-authority";
-import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 
-const sidebarProviderVariants = cva(
-  "group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar",
-);
+const sidebarProviderVariants = tv({
+  base: "group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar",
+});
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
 const SIDEBAR_WIDTH = "16rem";
@@ -106,7 +105,7 @@ function SidebarProvider({
   return (
     <SidebarContext.Provider value={contextValue}>
       <div
-        className={cn(sidebarProviderVariants(), className)}
+        className={sidebarProviderVariants({ className })}
         data-slot="sidebar-wrapper"
         style={
           {

@@ -1,7 +1,7 @@
 "use client";
 
+import { tv } from "tailwind-variants";
 import { useId } from "react";
-import { cva } from "class-variance-authority";
 import { Input as InputComponent } from "./primitives";
 import type { ComponentProps, FC } from "react";
 
@@ -13,7 +13,8 @@ import {
 
 export { InputComponent as InputControl };
 
-const descriptionVariants = cva("", {
+const descriptionVariants = tv({
+  base: "",
   variants: { invalid: { true: "text-destructive" } },
 });
 

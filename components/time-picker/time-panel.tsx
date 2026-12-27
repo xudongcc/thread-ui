@@ -1,5 +1,6 @@
 "use client";
 
+import { twMerge } from "tailwind-variants";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -21,7 +22,6 @@ import type { TimeParts, TimePeriod } from "./time-utils";
 
 import { Button } from "@/components/thread-ui/button";
 import { ScrollArea } from "@/components/thread-ui/scroll-area";
-import { cn } from "@/lib/utils";
 
 export interface TimePanelProps extends Omit<
   ComponentProps<"div">,
@@ -158,7 +158,7 @@ function TimeColumn<T extends number | string>({
       aria-label={label}
       data-slot="time-panel-column"
       role="group"
-      className={cn(
+      className={twMerge(
         "flex min-h-0 flex-1 flex-col",
         columnClassName ?? "min-w-16",
       )}
@@ -186,7 +186,7 @@ function TimeColumn<T extends number | string>({
                 size="sm"
                 type="button"
                 variant="ghost"
-                className={cn(
+                className={twMerge(
                   "h-(--cell-size) w-full min-w-10 rounded-(--cell-radius) px-2 text-sm font-normal tabular-nums",
                   isSelected &&
                     "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground font-medium",
@@ -380,7 +380,7 @@ export const TimePanel: FC<TimePanelProps> = (allProps) => {
     <div
       data-disabled={disabled ? "true" : undefined}
       data-slot="time-panel"
-      className={cn(
+      className={twMerge(
         "bg-background border-border divide-border flex h-72 w-fit divide-x overflow-hidden rounded-2xl border [--cell-radius:var(--radius-2xl)] [--cell-size:--spacing(8)] in-data-[slot=card-content]:bg-transparent in-data-[slot=date-time-panel]:rounded-none in-data-[slot=date-time-panel]:border-0 in-data-[slot=popover-content]:rounded-none in-data-[slot=popover-content]:border-0 in-data-[slot=popover-content]:bg-transparent",
         className,
       )}

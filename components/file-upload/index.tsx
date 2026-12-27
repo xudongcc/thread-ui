@@ -1,5 +1,6 @@
 "use client";
 
+import { twMerge } from "tailwind-variants";
 import {
   BanIcon,
   CloudUploadIcon,
@@ -51,8 +52,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/thread-ui/empty";
-
-import { cn } from "@/lib/utils";
 
 export type {
   FileUploadEntry,
@@ -420,7 +419,10 @@ export const FileUpload = <TResult,>({
           event.target.value = "";
         }}
       />
-      <div className={cn("w-full", className)} data-slot="file-upload-root">
+      <div
+        className={twMerge("w-full", className)}
+        data-slot="file-upload-root"
+      >
         {children === undefined ? (
           <>
             <FileUploadDropzone />
@@ -563,7 +565,7 @@ export const FileUploadDropzone: FC<FileUploadDropzoneProps> = ({
           ? titleId
           : undefined)
       }
-      className={cn(
+      className={twMerge(
         "text-foreground focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 cursor-pointer border transition-colors outline-none focus-visible:ring-3 aria-invalid:ring-3",
         "data-[dragging=false]:hover:bg-muted/50 data-[dragging=true]:border-ring data-[dragging=true]:bg-muted",
         "data-[disabled=true]:pointer-events-none data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50",
@@ -613,7 +615,7 @@ export const FileUploadDropzoneIcon: FC<FileUploadDropzoneIconProps> = ({
 }) => (
   <CloudUploadIcon
     {...props}
-    className={cn("text-foreground size-5 shrink-0", className)}
+    className={twMerge("text-foreground size-5 shrink-0", className)}
   />
 );
 
@@ -624,7 +626,7 @@ export const FileUploadDropzoneDescription: FC<
 > = ({ children, className, ...props }) => (
   <span
     {...props}
-    className={cn("text-muted-foreground text-sm/relaxed", className)}
+    className={twMerge("text-muted-foreground text-sm/relaxed", className)}
   >
     {children}
   </span>
@@ -646,8 +648,11 @@ export const FileUploadList: FC<FileUploadListProps> = ({
   return (
     <div
       {...props}
-      className={cn("mt-3 flex w-full flex-col gap-2 text-left", className)}
       data-slot="file-upload-list"
+      className={twMerge(
+        "mt-3 flex w-full flex-col gap-2 text-left",
+        className,
+      )}
     >
       {files.map((file, index) => (
         <FileUploadItemContext.Provider
@@ -719,7 +724,7 @@ export const FileUploadItem: FC<FileUploadItemProps> = ({
   return (
     <div
       {...props}
-      className={cn("min-w-0", className)}
+      className={twMerge("min-w-0", className)}
       data-slot="file-upload-item"
     >
       <FileUploadAttachment

@@ -1,4 +1,5 @@
 "use client";
+import { twMerge } from "tailwind-variants";
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import {
   Popover,
@@ -14,8 +15,6 @@ import {
   MessageCircleIcon,
 } from "lucide-react";
 import { useMemo, useState } from "react";
-
-import { cn } from "~/lib/cn";
 
 const cache = new Map<string, string>();
 
@@ -56,7 +55,7 @@ export function LLMCopyButton({
     <button
       disabled={isLoading}
       type="button"
-      className={cn(
+      className={twMerge(
         buttonVariants({
           color: "secondary",
           size: "sm",
@@ -215,7 +214,7 @@ export function ViewOptions({
   return (
     <Popover>
       <PopoverTrigger
-        className={cn(
+        className={twMerge(
           buttonVariants({
             color: "secondary",
             size: "sm",

@@ -1,14 +1,16 @@
 "use client";
 
-import { cva } from "class-variance-authority";
+import { tv } from "tailwind-variants";
 import { DialogContent as DialogContentComponent } from "./primitives";
 import type { ComponentProps, FC } from "react";
 import { mergeClassName } from "@/components/thread-ui/common";
 
-const placementVariants = cva([
-  "top-auto right-2 bottom-2 left-2 max-h-[80vh] w-auto max-w-full translate-0 overflow-y-auto",
-  "sm:top-1/2 sm:right-auto sm:bottom-auto sm:left-1/2 sm:w-full sm:-translate-1/2",
-]);
+const placementVariants = tv({
+  base: [
+    "top-auto right-2 bottom-2 left-2 max-h-[80vh] w-auto max-w-full translate-0 overflow-y-auto",
+    "sm:top-1/2 sm:right-auto sm:bottom-auto sm:left-1/2 sm:w-full sm:-translate-1/2",
+  ],
+});
 
 export const DialogContent: FC<
   ComponentProps<typeof DialogContentComponent>

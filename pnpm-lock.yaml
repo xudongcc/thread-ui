@@ -17,9 +17,6 @@ importers:
       '@shadcn/lint':
         specifier: 0.2.0
         version: 0.2.0(@typescript-eslint/parser@8.70.1(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0))
-      cn:
-        specifier: ^0.4.0
-        version: 0.4.0
       eslint:
         specifier: ^9.39.5
         version: 9.39.5(jiti@2.7.0)
@@ -131,9 +128,9 @@ importers:
       react-icons:
         specifier: ^5.7.0
         version: 5.7.0(react@19.3.0)
-      tailwind-merge:
-        specifier: ^3.7.0
-        version: 3.7.0
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
       tw-animate-css:
         specifier: ^1.4.0
         version: 1.4.0
@@ -427,9 +424,6 @@ importers:
       '@repo/common':
         specifier: workspace:*
         version: link:../common
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -439,6 +433,9 @@ importers:
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -467,9 +464,6 @@ importers:
       '@repo/locales':
         specifier: workspace:*
         version: link:../../locales
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
@@ -479,6 +473,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -553,15 +550,18 @@ importers:
       '@repo/button':
         specifier: workspace:*
         version: link:../button
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
+      '@repo/common':
+        specifier: workspace:*
+        version: link:../common
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -584,15 +584,15 @@ importers:
       '@repo/common':
         specifier: workspace:*
         version: link:../common
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -612,15 +612,18 @@ importers:
       '@base-ui/react':
         specifier: ^1.8.0
         version: 1.8.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
+      '@repo/common':
+        specifier: workspace:*
+        version: link:../common
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -643,9 +646,6 @@ importers:
       '@repo/common':
         specifier: workspace:*
         version: link:../common
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -655,6 +655,9 @@ importers:
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -680,15 +683,15 @@ importers:
       '@repo/separator':
         specifier: workspace:*
         version: link:../separator
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -711,9 +714,6 @@ importers:
       '@repo/button':
         specifier: workspace:*
         version: link:../button
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -729,6 +729,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/locales':
         specifier: workspace:*
@@ -769,6 +772,9 @@ importers:
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -791,9 +797,6 @@ importers:
       '@repo/common':
         specifier: workspace:*
         version: link:../common
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -803,6 +806,9 @@ importers:
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -889,6 +895,9 @@ importers:
       shiki:
         specifier: ^4.4.3
         version: 4.4.3
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -920,9 +929,6 @@ importers:
       '@repo/locales':
         specifier: workspace:*
         version: link:../../locales
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -935,6 +941,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -950,6 +959,10 @@ importers:
         version: 6.0.3
 
   components/common:
+    dependencies:
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -984,6 +997,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1060,6 +1076,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/locales':
         specifier: workspace:*
@@ -1142,6 +1161,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/locales':
         specifier: workspace:*
@@ -1203,6 +1225,9 @@ importers:
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1271,6 +1296,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1299,9 +1327,6 @@ importers:
       '@repo/locales':
         specifier: workspace:*
         version: link:../../locales
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -1314,6 +1339,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1336,9 +1364,6 @@ importers:
       '@repo/common':
         specifier: workspace:*
         version: link:../common
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -1348,6 +1373,9 @@ importers:
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1367,15 +1395,18 @@ importers:
       '@repo/button':
         specifier: workspace:*
         version: link:../button
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
+      '@repo/common':
+        specifier: workspace:*
+        version: link:../common
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1392,21 +1423,24 @@ importers:
 
   components/field:
     dependencies:
+      '@repo/common':
+        specifier: workspace:*
+        version: link:../common
       '@repo/label':
         specifier: workspace:*
         version: link:../label
       '@repo/separator':
         specifier: workspace:*
         version: link:../separator
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1450,6 +1484,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1466,15 +1503,18 @@ importers:
 
   components/form-layout:
     dependencies:
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
+      '@repo/common':
+        specifier: workspace:*
+        version: link:../common
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1497,15 +1537,15 @@ importers:
       '@repo/field':
         specifier: workspace:*
         version: link:../field
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1534,15 +1574,15 @@ importers:
       '@repo/textarea':
         specifier: workspace:*
         version: link:../textarea
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1559,15 +1599,15 @@ importers:
 
   components/label:
     dependencies:
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1614,6 +1654,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1636,9 +1679,6 @@ importers:
       '@repo/select':
         specifier: workspace:*
         version: link:../select
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -1648,6 +1688,9 @@ importers:
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1716,9 +1759,6 @@ importers:
       '@repo/use-mobile':
         specifier: workspace:*
         version: link:../../hooks/use-mobile
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -1731,6 +1771,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1762,15 +1805,18 @@ importers:
 
   components/page-layout:
     dependencies:
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
+      '@repo/common':
+        specifier: workspace:*
+        version: link:../common
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1793,15 +1839,15 @@ importers:
       '@repo/common':
         specifier: workspace:*
         version: link:../common
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1827,15 +1873,15 @@ importers:
       '@repo/field':
         specifier: workspace:*
         version: link:../field
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1852,9 +1898,6 @@ importers:
 
   components/resizable:
     dependencies:
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
@@ -1864,6 +1907,9 @@ importers:
       react-resizable-panels:
         specifier: ^4.13.3
         version: 4.13.3(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1886,15 +1932,15 @@ importers:
       '@repo/common':
         specifier: workspace:*
         version: link:../common
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1920,9 +1966,6 @@ importers:
       '@repo/field':
         specifier: workspace:*
         version: link:../field
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -1932,6 +1975,9 @@ importers:
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1954,15 +2000,15 @@ importers:
       '@repo/common':
         specifier: workspace:*
         version: link:../common
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -1991,9 +2037,6 @@ importers:
       '@repo/locales':
         specifier: workspace:*
         version: link:../../locales
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -2006,6 +2049,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -2052,9 +2098,6 @@ importers:
       '@repo/use-mobile':
         specifier: workspace:*
         version: link:../../hooks/use-mobile
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -2067,6 +2110,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -2116,6 +2162,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -2132,15 +2181,15 @@ importers:
 
   components/skeleton:
     dependencies:
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -2160,9 +2209,6 @@ importers:
       '@repo/locales':
         specifier: workspace:*
         version: link:../../locales
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -2175,6 +2221,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -2197,15 +2246,15 @@ importers:
       '@repo/common':
         specifier: workspace:*
         version: link:../common
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -2222,15 +2271,15 @@ importers:
 
   components/table:
     dependencies:
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -2253,15 +2302,15 @@ importers:
       '@repo/common':
         specifier: workspace:*
         version: link:../common
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -2281,15 +2330,15 @@ importers:
       '@repo/field':
         specifier: workspace:*
         version: link:../field
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -2327,6 +2376,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -2355,9 +2407,6 @@ importers:
       '@repo/locales':
         specifier: workspace:*
         version: link:../../locales
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       lucide-react:
         specifier: ^1.48.0
         version: 1.48.0(react@19.3.0)
@@ -2370,6 +2419,9 @@ importers:
       react-i18next:
         specifier: ^17.0.15
         version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -2392,15 +2444,15 @@ importers:
       '@repo/common':
         specifier: workspace:*
         version: link:../common
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -5335,11 +5387,6 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  cn@0.4.0:
-    resolution: {integrity: sha512-qOAeUhPwPzBxx6jaeQdo646XIKliKHc2j1ZF7Ngb1o0pJZKH5gq8FkA0aVdUdPFUDXNXyUCXpCtoJISo6dhizg==}
-    engines: {node: '>=20'}
-    hasBin: true
-
   code-block-writer@13.0.3:
     resolution: {integrity: sha512-Oofo0pq3IKnsFtuHqSF7TqBfr71aeyZDVJ0HpmqB7FBM2qEigL0iPONSCZSO9pE9dZTAxANe5XHG9Uy0YMv8cg==}
 
@@ -8074,8 +8121,9 @@ packages:
     resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
     engines: {node: '>=20'}
 
-  tailwind-merge@3.7.0:
-    resolution: {integrity: sha512-XPPUyAc+cvspz3lHTcR/QgPfW2A0lv/xQNIjX3HGhLR+Nq2lHaLq5MtTesHn8GUr3W3DguT2KT5x3NVgRtYwmA==}
+  tailwind-variants@4.2.1:
+    resolution: {integrity: sha512-4U92TtVW/n4xrOdShUWTesdwCGZZjdjL8tuJRs0qGuVpRcgjMuYxv0o+MLhUQO9Tg+UR8PuhpAy9QNtkxUWf0g==}
+    engines: {node: '>=16.9.x', pnpm: '>=7.x'}
 
   tailwindcss@4.3.3:
     resolution: {integrity: sha512-gOhV3P7ufE62QDGg1zVaTgCR+EtPv92k2nIhVcVKcLmxT1sUBsQGhnZj175j+MqRt4zLF7ic+sCYjfhxMxj7YQ==}
@@ -11175,8 +11223,6 @@ snapshots:
   cn@0.3.2: {}
 
   cn@0.3.3: {}
-
-  cn@0.4.0: {}
 
   code-block-writer@13.0.3: {}
 
@@ -14569,7 +14615,7 @@ snapshots:
   tagged-tag@1.0.0:
     optional: true
 
-  tailwind-merge@3.7.0: {}
+  tailwind-variants@4.2.1: {}
 
   tailwindcss@4.3.3: {}
 

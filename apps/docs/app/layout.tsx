@@ -1,11 +1,10 @@
+import { twMerge } from "tailwind-variants";
 import "./global.css";
 
 import { RootProvider } from "fumadocs-ui/provider/next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import { Providers } from "./providers";
 import type { Metadata } from "next";
-
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://thread-ui.vercel.app"),
@@ -27,7 +26,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <html
       suppressHydrationWarning
-      className={cn("font-sans", inter.variable)}
+      className={twMerge("font-sans", inter.variable)}
       lang="en"
     >
       <body
