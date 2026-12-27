@@ -7,6 +7,8 @@ description: Build or review React screens in apps using Thread UI, the @thread-
 
 Start with the user action and the existing screen closest to it. Check the project's `components.json`, aliases, installed component exports and providers. The shadcn CLI copies source into the app. Local props, translations and behavior can differ from upstream.
 
+When implementing or adapting installed Thread UI components, use `cva()` from `class-variance-authority` for every component and styled subcomponent, including those with no variants. See [component styles](references/component-design.md#component-styles).
+
 ## Choose a starting point
 
 - [Page and navigation](references/page.md) for the mobile sidebar, page actions, overflow and section layouts.

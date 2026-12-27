@@ -119,6 +119,17 @@
         "Checks the public element type and level-one heading for props and composition.",
         "Exercises a clipped title and verifies its accessible name on resize."
       ]
+    },
+    {
+      "id": 12,
+      "prompt": "在上游开发一个带标题和正文的 Notice 组件，只有一种外观。样式怎么组织，如何保证从注册表安装后可用？",
+      "expected_output": "Use module-level CVA for fixed component styles without changing the API.",
+      "files": [],
+      "expectations": [
+        "Defines fixed styles with cva(baseClasses) and combines the result with className last in cn().",
+        "Avoids inventing a variant or exposing a new prop.",
+        "Declares class-variance-authority in the owning package and verifies the generated registry dependencies."
+      ]
     }
   ]
 }
