@@ -41,9 +41,9 @@ test("Card installs independently of shadcn Card and Page Layout", async () => {
   assert.doesNotMatch(card.files[0].content, /components\/ui\/card/);
 });
 
-test("List installs standalone with Base UI and CVA", async () => {
+test("List uses shadcn Select for choices and owns its row layout", async () => {
   const list = await getItem("list");
-  assert.deepEqual(list.registryDependencies, []);
+  assert.deepEqual(list.registryDependencies, ["select"]);
   assert.deepEqual(
     list.files.map((file) => file.target),
     ["components/thread-ui/list/index.tsx"],

@@ -1,6 +1,6 @@
 # Choose a list
 
-Use [List](https://github.com/xudongcc/thread-ui/blob/main/apps/storybook/stories/list.stories.tsx) for short groups of settings, navigation or information. Install `@thread-ui/list`. Give the list an accessible name. Use `items` with stable IDs or compose `ListItem` children.
+Use [List](https://github.com/xudongcc/thread-ui/blob/main/apps/storybook/stories/list.stories.tsx) for short groups of settings, navigation or information. Install `@thread-ui/list` and preserve local changes to its shadcn Select dependency. Give the list an accessible name. Use `items` with stable IDs or compose `ListItem` children.
 
 - Render a link row with `ListItemValue` in `actions` for a summary and directional chevron.
 - Use `ListSelect` for an in-place choice. Keep the value and save handler in the parent form. Check keyboard selection and focus after Escape.

@@ -3,15 +3,15 @@
 import { Select } from "@base-ui/react/select";
 import { useRender } from "@base-ui/react/use-render";
 import { cva } from "class-variance-authority";
-import {
-  Check,
-  ChevronDown,
-  ChevronRight,
-  ChevronUp,
-  ChevronsUpDown,
-} from "lucide-react";
+import { ChevronRight, ChevronsUpDown } from "lucide-react";
 import { useId } from "react";
 import type { ComponentProps, Key, ReactNode } from "react";
+import {
+  SelectContent,
+  SelectItem,
+  Select as SelectRoot,
+  SelectValue,
+} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
 const listVariants = cva("flex w-full flex-col");
@@ -155,23 +155,10 @@ export function ListItemValue({
 const triggerVariants = cva(
   "hover:bg-muted/50 cursor-pointer text-start select-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
 );
-const positionerVariants = cva("isolate z-50");
 const popupVariants = cva(
-  "relative isolate overflow-hidden bg-popover text-popover-foreground ring-foreground/5 dark:ring-foreground/10 max-h-(--available-height) w-max max-w-(--anchor-width) min-w-36 rounded-2xl shadow-lg ring-1",
+  "w-max max-w-(--anchor-width) overflow-hidden [&>[role=listbox]]:max-h-(--available-height) [&>[role=listbox]]:overflow-y-auto",
 );
-const optionsVariants = cva(
-  "max-h-(--available-height) overflow-x-hidden overflow-y-auto",
-);
-const scrollVariants = cva(
-  "bg-popover z-10 flex w-full items-center justify-center py-1 [&_svg]:size-4",
-  { variants: { side: { top: "top-0", bottom: "bottom-0" } } },
-);
-const optionVariants = cva(
-  "data-highlighted:bg-accent data-highlighted:text-accent-foreground relative flex min-h-10 cursor-default items-center rounded-xl py-1.5 ps-2 pe-8 text-sm wrap-anywhere outline-none select-none",
-);
-const indicatorVariants = cva(
-  "absolute end-2 flex items-center [&_svg]:size-4",
-);
+const optionVariants = cva("min-h-10");
 
 export type ListSelectProps<Value extends string> = Pick<
   Select.Root.Props<Value>,
@@ -192,13 +179,13 @@ export function ListSelect<Value extends string>({
 }: ListSelectProps<Value>) {
   const hintId = useId();
   return (
-    <Select.Root<Value> items={items} {...props}>
+    <SelectRoot<Value> items={items} {...props}>
       <ListItem
         description={description && <span id={hintId}>{description}</span>}
         icon={icon}
         actions={
           <ListItemValue icon={ChevronsUpDown}>
-            <Select.Value data-slot="select-value" />
+            <SelectValue />
           </ListItemValue>
         }
         render={
@@ -213,43 +200,13 @@ export function ListSelect<Value extends string>({
       >
         {label}
       </ListItem>
-      <Select.Portal>
-        <Select.Positioner
-          align="end"
-          className={positionerVariants()}
-          sideOffset={4}
-        >
-          <Select.Popup className={popupVariants()} data-slot="select-content">
-            <Select.ScrollUpArrow
-              className={scrollVariants({ side: "top" })}
-              data-slot="select-scroll-up-button"
-            >
-              <ChevronUp />
-            </Select.ScrollUpArrow>
-            <Select.List className={optionsVariants()}>
-              {items.map(({ value, label }) => (
-                <Select.Item
-                  key={value}
-                  className={optionVariants()}
-                  data-slot="select-item"
-                  value={value}
-                >
-                  <Select.ItemText>{label}</Select.ItemText>
-                  <Select.ItemIndicator className={indicatorVariants()}>
-                    <Check />
-                  </Select.ItemIndicator>
-                </Select.Item>
-              ))}
-            </Select.List>
-            <Select.ScrollDownArrow
-              className={scrollVariants({ side: "bottom" })}
-              data-slot="select-scroll-down-button"
-            >
-              <ChevronDown />
-            </Select.ScrollDownArrow>
-          </Select.Popup>
-        </Select.Positioner>
-      </Select.Portal>
-    </Select.Root>
+      <SelectContent align="end" className={popupVariants()}>
+        {items.map(({ value, label }) => (
+          <SelectItem key={value} className={optionVariants()} value={value}>
+            {label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </SelectRoot>
   );
 }
