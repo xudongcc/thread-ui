@@ -223,7 +223,7 @@ export const PageHeader: FC<PageHeaderProps> = ({ className, ...props }) => {
     <header
       data-slot="page-header"
       className={cn(
-        "group/page-header max-md:bg-canvas max-md:in-data-scrolled:bg-sidebar grid grid-cols-[minmax(0,1fr)] items-center gap-1 pb-4 has-data-[slot=page-actions]:grid-cols-[minmax(0,1fr)_auto] has-data-[slot=page-breadcrumb-actions]:grid-cols-[auto_minmax(0,1fr)] has-data-[slot=page-breadcrumb-actions]:has-data-[slot=page-actions]:grid-cols-[auto_minmax(0,1fr)_auto] max-md:sticky max-md:top-0 max-md:z-10 max-md:-mx-4 max-md:-mt-4 max-md:mb-4 max-md:h-16 max-md:shrink-0 max-md:gap-x-3 max-md:py-3 max-md:pr-[calc(env(safe-area-inset-right)+1rem)] max-md:pl-[calc(env(safe-area-inset-left)+1rem)] max-md:in-data-scrolled:shadow-[inset_0_-1px_0_var(--border)]",
+        "max-md:bg-canvas max-md:group-data-overflow-y-start/layout-viewport:bg-sidebar grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-y-1 pb-4 max-md:sticky max-md:top-0 max-md:z-10 max-md:-mx-4 max-md:-mt-4 max-md:mb-4 max-md:h-16 max-md:shrink-0 max-md:py-3 max-md:pr-[calc(env(safe-area-inset-right)+1rem)] max-md:pl-[calc(env(safe-area-inset-left)+1rem)] max-md:group-data-overflow-y-start/layout-viewport:shadow-[inset_0_-1px_0_var(--border)]",
         className,
       )}
       {...props}
@@ -294,7 +294,7 @@ export const PageDescription: FC<PageDescriptionProps> = ({
     <p
       data-slot="page-description"
       className={cn(
-        "text-muted-foreground col-span-full row-start-2 min-w-0 text-sm wrap-anywhere max-md:hidden @2xl/page:group-has-data-[slot=page-breadcrumb-actions]/page-header:col-start-2",
+        "text-muted-foreground col-span-full row-start-2 min-w-0 text-sm wrap-anywhere max-md:hidden @2xl/page:col-start-2",
         className,
       )}
       {...props}
@@ -310,6 +310,31 @@ export type PageActionsProps = Omit<
   secondaryMenuLabel?: string;
 };
 
+function renderPrimaryMenuItem({
+  key,
+  props: { disabled, loading, nativeButton, render, children, ...action },
+}: ReactElement<PagePrimaryActionProps>) {
+  const native = nativeButton ?? render == null;
+  const inactive = disabled || loading;
+  return (
+    <DropdownMenuItem
+      key={key}
+      disabled={inactive}
+      nativeButton={native}
+      render={
+        <ButtonPrimitive
+          {...action}
+          disabled={inactive}
+          nativeButton={native}
+          render={render}
+        />
+      }
+    >
+      {children}
+    </DropdownMenuItem>
+  );
+}
+
 export const PageActions: FC<PageActionsProps> = ({
   children,
   className,
@@ -322,48 +347,21 @@ export const PageActions: FC<PageActionsProps> = ({
   const secondaryActions: Array<
     ReactElement<PageSecondaryActionProps, typeof PageSecondaryAction>
   > = [];
-  const primaryItems: ReactNode[] = [];
-  const actionChildren = Children.toArray(children).filter((child) => {
-    if (
+  const primaryActions: ReactElement<PagePrimaryActionProps>[] = [];
+  const actionChildren: ReactNode[] = [];
+  for (const child of Children.toArray(children)) {
+    if (isPageSecondaryActionElement(child)) {
+      secondaryActions.push(child);
+    } else if (
       mobile &&
       isValidElement<PagePrimaryActionProps>(child) &&
       child.type === PagePrimaryAction
     ) {
-      const {
-        disabled,
-        loading,
-        nativeButton,
-        render,
-        children: label,
-        ...action
-      } = child.props;
-      const native = nativeButton ?? !render;
-      primaryItems.push(
-        <DropdownMenuItem
-          key={child.key}
-          disabled={disabled || loading}
-          nativeButton={native}
-          render={
-            <ButtonPrimitive
-              {...action}
-              disabled={disabled || loading}
-              nativeButton={native}
-              render={render}
-            />
-          }
-        >
-          {label}
-        </DropdownMenuItem>,
-      );
-      return false;
+      primaryActions.push(child);
+    } else {
+      actionChildren.push(child);
     }
-    if (isPageSecondaryActionElement(child)) {
-      secondaryActions.push(child);
-      return false;
-    }
-
-    return true;
-  });
+  }
   const inlineSecondaryActions =
     secondaryActions.length > 3
       ? secondaryActions.slice(0, 2)
@@ -446,11 +444,11 @@ export const PageActions: FC<PageActionsProps> = ({
         render={
           <Button
             aria-label={menuLabel}
-            className={mobile ? "size-10 rounded-full shadow-sm" : undefined}
+            className="max-md:size-10 max-md:rounded-full max-md:shadow-sm"
             size="icon"
             variant={mobile ? "outline" : "secondary"}
           >
-            <MoreHorizontalIcon className={mobile ? "size-5" : undefined} />
+            <MoreHorizontalIcon className="max-md:size-5" />
           </Button>
         }
       />
@@ -463,11 +461,11 @@ export const PageActions: FC<PageActionsProps> = ({
       {...props}
       data-slot="page-actions"
       className={cn(
-        "col-start-2 row-start-1 flex shrink-0 items-center gap-2 justify-self-end group-has-data-[slot=page-breadcrumb-actions]/page-header:col-start-3 [&>[data-slot=page-primary-action]]:order-20 [&>[data-slot=page-secondary-actions]]:order-10",
+        "col-start-3 row-start-1 ms-1 flex shrink-0 items-center gap-2 justify-self-end max-md:ms-3 [&>[data-slot=page-primary-action]]:order-20 [&>[data-slot=page-secondary-actions]]:order-10",
         className,
       )}
     >
-      {secondaryActions.length > 0 || primaryItems.length > 0 ? (
+      {secondaryActions.length > 0 || primaryActions.length > 0 ? (
         <div
           className="order-10 flex items-center gap-2"
           data-slot="page-secondary-actions"
@@ -483,7 +481,7 @@ export const PageActions: FC<PageActionsProps> = ({
           >
             {renderMenu(
               <>
-                {primaryItems}
+                {primaryActions.map(renderPrimaryMenuItem)}
                 {renderSecondaryMenuItems(secondaryActions)}
               </>,
             )}

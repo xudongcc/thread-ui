@@ -381,10 +381,15 @@ for (const width of [375, 1024]) {
       name: width === 375 ? "More actions" : "Save",
     });
     await expect.element(save).toBeVisible();
-    if (width === 375)
+    if (width === 375) {
+      // Wait for the primary action to move into More before tabbing.
+      await expect
+        .element(page.getByRole("button", { name: "Save" }))
+        .not.toBeInTheDocument();
       await expect
         .poll(() => save.element().getBoundingClientRect().width)
         .toBe(40);
+    }
     const next = page.getByRole("button", { name: "Next item" });
     (save.element() as HTMLElement).focus();
     await userEvent.keyboard("{Tab}");

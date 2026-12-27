@@ -275,14 +275,10 @@ export function LayoutContent({
         <ScrollArea.Viewport
           data-slot="layout-content-viewport"
           className={cn(
-            "focus-visible:ring-ring/50 size-full overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:has-data-[slot=page-header]:scroll-pt-16",
+            "group/layout-viewport focus-visible:ring-ring/50 size-full overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:has-data-[slot=page-header]:scroll-pt-16",
             hasToolbar && "scroll-pb-(--toolbar-clearance)",
           )}
-          onScroll={(event) => {
-            const viewport = event.currentTarget;
-            viewport.toggleAttribute("data-scrolled", viewport.scrollTop > 0);
-            onScroll?.(event);
-          }}
+          onScroll={onScroll}
         >
           <ScrollArea.Content
             data-slot="layout-content-body"
