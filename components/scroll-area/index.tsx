@@ -1,17 +1,19 @@
 "use client";
 
+import { tv } from "tailwind-variants";
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
-import { cva } from "class-variance-authority";
 import { mergeClassName } from "@/components/thread-ui/common";
 
-const scrollAreaVariants = cva("relative");
-const scrollAreaViewportVariants = cva(
-  "size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1",
-);
-const scrollBarVariants = cva(
-  "flex touch-none p-px transition-colors select-none data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent",
-);
-const scrollBarThumbVariants = cva("relative flex-1 rounded-full bg-border");
+const scrollAreaVariants = tv({ base: "relative" });
+const scrollAreaViewportVariants = tv({
+  base: "size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1",
+});
+const scrollBarVariants = tv({
+  base: "flex touch-none p-px transition-colors select-none data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent",
+});
+const scrollBarThumbVariants = tv({
+  base: "relative flex-1 rounded-full bg-border",
+});
 
 function ScrollArea({
   className,

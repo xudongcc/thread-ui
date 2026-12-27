@@ -34,7 +34,7 @@ migrating the four indirect dependencies, including Sheet and Skeleton.
 
 Install the parent component with `pnpm dlx shadcn@latest add @thread-ui/page`
 after configuring the Thread UI namespace. Compare locally edited files before
-accepting overwrites. Keep the application's `cn` utility and stylesheet.
+accepting overwrites. Keep the application's stylesheet. The registry installs `tailwind-variants` and requires no application class helper.
 Use the same namespace for individual primitives.
 
 | Use case                              | Public import                                              |
@@ -54,5 +54,22 @@ false during server rendering. Prefer responsive CSS for visual changes.
 For each item, document its public import and composition in Storybook.
 Use the story's Code panel for the working example. Run its interaction
 checks, compare light and dark modes on desktop and mobile, and check
-keyboard navigation where applicable. Keep styles in CVA, including slots
+keyboard navigation where applicable. Keep styles in Tailwind Variants, including slots
 without variants. Prefer Base UI behavior and native HTML semantics.
+
+## Tailwind Variants
+
+Define reusable styles at module scope with `tv` from `tailwind-variants`.
+Pass caller classes to the recipe with `{ className }`. For a control like
+[Switch](?path=/docs/primitives-switch--docs), use slots so a single size
+sets the track and thumb together. Use Base UI data attributes for checked,
+disabled and open states. When a caller supplies a callback, resolve it
+with the current Base UI state before merging overrides.
+
+Variant props follow the types inferred by Tailwind Variants. Replace
+`size={null}` with an explicit size such as `size="sm"`, or omit the prop
+to use its default. For a custom height, pass `className="h-10"`.
+
+When upgrading, reinstall the affected components together with their registry
+dependencies. Check application imports before removing any old class helpers
+or packages still used by local code.

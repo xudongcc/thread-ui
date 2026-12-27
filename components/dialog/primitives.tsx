@@ -1,33 +1,34 @@
 "use client";
 
+import { tv } from "tailwind-variants";
 import { useTranslation } from "react-i18next";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { XIcon } from "lucide-react";
-import { cva } from "class-variance-authority";
 import type * as React from "react";
 import { mergeClassName } from "@/components/thread-ui/common";
-import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/thread-ui/button";
 
-const dialogOverlayVariants = cva(
-  "fixed inset-0 isolate z-50 bg-black/30 duration-100 supports-backdrop-filter:backdrop-blur-sm data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
-);
-const dialogContentVariants = cva(
-  "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-[min(var(--radius-4xl),24px)] bg-popover p-6 text-sm text-popover-foreground shadow-xl ring-1 ring-foreground/5 duration-100 outline-none sm:max-w-md dark:ring-foreground/10 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
-);
-const dialogContentButtonVariants = cva("absolute top-4 right-4 bg-secondary");
-const dialogContentLabelVariants = cva("sr-only");
-const dialogHeaderVariants = cva("flex flex-col gap-1.5");
-const dialogFooterVariants = cva(
-  "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
-);
-const dialogTitleVariants = cva(
-  "font-heading text-base leading-none font-medium",
-);
-const dialogDescriptionVariants = cva(
-  "text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
-);
+const dialogOverlayVariants = tv({
+  base: "fixed inset-0 isolate z-50 bg-black/30 duration-100 supports-backdrop-filter:backdrop-blur-sm data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+});
+const dialogContentVariants = tv({
+  base: "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-[min(var(--radius-4xl),24px)] bg-popover p-6 text-sm text-popover-foreground shadow-xl ring-1 ring-foreground/5 duration-100 outline-none sm:max-w-md dark:ring-foreground/10 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+});
+const dialogContentButtonVariants = tv({
+  base: "absolute top-4 right-4 bg-secondary",
+});
+const dialogContentLabelVariants = tv({ base: "sr-only" });
+const dialogHeaderVariants = tv({ base: "flex flex-col gap-1.5" });
+const dialogFooterVariants = tv({
+  base: "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
+});
+const dialogTitleVariants = tv({
+  base: "font-heading text-base leading-none font-medium",
+});
+const dialogDescriptionVariants = tv({
+  base: "text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+});
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
@@ -101,7 +102,7 @@ function DialogContent({
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn(dialogHeaderVariants(), className)}
+      className={dialogHeaderVariants({ className })}
       data-slot="dialog-header"
       {...props}
     />
@@ -119,7 +120,7 @@ function DialogFooter({
   const { t } = useTranslation("thread-ui");
   return (
     <div
-      className={cn(dialogFooterVariants(), className)}
+      className={dialogFooterVariants({ className })}
       data-slot="dialog-footer"
       {...props}
     >

@@ -1,5 +1,6 @@
 "use client";
 
+import { twMerge } from "tailwind-variants";
 import { useRender } from "@base-ui/react/use-render";
 import {
   columnPinningFeature,
@@ -54,7 +55,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/thread-ui/table";
-import { cn } from "@/lib/utils";
 
 export type * from "./types";
 export { createDataTableColumnHelper } from "./column-helper";
@@ -151,7 +151,7 @@ function getColumnClassNames<TData extends object>(
 ): string {
   const isPinned = column.getIsPinned();
   const { align = "left" } = column.columnDef as InternalColumn<TData>;
-  return cn(
+  return twMerge(
     { left: "text-left", center: "text-center", right: "text-right" }[align],
     "w-(--column-width)",
     isPinned ? "sticky z-1" : "relative z-0",
@@ -586,7 +586,7 @@ export function DataTable<TData extends object, TValue = unknown>({
                       <TableHead
                         key={header.id}
                         style={getCommonPinningStyles(header.column)}
-                        className={cn(
+                        className={twMerge(
                           "bg-card group-hover:bg-muted whitespace-normal",
                           getColumnClassNames<TData>(header.column),
                         )}
@@ -608,7 +608,7 @@ export function DataTable<TData extends object, TValue = unknown>({
                     <TableRow
                       key={row.id}
                       data-state={row.getIsSelected() ? "selected" : undefined}
-                      className={cn(
+                      className={twMerge(
                         "group bg-card hover:bg-muted",
                         onRowClick && "cursor-pointer",
                       )}
@@ -628,7 +628,7 @@ export function DataTable<TData extends object, TValue = unknown>({
                         <TableCell
                           key={cell.id}
                           style={getCommonPinningStyles(cell.column)}
-                          className={cn(
+                          className={twMerge(
                             "bg-card group-hover:bg-muted whitespace-normal",
                             getColumnClassNames<TData>(cell.column),
                           )}

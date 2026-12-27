@@ -1,8 +1,6 @@
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import { tv, twMerge } from "tailwind-variants";
+import type { VariantProps } from "tailwind-variants";
 import type { ComponentProps } from "react";
-
-import { cn } from "@/lib/utils";
 
 export type FormLayoutProps = ComponentProps<"div">;
 
@@ -12,7 +10,7 @@ export function FormLayout({ className, ...props }: FormLayoutProps) {
     <div
       {...props}
       data-slot="form-layout"
-      className={cn(
+      className={twMerge(
         "@container/form-layout grid min-w-0 grid-cols-6 items-start gap-4",
         className,
       )}
@@ -20,7 +18,8 @@ export function FormLayout({ className, ...props }: FormLayoutProps) {
   );
 }
 
-const itemVariants = cva("col-span-full min-w-0", {
+const itemVariants = tv({
+  base: "col-span-full min-w-0",
   variants: {
     span: {
       full: "",
@@ -44,7 +43,7 @@ export function FormLayoutItem({
   return (
     <div
       {...props}
-      className={cn(itemVariants({ span }), className)}
+      className={itemVariants({ span, className })}
       data-slot="form-layout-item"
     />
   );

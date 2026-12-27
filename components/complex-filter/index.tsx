@@ -2,6 +2,7 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+import { twMerge } from "tailwind-variants";
 import { ChevronDown, Plus, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,7 +22,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/thread-ui/select";
-import { cn } from "@/lib/utils";
 
 export enum ComplexFilterType {
   STRING = "string",
@@ -435,7 +435,7 @@ export const ComplexFilterGroup: FC<ComplexFilterGroupProps> = ({
           </div>
         )}
 
-        <div className={cn("flex gap-2", items.length > 1 && "ml-12")}>
+        <div className={twMerge("flex gap-2", items.length > 1 && "ml-12")}>
           <DropdownMenu>
             <DropdownMenuTrigger
               render={

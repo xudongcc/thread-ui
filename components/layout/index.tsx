@@ -1,5 +1,6 @@
 "use client";
 
+import { twMerge } from "tailwind-variants";
 import {
   createContext,
   useCallback,
@@ -28,7 +29,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/thread-ui/tooltip";
-import { cn } from "@/lib/utils";
 
 export type LayoutProps = ComponentProps<"div">;
 export type LayoutSidebarProps = ComponentProps<typeof Sidebar>;
@@ -85,7 +85,7 @@ export function Layout({ children, className, ...props }: LayoutProps) {
       <SidebarProvider
         {...props}
         data-slot="layout"
-        className={cn(
+        className={twMerge(
           "bg-sidebar isolate h-svh min-h-0 overflow-hidden",
           className,
         )}
@@ -177,7 +177,7 @@ export function LayoutSidebarLogo({
     <span
       {...props}
       data-slot="layout-sidebar-logo"
-      className={cn(
+      className={twMerge(
         "flex size-8 shrink-0 items-center justify-center group-data-[collapsible=icon]:group-hover/sidebar-brand:invisible group-data-[collapsible=icon]:group-has-focus-visible/sidebar-brand:invisible [&_img]:size-full [&_img]:object-contain [&_svg]:size-full",
         className,
       )}
@@ -193,7 +193,7 @@ export function LayoutSidebarTitle({
     <span
       {...props}
       data-slot="layout-sidebar-title"
-      className={cn(
+      className={twMerge(
         "min-w-0 flex-1 truncate group-data-[collapsible=icon]:hidden",
         className,
       )}
@@ -259,7 +259,7 @@ export function LayoutContent({
       tabIndex={-1}
       {...props}
       id={id}
-      className={cn(
+      className={twMerge(
         "bg-canvas focus-visible:ring-ring/50 min-h-0 min-w-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset",
         hasToolbar &&
           "[--toolbar-clearance:calc(env(safe-area-inset-bottom)+3.75rem)]",
@@ -274,7 +274,7 @@ export function LayoutContent({
       <ScrollArea.Root className="relative min-h-0 flex-1">
         <ScrollArea.Viewport
           data-slot="layout-content-viewport"
-          className={cn(
+          className={twMerge(
             "group/layout-viewport focus-visible:ring-ring/50 size-full overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:has-data-[slot=page-header]:scroll-pt-16",
             hasToolbar && "scroll-pb-(--toolbar-clearance)",
           )}
@@ -282,7 +282,7 @@ export function LayoutContent({
         >
           <ScrollArea.Content
             data-slot="layout-content-body"
-            className={cn(
+            className={twMerge(
               "flex min-h-full min-w-0! flex-col",
               hasToolbar && "pb-(--toolbar-clearance)",
             )}

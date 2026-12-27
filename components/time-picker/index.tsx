@@ -1,5 +1,6 @@
 "use client";
 
+import { twMerge } from "tailwind-variants";
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TimePanel } from "./time-panel";
@@ -18,7 +19,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/thread-ui/popover";
-import { cn } from "@/lib/utils";
 
 export { TimePanel } from "./time-panel";
 export type { TimePanelProps } from "./time-panel";
@@ -127,7 +127,7 @@ export const TimePicker: FC<TimePickerProps> = (allProps) => {
       <PopoverContent
         align={align}
         initialFocus={panelRef}
-        className={cn(
+        className={twMerge(
           "w-auto gap-0 overflow-hidden rounded-2xl p-0",
           className,
         )}

@@ -29,20 +29,19 @@ Use `components/data-filter/__tests__/data-filter.component.test.tsx` for intera
 
 ## Component styles
 
-Define each component’s base classes once at module scope with `cva()`. Apply this to primitives, composite components and their styled parts. For a single appearance, pass just the base classes. Keep caller overrides last in `cn()`.
+Define each component’s base classes once at module scope with `tv()`. Apply this to primitives, composite components and their styled parts. For one appearance, use `tv({ base })` and pass caller overrides to the recipe as `{ className }`. Use slots when one variant changes multiple parts. Prefer Base UI data attributes for interactive states. For a state callback, defer merging with `mergeClassName` from Thread UI common until Base UI supplies the current state.
 
 ```tsx
-import { cva } from "class-variance-authority";
+import { tv } from "tailwind-variants";
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils.js";
 
-const bodyVariants = cva("min-w-0 px-3 md:px-4");
+const bodyVariants = tv({ base: "min-w-0 px-3 md:px-4" });
 
 function Body({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn(bodyVariants(), className)} {...props} />;
+  return <div className={bodyVariants({ className })} {...props} />;
 }
 ```
 
-For real options such as Button’s `variant` and `size`, use `variants`, `defaultVariants` and `VariantProps<typeof buttonVariants>`. Keep responsive and state selectors in the class strings. Preserve existing public props and defaults. A single appearance needs no empty configuration, artificial variant or extra prop.
+Infer variant props directly from the recipe. Omit a prop to use its default. Do not widen variant types to accept `null`. For real options such as Button’s `variant` and `size`, use `variants`, `defaultVariants` and `VariantProps<typeof buttonVariants>`. Keep responsive and state selectors in the class strings. Preserve existing public props and defaults. A single appearance needs no empty configuration, artificial variant or extra prop.
 
-Declare `class-variance-authority` in the owning component package’s runtime dependencies. Update the lockfile and verify the generated registry item includes it.
+Declare `tailwind-variants` in the owning component package’s runtime dependencies. Update the lockfile and verify the generated registry item includes it.

@@ -8,9 +8,9 @@
     "@repo/common": "workspace:*",
     "@repo/input": "workspace:*",
     "@repo/textarea": "workspace:*",
-    "class-variance-authority": "^0.7.1",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "tailwind-variants": "^4.2.1"
   },
   "devDependencies": {
     "@repo/tsconfig": "workspace:*",

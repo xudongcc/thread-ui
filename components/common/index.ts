@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { twMerge } from "tailwind-variants";
 
 export type DataAttributes = {
   [key: `data-${string}`]: string | undefined;
@@ -11,6 +11,6 @@ export function mergeClassName<State>(
   override?: string,
 ) {
   return typeof className === "function"
-    ? (state: State) => cn(base, className(state), override)
-    : cn(base, className, override);
+    ? (state: State) => twMerge(base, className(state), override)
+    : twMerge(base, className, override);
 }

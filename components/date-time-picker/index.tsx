@@ -1,5 +1,6 @@
 "use client";
 
+import { twMerge } from "tailwind-variants";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ComponentProps, FC } from "react";
@@ -16,7 +17,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/thread-ui/popover";
-import { cn } from "@/lib/utils";
 
 type CalendarDisabled = ComponentProps<typeof Calendar>["disabled"];
 type CalendarMatcher =
@@ -339,7 +339,7 @@ export const DateTimePanel: FC<DateTimePanelProps> = (allProps) => {
   return (
     <div
       data-slot="date-time-panel"
-      className={cn(
+      className={twMerge(
         "bg-background border-border flex w-fit flex-col overflow-hidden rounded-2xl border in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:rounded-none in-data-[slot=popover-content]:border-0 in-data-[slot=popover-content]:bg-transparent sm:flex-row",
         className,
       )}
@@ -492,7 +492,7 @@ export const DateTimePicker: FC<DateTimePickerProps> = (allProps) => {
       <PopoverTrigger render={render} />
       <PopoverContent
         align={align}
-        className={cn(
+        className={twMerge(
           "w-auto gap-0 overflow-hidden rounded-2xl p-0",
           className,
         )}

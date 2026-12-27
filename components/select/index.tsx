@@ -1,6 +1,6 @@
 "use client";
 
-import { cva } from "class-variance-authority";
+import { tv } from "tailwind-variants";
 import { useId } from "react";
 import {
   SelectContent,
@@ -31,7 +31,8 @@ export {
   SelectValue,
 } from "./primitives";
 
-const hintVariants = cva("", {
+const hintVariants = tv({
+  base: "",
   variants: { invalid: { true: "text-destructive" } },
 });
 

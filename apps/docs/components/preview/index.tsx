@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { twMerge } from "tailwind-variants";
 
 import { BoxIcon, CodeIcon, EyeIcon } from "lucide-react";
 import { PreviewSource } from "./source";
@@ -12,7 +13,6 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/thread-ui/tabs";
-import { cn } from "@/lib/utils";
 
 interface PreviewProps {
   path: string;
@@ -66,7 +66,7 @@ export const Preview = async ({
 
   return (
     <div
-      className={cn(
+      className={twMerge(
         "bg-background size-full overflow-hidden rounded-lg border",
         type === "block" && "prose-code:border-none prose-code:p-0 h-192",
         type === "component" && "not-prose h-128",
@@ -106,7 +106,7 @@ export const Preview = async ({
         </TabsContent>
         <TabsContent
           value="preview"
-          className={cn(
+          className={twMerge(
             "not-fumadocs-codeblock size-full",
             type === "component" ? "overflow-hidden" : "overflow-auto",
           )}

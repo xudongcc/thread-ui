@@ -15,7 +15,8 @@
     "react-dom": "^19.3.0",
     "react-i18next": "^17.0.15",
     "react-icons": "^5.7.0",
-    "shiki": "^4.4.3"
+    "shiki": "^4.4.3",
+    "tailwind-variants": "^4.2.1"
   },
   "devDependencies": {
     "@repo/tsconfig": "workspace:*",

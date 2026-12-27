@@ -1,12 +1,11 @@
 "use client";
 
+import { tv } from "tailwind-variants";
 import { useTranslation } from "react-i18next";
 import * as React from "react";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
-import { cva } from "class-variance-authority";
 import { mergeClassName } from "@/components/thread-ui/common";
-import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/thread-ui/button";
 import {
@@ -16,43 +15,47 @@ import {
   InputGroupInput,
 } from "@/components/thread-ui/input-group";
 
-const comboboxTriggerVariants = cva("[&_svg:not([class*='size-'])]:size-4");
-const triggerIconVariants = cva(
-  "pointer-events-none size-4 text-muted-foreground",
-);
-const iconVariants = cva("pointer-events-none");
-const comboboxInputVariants = cva("w-auto");
-const triggerButtonVariants = cva(
-  "group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent",
-);
-const comboboxContentPositionerVariants = cva("isolate z-50");
-const comboboxContentVariants = cva(
-  "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-2xl bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/5 duration-100 data-[chips=true]:min-w-(--anchor-width) data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/50 *:data-[slot=input-group]:shadow-none dark:ring-foreground/10 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
-);
-const comboboxListVariants = cva(
-  "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0",
-);
-const comboboxItemVariants = cva(
-  "relative flex min-h-7 w-full cursor-default items-center gap-2 rounded-xl py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-);
-const indicatorVariants = cva(
-  "pointer-events-none absolute right-2 flex size-4 items-center justify-center",
-);
-const comboboxLabelVariants = cva("px-2 py-1.5 text-xs text-muted-foreground");
-const comboboxEmptyVariants = cva(
-  "hidden w-full justify-center py-2 text-center text-sm text-muted-foreground group-data-empty/combobox-content:flex",
-);
-const comboboxSeparatorVariants = cva("-mx-1 my-1 h-px bg-border");
-const comboboxChipsVariants = cva(
-  "flex min-h-8 flex-wrap items-center gap-1 rounded-2xl border border-transparent bg-input/50 bg-clip-padding px-2.5 py-1 text-sm transition-[color,box-shadow] duration-200 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
-);
-const comboboxChipVariants = cva(
-  "flex h-[calc(--spacing(5.25))] w-fit items-center justify-center gap-1 rounded-2xl bg-input px-1.5 text-xs font-medium whitespace-nowrap text-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0.5 dark:bg-input/60",
-);
-const removeChipVariants = cva(
-  "-ml-0.5 size-4.5 opacity-50 hover:opacity-100 aria-disabled:pointer-events-none",
-);
-const comboboxChipsInputVariants = cva("min-w-16 flex-1 outline-none");
+const comboboxTriggerVariants = tv({
+  base: "[&_svg:not([class*='size-'])]:size-4",
+});
+const triggerIconVariants = tv({
+  base: "pointer-events-none size-4 text-muted-foreground",
+});
+const iconVariants = tv({ base: "pointer-events-none" });
+const comboboxInputVariants = tv({ base: "w-auto" });
+const triggerButtonVariants = tv({
+  base: "group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent",
+});
+const comboboxContentPositionerVariants = tv({ base: "isolate z-50" });
+const comboboxContentVariants = tv({
+  base: "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-2xl bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/5 duration-100 data-[chips=true]:min-w-(--anchor-width) data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/50 *:data-[slot=input-group]:shadow-none dark:ring-foreground/10 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+});
+const comboboxListVariants = tv({
+  base: "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0",
+});
+const comboboxItemVariants = tv({
+  base: "relative flex min-h-7 w-full cursor-default items-center gap-2 rounded-xl py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+});
+const indicatorVariants = tv({
+  base: "pointer-events-none absolute right-2 flex size-4 items-center justify-center",
+});
+const comboboxLabelVariants = tv({
+  base: "px-2 py-1.5 text-xs text-muted-foreground",
+});
+const comboboxEmptyVariants = tv({
+  base: "hidden w-full justify-center py-2 text-center text-sm text-muted-foreground group-data-empty/combobox-content:flex",
+});
+const comboboxSeparatorVariants = tv({ base: "-mx-1 my-1 h-px bg-border" });
+const comboboxChipsVariants = tv({
+  base: "flex min-h-8 flex-wrap items-center gap-1 rounded-2xl border border-transparent bg-input/50 bg-clip-padding px-2.5 py-1 text-sm transition-[color,box-shadow] duration-200 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
+});
+const comboboxChipVariants = tv({
+  base: "flex h-[calc(--spacing(5.25))] w-fit items-center justify-center gap-1 rounded-2xl bg-input px-1.5 text-xs font-medium whitespace-nowrap text-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0.5 dark:bg-input/60",
+});
+const removeChipVariants = tv({
+  base: "-ml-0.5 size-4.5 opacity-50 hover:opacity-100 aria-disabled:pointer-events-none",
+});
+const comboboxChipsInputVariants = tv({ base: "min-w-16 flex-1 outline-none" });
 
 const Combobox = ComboboxPrimitive.Root;
 
@@ -106,10 +109,9 @@ function ComboboxInput({
   const { t } = useTranslation("thread-ui");
   return (
     <InputGroup
-      className={cn(
-        comboboxInputVariants(),
-        typeof className === "string" ? className : undefined,
-      )}
+      className={comboboxInputVariants({
+        className: typeof className === "string" ? className : undefined,
+      })}
     >
       <ComboboxPrimitive.Input
         className={typeof className === "function" ? className : undefined}

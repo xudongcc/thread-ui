@@ -16,14 +16,14 @@ async function getItem(name) {
   }
 }
 
-test("Button installs with Base UI and CVA without shadcn components", async () => {
+test("Button installs with Base UI and Tailwind Variants without shadcn components", async () => {
   const button = await getItem("button");
   assert.deepEqual(button.registryDependencies, [
     "https://thread-ui.vercel.app/r/common.json",
   ]);
   for (const dependency of [
     "@base-ui/react",
-    "class-variance-authority",
+    "tailwind-variants",
     "lucide-react",
   ]) {
     assert.ok(
@@ -35,7 +35,10 @@ test("Button installs with Base UI and CVA without shadcn components", async () 
 test("Card installs independently of shadcn Card and Page Layout", async () => {
   const card = await getItem("card");
   assert.deepEqual(card.registryDependencies, []);
-  assert.deepEqual(card.dependencies, []);
+  assert.deepEqual(
+    card.dependencies.map((item) => item.split("@")[0]),
+    ["tailwind-variants"],
+  );
   assert.deepEqual(
     card.files.map((file) => file.target),
     ["components/thread-ui/card/index.tsx"],
@@ -60,9 +63,7 @@ test("List and Select install a complete Thread UI dependency tree without shadc
       ),
     );
     assert.ok(
-      item.dependencies.some((dep) =>
-        dep.startsWith("class-variance-authority@"),
-      ),
+      item.dependencies.some((dep) => dep.startsWith("tailwind-variants@")),
     );
     const sources =
       name === "select" ? ["index.tsx", "primitives.tsx"] : ["index.tsx"];
@@ -94,6 +95,13 @@ test("every registry dependency resolves locally without shadcn UI imports", asy
     const graph = new Map();
     for (const name of names) {
       const item = registryItemSchema.parse(await getPackage(name));
+      for (const dep of item.dependencies ?? []) {
+        assert.doesNotMatch(
+          dep,
+          /^(?:class-variance-authority|cn)(?:@|$)/,
+          name,
+        );
+      }
       const deps = new Set();
       for (const url of item.registryDependencies ?? []) {
         const match =
@@ -107,6 +115,19 @@ test("every registry dependency resolves locally without shadcn UI imports", asy
       graph.set(name, deps);
       for (const file of item.files ?? []) {
         const source = file.content ?? "";
+        assert.doesNotMatch(
+          source,
+          /@\/lib\/utils|class-variance-authority|from ["']cn["']/,
+          file.path,
+        );
+        if (source.includes('from "tailwind-variants"')) {
+          assert.ok(
+            item.dependencies?.some((dep) =>
+              dep.startsWith("tailwind-variants@"),
+            ),
+            name,
+          );
+        }
         assert.doesNotMatch(
           source,
           /@\/components\/ui\/|@repo\/shadcn-ui|@shadcn\/react/,

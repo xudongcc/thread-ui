@@ -1,8 +1,8 @@
 "use client";
 
+import { tv } from "tailwind-variants";
 import { memo, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { cva } from "class-variance-authority";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,7 +16,8 @@ import {
 } from "./primitives";
 import type { FC, PropsWithChildren, ReactNode } from "react";
 
-const mediaVariants = cva("", {
+const mediaVariants = tv({
+  base: "",
   variants: {
     variant: {
       default: "",

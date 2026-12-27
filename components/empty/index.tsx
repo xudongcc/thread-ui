@@ -1,6 +1,6 @@
 "use client";
 
-import { cva } from "class-variance-authority";
+import { tv } from "tailwind-variants";
 import { isValidElement } from "react";
 import {
   EmptyContent,
@@ -23,7 +23,7 @@ export {
   EmptyTitle,
 };
 
-const actionsVariants = cva("flex-row flex-wrap justify-center gap-2");
+const actionsVariants = tv({ base: "flex-row flex-wrap justify-center gap-2" });
 
 export type EmptyActionProps = Omit<
   ComponentProps<typeof Button>,

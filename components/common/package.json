@@ -7,5 +7,7 @@
     "@repo/tsconfig": "workspace:*",
     "typescript": "^6.0.3"
   },
-  "dependencies": {}
+  "dependencies": {
+    "tailwind-variants": "^4.2.1"
+  }
 }
