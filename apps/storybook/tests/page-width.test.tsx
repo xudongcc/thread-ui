@@ -191,7 +191,7 @@ test("section headings align with cards and stacked groups use responsive spacin
             </Card>
           </PageLayoutSection>
           <PageLayoutSection title="Issues">
-            <Card size="sm">
+            <Card>
               <CardContent>Labels</CardContent>
             </Card>
           </PageLayoutSection>

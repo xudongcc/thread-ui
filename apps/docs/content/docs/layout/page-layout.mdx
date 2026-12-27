@@ -79,7 +79,7 @@ import { Card, CardContent } from "@/components/ui/card";
     </Card>
   </PageLayoutSection>
   <PageLayoutSection span="1/3">
-    <Card size="sm">
+    <Card>
       <CardContent>Properties</CardContent>
     </Card>
   </PageLayoutSection>
@@ -172,7 +172,7 @@ Plain sections have a 16px gap. Stacked sections with a heading group have
 has no extra top margin. Side-by-side sections keep their top edges aligned.
 
 The Card primitive in these examples uses 12px padding on phones and 16px
-from `md` for both sizes. To match it, set `[--card-spacing:--spacing(3)] md:[--card-spacing:--spacing(4)]`
+from `md`. Remove the `size` prop from existing Card instances. Set `[--card-spacing:--spacing(3)] md:[--card-spacing:--spacing(4)]`
 on your local Card and remove any size-specific spacing override.
 Installing `page-layout` leaves the app’s Card unchanged.
 
