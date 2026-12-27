@@ -244,6 +244,12 @@ available to the title.
 
 ## Long titles
 
+Both `Page title={...}` and a composed `PageTitle` render the page's `h1`.
+Use one page heading per screen. Start content sections at `h2`. When passing
+JSX, supply inline content such as a name and badge. Avoid nesting another
+heading inside the title. On registry updates, check any CSS or tests that
+targeted the old `h2` selector.
+
 Pass the complete string to `Page.title` or `PageTitle`. For example, use
 `<Page title={product.name} />`. The heading keeps its full accessible name.
 Only text that overflows its available width becomes a button. This also

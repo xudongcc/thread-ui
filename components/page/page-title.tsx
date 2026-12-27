@@ -10,11 +10,11 @@ import {
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
-export type PageTitleProps = ComponentProps<"h2">;
+export type PageTitleProps = ComponentProps<"h1">;
 
 export function PageTitle({ className, children, ...props }: PageTitleProps) {
   return (
-    <h2
+    <h1
       data-slot="page-title"
       className={cn(
         "col-start-2 row-start-1 min-w-0 truncate py-0.5 text-lg font-semibold tracking-tight max-md:text-sm max-md:font-medium md:@2xl/page:text-xl",
@@ -27,7 +27,7 @@ export function PageTitle({ className, children, ...props }: PageTitleProps) {
       ) : (
         children
       )}
-    </h2>
+    </h1>
   );
 }
 

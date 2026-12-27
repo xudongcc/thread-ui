@@ -43,6 +43,21 @@ import {
 </PageContent>
 ```
 
+## Section headings
+
+Use `title` for a visible `h2` under the page’s `h1`. Supply text or inline JSX.
+The optional `description` renders below the title. A description alone creates
+no heading. The section consumes `title` instead of forwarding a native tooltip.
+
+```tsx
+<PageLayoutSection
+  title="Notifications"
+  description="Choose which updates to receive."
+>
+  <NotificationPreferences />
+</PageLayoutSection>
+```
+
 ## Group content with Card
 
 On a canvas background, give each independent work area one shadcn `Card`.
@@ -150,7 +165,7 @@ and above, fractional sections use a six-column grid. Because the breakpoint is
 a container query, a layout inside a narrow panel remains stacked even when the
 browser viewport is wide; nested layouts respond to their own width.
 
-The grid and each vertical flex section use `gap-4` (`1rem` by default).
+The grid and plain sections use `gap-4` (`1rem` by default). Sections with a title or description use `gap-3` internally.
 Only visible items take part in the gap. When a narrow view uses
 `display: contents` on a section, the outer grid provides spacing between
 its children. Keep related inline actions in a row wrapper so they retain
@@ -182,5 +197,5 @@ A full-width or fractional content group. Extends native `<div>` props.
 
 <AutoTypeTable
   path="../../components/page-layout/index.tsx"
-  type="Pick<PageLayoutSectionProps, 'children' | 'className' | 'span'>"
+  type="Pick<PageLayoutSectionProps, 'children' | 'className' | 'span' | 'title' | 'description'>"
 />
