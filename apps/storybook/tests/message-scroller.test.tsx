@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
@@ -101,8 +101,12 @@ test("follows streamed text only while the reader stays at the end", async () =>
   await render({ height: 300 });
   await render({ count: 13 });
   expect(viewport.scrollTop).toBe(100);
+  const scrollTo = vi.spyOn(viewport, "scrollTo");
   await page.getByRole("button", { name: "Jump to latest" }).click();
-  await frames();
+  expect(scrollTo).toHaveBeenCalledWith(
+    expect.objectContaining({ behavior: "smooth" }),
+  );
+  await expect.poll(() => atBottom(viewport)).toBe(true);
   await render({ count: 14 });
   expect(atBottom(viewport)).toBe(true);
 });
@@ -118,11 +122,11 @@ test("keeps the same item in place when prepending a history page", async () => 
   await render({ first: -4, count: 17 });
   expect(offset()).toBeCloseTo(top);
 });
-test("positions the most recent prompt and lets the keyboard move through history", async () => {
+test("keeps the default 64px peek above the latest prompt and lets the keyboard move through history", async () => {
   const viewport = await render({ initial: "last-anchor" });
   const prompt = page.getByText("Message 6").element();
   expect(prompt.getBoundingClientRect().top).toBeCloseTo(
-    viewport.getBoundingClientRect().top,
+    viewport.getBoundingClientRect().top + 64,
   );
   await userEvent.tab();
   expect(document.activeElement).toBe(viewport);
