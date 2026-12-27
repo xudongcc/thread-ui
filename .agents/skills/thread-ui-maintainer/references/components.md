@@ -26,3 +26,23 @@ Use `components/data-filter/__tests__/data-filter.component.test.tsx` for intera
 - For doubled gaps between Cards, check the grid and the section separately in [the width tests](https://github.com/xudongcc/thread-ui/blob/main/apps/storybook/tests/page-width.test.tsx). Measure visible siblings with a hidden last child and a narrow `display: contents` section. Use the section's flex gap so only the active layout adds space. Keep Card ownership in the consuming feature and check both themes before changing color tokens.
 
 - For [PageTitle](https://github.com/xudongcc/thread-ui/blob/main/components/page/page-title.tsx), measure the rendered label after navigation and actions take their space. In [browser tests](https://github.com/xudongcc/thread-ui/blob/main/apps/storybook/tests/breadcrumb-actions.test.tsx), change both the container width and the title. Only clipped strings get a trigger. Check hover, keyboard dismissal and focus, custom JSX, and the registry's `popover` dependency. Check that the title prop and composed `PageTitle` each render one level-one heading, including custom inline JSX. In the narrow case verify the full accessible name remains on that heading when its button opens the popover.
+
+## Component styles
+
+Define each component’s base classes once at module scope with `cva()`. Apply this to primitives, composite components and their styled parts. For a single appearance, pass just the base classes. Keep caller overrides last in `cn()`.
+
+```tsx
+import { cva } from "class-variance-authority";
+import type { ComponentProps } from "react";
+import { cn } from "@/lib/utils";
+
+const bodyVariants = cva("min-w-0 px-3 md:px-4");
+
+function Body({ className, ...props }: ComponentProps<"div">) {
+  return <div className={cn(bodyVariants(), className)} {...props} />;
+}
+```
+
+For real options such as Button’s `variant` and `size`, use `variants`, `defaultVariants` and `VariantProps<typeof buttonVariants>`. Keep responsive and state selectors in the class strings. Preserve existing public props and defaults. A single appearance needs no empty configuration, artificial variant or extra prop.
+
+Declare `class-variance-authority` in the owning component package’s runtime dependencies. Update the lockfile and verify the generated registry item includes it.
