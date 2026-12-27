@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { DataFilterConditionValue } from "@/components/thread-ui/data-filter";
 import { DataFilterItem } from "@/components/thread-ui/data-filter";
-import { Input } from "@/components/ui/input";
+import { InputControl as Input } from "@/components/thread-ui/input";
 
 export function CustomFilterItemExample() {
   const [condition, setCondition] = useState<

@@ -1,4 +1,5 @@
 import { expect } from "storybook/test";
+import { registryDocs } from "./utils/registry-docs";
 import { testOnly } from "./utils/test-only";
 import { ControlledTextareaExample } from "./examples/textarea";
 import implementation from "./examples/textarea.tsx?raw";
@@ -8,6 +9,17 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Textarea } from "@/components/thread-ui/textarea";
 
 const meta = {
+  parameters: {
+    docs: {
+      description: {
+        component: registryDocs(
+          "textarea",
+          "Textarea, TextareaControl",
+          "Use Textarea for a labelled multiline field. TextareaControl lets a parent Field own the label and validation feedback.",
+        ),
+      },
+    },
+  },
   id: "components-textarea",
   title: "Forms/Textarea",
   component: Textarea,

@@ -14,7 +14,7 @@ import {
   LayoutSidebarLogo,
   LayoutSidebarTitle,
 } from "@/components/thread-ui/layout";
-import { SidebarContent } from "@/components/ui/sidebar";
+import { SidebarContent } from "@/components/thread-ui/sidebar";
 import { Page } from "@/components/thread-ui/page";
 import "../styles.css";
 

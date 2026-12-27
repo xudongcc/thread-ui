@@ -1,14 +1,14 @@
 import { useId } from "react";
+import {
+  RadioGroup as RadioGroupComponent,
+  RadioGroupItem as RadioGroupItemComponent,
+} from "./primitives";
 import type {
   RadioGroupChangeEventDetails,
   RadioGroupProps as RadioGroupPrimitiveProps,
 } from "@base-ui/react";
 import type { ReactNode } from "react";
 
-import {
-  RadioGroup as RadioGroupComponent,
-  RadioGroupItem as RadioGroupItemComponent,
-} from "@/components/ui/radio-group";
 import {
   Field,
   FieldContent,

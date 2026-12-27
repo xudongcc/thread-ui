@@ -105,7 +105,13 @@ export const Default: Story = {
     });
   }),
 };
-export const List: Story = { args: { variant: "list", rowActions } };
+const rowActionParameters = tableParameters(actionsSource, {
+  "./data-table": implementation,
+});
+export const List: Story = {
+  parameters: rowActionParameters,
+  args: { variant: "list", rowActions },
+};
 export const EmptyState: Story = { args: { data: [] } };
 export const CustomEmpty: Story = {
   parameters: tableParameters(customEmptySource, {
@@ -134,9 +140,7 @@ export const RowSelection: Story = {
   }),
 };
 export const RowActions: Story = {
-  parameters: tableParameters(actionsSource, {
-    "./data-table": implementation,
-  }),
+  parameters: rowActionParameters,
   args: {
     rowActions,
     onRowClick: fn(),

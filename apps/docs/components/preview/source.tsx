@@ -14,14 +14,11 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
+} from "@/components/thread-ui/accordion";
 
 interface PreviewSourceProps {
   source: { name: string; source: string }[];
 }
-
-const parseCode = (code: string) =>
-  code.replace(/@ui\/shadcn-ui\//g, "@/").replace(/@ui\//g, "@/components/ui/");
 
 export const PreviewSource = ({ source }: PreviewSourceProps) => (
   <Accordion defaultValue={[source.at(0)?.name]}>
@@ -44,7 +41,7 @@ export const PreviewSource = ({ source }: PreviewSourceProps) => (
               {
                 language: "tsx",
                 filename: name,
-                code: parseCode(source),
+                code: source,
               },
             ]}
           >

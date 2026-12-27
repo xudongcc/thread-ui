@@ -1,3 +1,4 @@
+import { registryDocs } from "./utils/registry-docs";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Badge } from "@/components/thread-ui/badge";
 
@@ -26,6 +27,17 @@ const colors = [
   "stone",
 ] as const;
 const meta = {
+  parameters: {
+    docs: {
+      description: {
+        component: registryDocs(
+          "badge",
+          "Badge",
+          "Use the variant for emphasis and color for a category. Include a text label so readers can distinguish states without color.",
+        ),
+      },
+    },
+  },
   id: "components-badge",
   title: "Display/Badge",
   component: Badge,
@@ -42,14 +54,6 @@ const meta = {
         "ghost",
         "link",
       ],
-    },
-  },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          "Status labels with semantic variants and a complete light/dark color palette.",
-      },
     },
   },
 } satisfies Meta<typeof Badge>;

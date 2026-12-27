@@ -40,6 +40,7 @@ const preview: Preview = {
           "Introduction",
           "API Usage",
           "Foundations",
+          "Primitives",
           "Actions",
           "Forms",
           "Data",

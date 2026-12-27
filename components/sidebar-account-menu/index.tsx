@@ -5,7 +5,7 @@ import { Children } from "react";
 import { useTranslation } from "react-i18next";
 import type { ComponentProps, ReactNode } from "react";
 import { buttonVariants } from "@/components/thread-ui/button";
-import { Spinner } from "@/components/ui/spinner";
+import { Spinner } from "@/components/thread-ui/spinner";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,8 +19,8 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+} from "@/components/thread-ui/dropdown-menu";
+import { Avatar, AvatarFallback } from "@/components/thread-ui/avatar";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -290,7 +290,7 @@ function AccountMenuContent({
   );
 }
 
-/** Workspace choices use native shadcn radio items as children. */
+/** Workspace choices use Thread UI radio items as children. */
 type WorkspaceGroupProps = ComponentProps<typeof DropdownMenuRadioGroup>;
 function WorkspaceGroup(props: WorkspaceGroupProps) {
   const { t } = useTranslation("thread-ui");

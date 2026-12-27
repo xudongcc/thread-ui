@@ -18,7 +18,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@/components/thread-ui/popover";
 import { Separator } from "@/components/thread-ui/separator";
 import { cn } from "@/lib/utils";
 

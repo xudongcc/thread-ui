@@ -5,7 +5,7 @@ import { forwardRef } from "react";
 import type { ComponentProps } from "react";
 import type { NumericFormatProps } from "react-number-format";
 
-import { Input } from "@/components/ui/input";
+import { InputControl as Input } from "@/components/thread-ui/input";
 
 export type NumberInputProps = Omit<
   NumericFormatProps,

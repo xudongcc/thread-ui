@@ -1,0 +1,58 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Primitive migration" />
+
+# Primitive migration
+
+Thread UI owns the components installed under `@/components/thread-ui`.
+The shadcn base-rhea source provided the visual reference. Keep the registry CLI for distribution. A fresh install must resolve all UI
+dependencies from Thread UI, with no files required under `@/components/ui`.
+Existing consumers can reinstall the affected items and remove old files once
+their application imports have been checked.
+
+## Plan and scope
+
+The baseline at `8423275` has 22 direct UI dependencies across 21 registry
+items. Button and Separator already exist in Thread UI. Reuse both when
+migrating the four indirect dependencies, including Sheet and Skeleton.
+
+1. Capture the original stories and registry graph. Use the same theme,
+   fonts, locale, viewport and browser for both sides of each comparison.
+2. Move DropdownMenu, Popover and Tooltip onto Base UI. Verify focus return,
+   keyboard selection, dismissal and portalled positioning.
+3. Move Spinner, Avatar, Badge, Empty, ButtonGroup, ScrollArea, Table,
+   Checkbox, RadioGroup, Input, Textarea, InputGroup and Combobox.
+   Keep field labels, disabled states and invalid feedback intact.
+4. Move Dialog, AlertDialog, Sheet, Skeleton, Sidebar, Calendar, Attachment
+   and Toast. Keep the higher-level APIs and the existing mobile behavior.
+5. Replace the mobile hook dependency, Storybook Switch and the docs site's
+   Accordion, Tabs and Resizable. Remove vendor paths from builds and tests.
+6. Verify every registry item, install into a clean consumer, run browser
+   tests and compare screenshots. Guard against reintroducing UI imports.
+
+## Updating application imports
+
+Install the parent component with `pnpm dlx shadcn@latest add @thread-ui/page`
+after configuring the Thread UI namespace. Compare locally edited files before
+accepting overwrites. Keep the application's `cn` utility and stylesheet.
+Use the same namespace for individual primitives.
+
+| Use case                              | Public import                                              |
+| ------------------------------------- | ---------------------------------------------------------- |
+| Invoke a command                      | `DropdownMenu` from `@/components/thread-ui/dropdown-menu` |
+| Choose a value                        | `Select` from `@/components/thread-ui/select`              |
+| Add an input inside an existing field | `InputControl` from `@/components/thread-ui/input`         |
+| Add a multiline control               | `TextareaControl` from `@/components/thread-ui/textarea`   |
+| Compose an empty state                | `EmptyRoot` from `@/components/thread-ui/empty`            |
+| Observe the layout breakpoint         | `useIsMobile` from `@/hooks/use-mobile`                    |
+
+The mobile hook reports a narrow viewport below 768 CSS pixels and returns
+false during server rendering. Prefer responsive CSS for visual changes.
+
+## Component review
+
+For each item, document its public import and composition in Storybook.
+Use the story's Code panel for the working example. Run its interaction
+checks, compare light and dark modes on desktop and mobile, and check
+keyboard navigation where applicable. Keep styles in CVA, including slots
+without variants. Prefer Base UI behavior and native HTML semantics.

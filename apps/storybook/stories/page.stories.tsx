@@ -90,8 +90,10 @@ export const Default: Story = {
     await expect(
       body.getByRole("menuitem", { name: "Thread UI" }),
     ).toHaveAttribute("href", "#project");
+    const popup = body.getByRole("menu");
     await userEvent.keyboard("{Escape}");
-    await waitFor(() => expect(trigger).toHaveFocus());
+    await waitFor(() => expect(popup).not.toBeInTheDocument());
+    await expect(trigger).toHaveFocus();
   }),
 };
 export const Composition: Story = {
@@ -220,7 +222,7 @@ export const Pagination: Story = {
       source: withExampleSource(paginationImplementation),
       description: {
         story:
-          "Navigate between product details with a shadcn ButtonGroup after the primary action. The group is hidden below 672px of Page content width, alongside the existing responsive action layout. Use the viewport toolbar to check mobile behavior.",
+          "Navigate between product details with a Thread UI ButtonGroup after the primary action. The group is hidden below 672px of Page content width, alongside the existing responsive action layout. Use the viewport toolbar to check mobile behavior.",
       },
     },
   },

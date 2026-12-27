@@ -33,7 +33,7 @@ Declare new workspace dependencies in this app's package.json when adding exampl
 
 Use the language toolbar to check English and Chinese in the same story; do not add separate language-specific stories. Calendar's Default and AppProvider's Feedback interaction checks follow the selected language. Language selection changes component translations; it does not translate arbitrary story args. Theme selection applies to the preview document, including portalled popups. The shared theme lives in `themes/default-theme/theme.css`; application-specific CSS stays in each app. Storybook uses system fonts; the docs app continues to load its web fonts.
 
-The base components use shadcn's `base-rhea` style with the existing blue theme. `packages/shadcn-ui/components.json` points to the shared theme stylesheet so future CLI updates apply to both Storybook and the docs app.
+The base components use the shared tokens from `themes/default-theme/theme.css`. Use **Foundations / Primitive migration** for the migration steps and **Primitives** for live examples. The optional base-rhea snapshot stays outside workspace builds. See [the attribution notice](../../THIRD-PARTY-NOTICES.txt).
 
 ## Documentation
 

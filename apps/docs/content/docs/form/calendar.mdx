@@ -28,7 +28,7 @@ import { Calendar } from "@/components/thread-ui/calendar";
 
 ## Localization
 
-`Calendar` reads the active i18next language from `AppProvider` and passes the matching DayPicker locale to the underlying shadcn calendar. The public API does not accept a local override.
+`Calendar` reads the active i18next language from `AppProvider` and passes the matching DayPicker locale to DayPicker. The public API does not accept a local override.
 
 ```tsx
 import { Calendar } from "@/components/thread-ui/calendar";
@@ -43,7 +43,7 @@ import { AppProvider } from "@/components/thread-ui/app-provider";
 
 ### CalendarProps
 
-Extends the shadcn calendar props, with localization owned by `AppProvider`.
+Extends the DayPicker props, with localization owned by `AppProvider`.
 
 <AutoTypeTable
   path="../../components/calendar/index.tsx"

@@ -1,5 +1,6 @@
 import { Inbox, Plus } from "lucide-react";
 import { expect, fn } from "storybook/test";
+import { registryDocs } from "./utils/registry-docs";
 import { testOnly } from "./utils/test-only";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Empty } from "@/components/thread-ui/empty";
@@ -18,8 +19,11 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component:
+        component: registryDocs(
+          "empty",
+          "Empty, EmptyRoot, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent",
           "An empty state with optional icon, description, and primary/secondary actions. Actions accept a props object or a React element.",
+        ),
       },
     },
   },

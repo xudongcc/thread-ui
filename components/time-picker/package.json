@@ -6,6 +6,8 @@
   "dependencies": {
     "@repo/button": "workspace:*",
     "@repo/locales": "workspace:*",
+    "@repo/popover": "workspace:*",
+    "@repo/scroll-area": "workspace:*",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-i18next": "^17.0.15"

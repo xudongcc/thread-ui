@@ -49,7 +49,7 @@ afterEach(() => {
 });
 
 describe("Calendar", () => {
-  it("passes the AppProvider language locale to the shadcn calendar", () => {
+  it("passes the AppProvider language locale to DayPicker", () => {
     const selectedDate = new Date("2025-03-15T00:00:00.000Z");
     const localizedDate = selectedDate.toLocaleDateString("zh");
 

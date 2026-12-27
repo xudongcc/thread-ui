@@ -25,17 +25,17 @@ const docs = read(docsPath);
 const example = read(examplePath);
 
 assert.match(source, /^"use client";/);
-assert.ok(source.includes("Calendar as ShadcnCalendar"));
+assert.ok(source.includes("Calendar as CalendarPrimitive"));
 assert.ok(source.includes('import { useTranslation } from "react-i18next";'));
 assert.ok(source.includes('useTranslation("thread-ui")'));
 assert.ok(!source.includes("useThreadUITranslation"));
 assert.ok(source.includes("useMemo"));
 assert.ok(source.includes("buildDayPickerLocale"));
-assert.ok(source.includes("ComponentProps<typeof ShadcnCalendar>"));
+assert.ok(source.includes("ComponentProps<typeof CalendarPrimitive>"));
 assert.ok(source.includes('Omit<T, "locale">'));
 assert.ok(!source.includes("react-day-picker/locale"));
 assert.ok(source.includes("locale: calendarLocale"));
-assert.ok(source.includes("<ShadcnCalendar {...calendarProps} />"));
+assert.ok(source.includes("<CalendarPrimitive {...calendarProps} />"));
 assert.ok(!source.includes("locale?:"));
 
 assert.equal(packageJson.name, "@repo/calendar");

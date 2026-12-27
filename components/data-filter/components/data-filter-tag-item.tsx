@@ -35,7 +35,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@/components/thread-ui/tooltip";
 
 interface DataFilterTagItemProps {
   item: DataFilterField;

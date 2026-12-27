@@ -9,18 +9,10 @@ export default defineConfig({
   resolve: {
     alias: {
       "@/components/thread-ui": fileURLToPath(new URL("..", import.meta.url)),
-      "@/components": fileURLToPath(
-        new URL("../../packages/shadcn-ui/components", import.meta.url),
+      "@/hooks/use-mobile": fileURLToPath(
+        new URL("../../hooks/use-mobile/use-mobile.ts", import.meta.url),
       ),
-      "@/hooks": fileURLToPath(
-        new URL("../../packages/shadcn-ui/hooks", import.meta.url),
-      ),
-      "@/lib": fileURLToPath(
-        new URL("../../packages/shadcn-ui/lib", import.meta.url),
-      ),
-      "@/utils": fileURLToPath(
-        new URL("../../packages/shadcn-ui/utils", import.meta.url),
-      ),
+      "@/lib": fileURLToPath(new URL("../../lib", import.meta.url)),
     },
   },
   test: {

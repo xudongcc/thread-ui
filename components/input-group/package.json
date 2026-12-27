@@ -1,0 +1,20 @@
+{
+  "name": "@repo/input-group",
+  "description": "Input group primitives for Thread UI.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@repo/button": "workspace:*",
+    "@repo/input": "workspace:*",
+    "@repo/textarea": "workspace:*",
+    "class-variance-authority": "^0.7.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@repo/tsconfig": "workspace:*",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}

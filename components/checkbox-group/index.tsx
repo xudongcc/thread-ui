@@ -8,7 +8,7 @@ import type {
 } from "@base-ui/react/checkbox-group";
 import type { ComponentProps, ReactNode } from "react";
 
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox } from "@/components/thread-ui/checkbox";
 import {
   Field,
   FieldContent,

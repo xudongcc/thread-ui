@@ -8,7 +8,7 @@ import {
 } from "@/components/thread-ui/layout";
 import { Page } from "@/components/thread-ui/page";
 import { Button } from "@/components/thread-ui/button";
-import { SidebarContent } from "@/components/ui/sidebar";
+import { SidebarContent } from "@/components/thread-ui/sidebar";
 
 export function LayoutToolbarExample(args: LayoutProps) {
   const [status, setStatus] = useState("No changes");
@@ -34,7 +34,6 @@ export function LayoutToolbarExample(args: LayoutProps) {
       >
         <Page
           description="Manage active projects."
-
           title="Projects"
           primaryAction={{
             label: "Create",
@@ -50,3 +49,5 @@ export function LayoutToolbarExample(args: LayoutProps) {
     </Layout>
   );
 }
+
+LayoutToolbarExample.displayName = "LayoutToolbarExample";

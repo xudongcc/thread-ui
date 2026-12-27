@@ -4,7 +4,10 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
+    "@base-ui/react": "^1.8.0",
+    "@repo/button": "workspace:*",
     "@repo/locales": "workspace:*",
+    "class-variance-authority": "^0.7.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-i18next": "^17.0.15"

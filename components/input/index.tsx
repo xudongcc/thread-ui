@@ -1,6 +1,8 @@
 "use client";
 
 import { useId } from "react";
+import { cva } from "class-variance-authority";
+import { Input as InputComponent } from "./primitives";
 import type { ComponentProps, FC } from "react";
 
 import {
@@ -8,8 +10,12 @@ import {
   FieldDescription,
   FieldLabel,
 } from "@/components/thread-ui/field";
-import { Input as InputComponent } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
+
+export { InputComponent as InputControl };
+
+const descriptionVariants = cva("", {
+  variants: { invalid: { true: "text-destructive" } },
+});
 
 export type InputProps = ComponentProps<typeof InputComponent> & {
   label?: string;
@@ -37,7 +43,7 @@ export const Input: FC<InputProps> = ({
 
   return (
     <Field
-      className={cn(className)}
+      className={className}
       data-disabled={props.disabled}
       data-invalid={!!error}
     >
@@ -52,7 +58,7 @@ export const Input: FC<InputProps> = ({
 
       {(error || description) && (
         <FieldDescription
-          className={cn(error && "text-destructive")}
+          className={descriptionVariants({ invalid: !!error })}
           id={descriptionId}
           role={error ? "alert" : undefined}
         >

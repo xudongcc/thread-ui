@@ -1,8 +1,7 @@
 "use client";
 
+import { Toaster, toast } from "./primitives";
 import type { ComponentProps, FC } from "react";
-
-import { Toaster, toast } from "@/components/ui/toast";
 
 export type ToastProviderProps = ComponentProps<typeof Toaster>;
 

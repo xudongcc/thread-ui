@@ -5,7 +5,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@/components/thread-ui/popover";
 import { cn } from "@/lib/utils";
 
 export type DataFilterPopoverProps = ComponentProps<typeof Popover>;

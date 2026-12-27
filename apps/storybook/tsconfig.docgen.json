@@ -3,8 +3,7 @@
   "include": [
     ".storybook/**/*.tsx",
     "stories/**/*.tsx",
-    "../../components/**/*.tsx",
-    "../../packages/shadcn-ui/**/*.tsx"
+    "../../components/**/*.tsx"
   ],
   "exclude": ["**/node_modules/**", "../../components/**/__tests__/**"]
 }

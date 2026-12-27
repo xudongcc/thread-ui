@@ -13,7 +13,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@/components/thread-ui/dropdown-menu";
 import {
   SelectRoot as Select,
   SelectContent,

@@ -238,20 +238,12 @@ export const getPackage = async (packageName: string) => {
     version: string | undefined,
   ) => (version ? `${dependency}@${version}` : dependency);
 
-  const repoDependencies = Object.keys(packageDependencies).filter(
-    (dep) => dep.startsWith("@repo") && dep !== "@repo/shadcn-ui",
+  const repoDependencies = Object.keys(packageDependencies).filter((dep) =>
+    dep.startsWith("@repo"),
   );
 
   const dependencies = Object.keys(packageDependencies)
-    .filter(
-      (dep) =>
-        ![
-          "react",
-          "react-dom",
-          "@repo/shadcn-ui",
-          ...repoDependencies,
-        ].includes(dep),
-    )
+    .filter((dep) => !["react", "react-dom", ...repoDependencies].includes(dep))
     .map((dep) => toDependencySpecifier(dep, packageDependencies[dep]));
 
   const devDependencies = Object.keys(packageDevDependencies)
@@ -307,19 +299,10 @@ export const getPackage = async (packageName: string) => {
     });
   }
 
-  const registryDependencies =
-    files
-      .map((f) => f.content)
-      .join("\n")
-      .match(/@\/(?:components\/ui\/[a-z-]+|hooks\/use-mobile\b)/g)
-      ?.map((path) => path.split("/").pop())
-      .filter((name): name is string => !!name) || [];
-
-  for (const dep of repoDependencies) {
-    const pkg = dep.replace("@repo/", "");
-
-    registryDependencies.push(`https://thread-ui.vercel.app/r/${pkg}.json`);
-  }
+  const registryDependencies = repoDependencies.map(
+    (dependency) =>
+      `https://thread-ui.vercel.app/r/${dependency.slice("@repo/".length)}.json`,
+  );
 
   const css: RegistryItem["css"] = {};
 

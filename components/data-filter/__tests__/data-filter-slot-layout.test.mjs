@@ -216,7 +216,7 @@ assert.ok(tagItem.includes("const shouldRenderContent = rawValue !== null;"));
 assert.ok(tagItem.includes("{shouldRenderContent && ("));
 assert.ok(tagItem.includes("<DataFilterPopoverBody>"));
 assert.ok(!tagItem.includes('data-slot="data-filter-tag-item-footer"'));
-assert.ok(tagItem.includes('from "@/components/ui/tooltip"'));
+assert.ok(tagItem.includes('from "@/components/thread-ui/tooltip"'));
 assert.ok(tagItem.includes("<TooltipProvider>"));
 assert.ok(tagItem.includes("<Tooltip>"));
 assert.ok(tagItem.includes("<TooltipTrigger"));
@@ -236,8 +236,8 @@ assert.ok(
 );
 assert.ok(defaultField.includes("<DataFilterDefaultSelectField"));
 assert.ok(defaultField.includes("<DataFilterDefaultInputField"));
-assert.ok(!defaultField.includes('from "@/components/ui/input"'));
-assert.ok(!defaultField.includes('from "@/components/ui/calendar"'));
+assert.ok(!defaultField.includes('from "@/components/thread-ui/input"'));
+assert.ok(!defaultField.includes('from "@/components/thread-ui/calendar"'));
 assert.ok(!defaultField.includes('from "@/components/thread-ui/number-input"'));
 assert.ok(!defaultField.includes("CheckIcon"));
 assert.ok(!defaultField.includes("dayjs"));
@@ -325,7 +325,9 @@ assert.ok(
 );
 assert.ok(!defaultInputField.includes("value: unknown;"));
 assert.ok(defaultField.includes('item.type === "select"'));
-assert.ok(defaultSelectField.includes('from "@/components/ui/combobox"'));
+assert.ok(
+  defaultSelectField.includes('from "@/components/thread-ui/combobox"'),
+);
 assert.ok(
   defaultSelectField.includes("interface DataFilterDefaultSelectFieldProps"),
 );

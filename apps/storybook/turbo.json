@@ -5,7 +5,8 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/components/**",
-        "$TURBO_ROOT$/packages/shadcn-ui/**",
+        "$TURBO_ROOT$/lib/**",
+        "$TURBO_ROOT$/hooks/**",
         "$TURBO_ROOT$/themes/**",
         "$TURBO_ROOT$/locales/**"
       ],

@@ -41,16 +41,16 @@ import {
   AttachmentDescription,
   AttachmentMedia,
   AttachmentTitle,
-} from "@/components/ui/attachment";
+} from "@/components/thread-ui/attachment";
 import { Button } from "@/components/thread-ui/button";
 import {
-  Empty,
+  EmptyRoot as Empty,
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty";
+} from "@/components/thread-ui/empty";
 
 import { cn } from "@/lib/utils";
 

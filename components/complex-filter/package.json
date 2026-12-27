@@ -5,6 +5,7 @@
   "private": true,
   "dependencies": {
     "@repo/button": "workspace:*",
+    "@repo/dropdown-menu": "workspace:*",
     "@repo/locales": "workspace:*",
     "@repo/select": "workspace:*",
     "lucide-react": "^1.48.0",

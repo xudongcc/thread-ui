@@ -15,7 +15,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@/components/thread-ui/popover";
 import { cn } from "@/lib/utils";
 
 type CalendarDisabled = ComponentProps<typeof Calendar>["disabled"];

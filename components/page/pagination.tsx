@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import type { ComponentProps } from "react";
 import type { PageActionProps } from "./index";
 import { Button } from "@/components/thread-ui/button";
-import { ButtonGroup } from "@/components/ui/button-group";
+import { ButtonGroup } from "@/components/thread-ui/button-group";
 import { cn } from "@/lib/utils";
 
 export type PagePaginationProps = Omit<

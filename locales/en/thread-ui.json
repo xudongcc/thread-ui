@@ -275,5 +275,15 @@
     "pm": "PM",
     "now": "Now",
     "confirm": "OK"
+  },
+  "primitives": {
+    "close": "Close",
+    "closeToast": "Close toast",
+    "loading": "Loading",
+    "toggleSidebar": "Toggle Sidebar",
+    "sidebar": "Sidebar",
+    "sidebarDescription": "Displays the mobile sidebar.",
+    "toggleOptions": "Toggle options",
+    "clearSelection": "Clear selection"
   }
 }

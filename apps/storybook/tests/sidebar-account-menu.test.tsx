@@ -12,7 +12,7 @@ import {
   SidebarAccountMenu,
   SidebarAccountMenuItem,
 } from "@/components/thread-ui/sidebar-account-menu";
-import { AvatarImage } from "@/components/ui/avatar";
+import { AvatarImage } from "@/components/thread-ui/avatar";
 import "../styles.css";
 
 const i18n = createInstance();

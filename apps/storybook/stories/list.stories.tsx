@@ -9,7 +9,7 @@ import {
   ListItemValue,
   ListSelect,
 } from "@/components/thread-ui/list";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@/components/thread-ui/switch";
 
 const meta = {
   id: "components-list",

@@ -17,6 +17,7 @@ let browser;
 // upload workflows. Basic stateless JSX snippets do not contain full modules.
 function hasCompleteExample(id) {
   return (
+    /^primitives-.+--default$/.test(id) ||
     /^components-(calendar|dateinput|datepicker|datafilter|complexfilter|datatable|codeblock|alertdialog|toast|layout|layoutsidebarheader|sidebaraccountmenu)--/.test(
       id,
     ) ||
@@ -32,7 +33,17 @@ function hasCompleteExample(id) {
 
 // Compiling alone does not catch an unrelated demo bundled into a Code panel.
 function checkScenarioSource(id, source) {
-  const [, component, story] = /^components-(.+)--(.+)$/.exec(id);
+  const [, component, story] = /^(?:components|primitives)-(.+)--(.+)$/.exec(
+    id,
+  );
+  if (id.startsWith("primitives-")) {
+    const imports = source.matchAll(/@\/components\/thread-ui\/([a-z-]+)/g);
+    assert(
+      [...imports].some(([, name]) => name.replaceAll("-", "") === component),
+      `${id}: missing the matching Thread UI import`,
+    );
+    return;
+  }
   const scenarios = {
     calendar: {
       default: "SingleCalendar",
@@ -59,6 +70,7 @@ function checkScenarioSource(id, source) {
     },
     layout: {
       default: "LayoutExample",
+      toolbar: "LayoutToolbarExample",
       "split-page": "LayoutSplitPageExample",
       "page-and-data-table": "LayoutOrdersExample",
       "without-sidebar": "LayoutWithoutSidebarExample",
@@ -150,16 +162,12 @@ try {
       );
     });
     await page.getByRole("tab", { name: "Code", exact: true }).click();
-    await page.waitForFunction(() =>
-      [...document.querySelectorAll("pre")].some((element) =>
-        element.textContent.includes("export default function Example"),
-      ),
-    );
+    const marker = id.startsWith("primitives-")
+      ? "export function "
+      : "export default function Example";
     const source = await page
       .locator("pre")
-      .filter({
-        hasText: "export default function Example",
-      })
+      .filter({ hasText: marker })
       .innerText();
     const file = `${scratch}/${id}.tsx`;
     checkScenarioSource(id, source);

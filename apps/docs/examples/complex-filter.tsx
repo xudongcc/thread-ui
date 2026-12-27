@@ -13,7 +13,7 @@ import {
 } from "@/components/thread-ui/complex-filter";
 import { DateInput } from "@/components/thread-ui/date-input";
 import { NumberInput } from "@/components/thread-ui/number-input";
-import { Input } from "@/components/ui/input";
+import { InputControl as Input } from "@/components/thread-ui/input";
 
 const filters: Array<ComplexFilterItem> = [
   {

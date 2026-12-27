@@ -16,7 +16,7 @@ import {
   AttachmentContent,
   AttachmentMedia,
   AttachmentTitle,
-} from "@/components/ui/attachment";
+} from "@/components/thread-ui/attachment";
 
 const SelectedAttachments = () => {
   const { files, removeFile, disabled } = useFileUpload();

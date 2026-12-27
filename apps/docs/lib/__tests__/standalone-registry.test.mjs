@@ -83,3 +83,53 @@ test("List and Select install a complete Thread UI dependency tree without shadc
     }
   }
 });
+
+test("every registry dependency resolves locally without shadcn UI imports", async () => {
+  const cwd = process.cwd();
+  process.chdir(resolve(import.meta.dirname, "../.."));
+  try {
+    const names = new Set([...(await getPackageNames()), "locales"]);
+    const graph = new Map();
+    for (const name of names) {
+      const item = registryItemSchema.parse(await getPackage(name));
+      const deps = new Set();
+      for (const url of item.registryDependencies ?? []) {
+        const match =
+          /^https:\/\/thread-ui\.vercel\.app\/r\/([\w-]+)\.json$/.exec(url);
+        assert.ok(
+          match && names.has(match[1]),
+          `${name} installs unknown dependency ${url}`,
+        );
+        deps.add(match[1]);
+      }
+      graph.set(name, deps);
+      for (const file of item.files ?? []) {
+        const source = file.content ?? "";
+        assert.doesNotMatch(
+          source,
+          /@\/components\/ui\/|@repo\/shadcn-ui|@shadcn\/react/,
+          `${name}/${file.path}`,
+        );
+        for (const [, target] of source.matchAll(
+          /@\/(?:components\/thread-ui|hooks)\/([\w-]+)/g,
+        )) {
+          assert.ok(
+            name === target || deps.has(target),
+            `${name} must install ${target}`,
+          );
+        }
+      }
+    }
+    const checked = new Set();
+    function visit(name, path = []) {
+      if (checked.has(name)) return;
+      assert.ok(!path.includes(name), [...path, name].join(" -> "));
+      for (const dependency of graph.get(name))
+        visit(dependency, [...path, name]);
+      checked.add(name);
+    }
+    for (const name of names) visit(name);
+  } finally {
+    process.chdir(cwd);
+  }
+});
