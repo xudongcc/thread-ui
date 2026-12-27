@@ -282,9 +282,12 @@ for (const width of [320, 1024]) {
           expect(getComputedStyle(label).textOverflow).toBe("ellipsis");
           expect(getComputedStyle(label).whiteSpace).toBe("nowrap");
           expect(getComputedStyle(element).fontSize).toBe(
-            width === 320 ? "18px" : "20px",
+            width === 320 ? "14px" : "20px",
           );
-          if (ancestors === 0) expect(title.left).toBeCloseTo(header.left);
+          if (ancestors === 0)
+            expect(title.left).toBeCloseTo(
+              header.left + (width === 320 ? 16 : 0),
+            );
           else {
             const nav = page
               .getByRole("navigation")
@@ -301,17 +304,32 @@ for (const width of [320, 1024]) {
               .element()
               .getBoundingClientRect();
             expect(title.right).toBeLessThanOrEqual(buttons.left);
-            expect(buttons.right).toBeCloseTo(header.right);
+            expect(buttons.right).toBeCloseTo(
+              header.right - (width === 320 ? 16 : 0),
+            );
             expect(
               Math.abs(
                 title.top + title.height / 2 - buttons.top - buttons.height / 2,
               ),
             ).toBeLessThan(2);
             await expect
-              .element(page.getByRole("button", { name: "Save" }))
+              .element(
+                page.getByRole("button", {
+                  name: width === 320 ? "More actions" : "Save",
+                }),
+              )
               .toBeVisible();
-          } else expect(title.right).toBeCloseTo(header.right);
-          if (description) {
+          } else
+            expect(title.right).toBeCloseTo(
+              header.right - (width === 320 ? 16 : 0),
+            );
+          if (width === 320) {
+            expect(header.height).toBe(64);
+            if (description)
+              await expect
+                .element(page.getByTestId("description"))
+                .not.toBeVisible();
+          } else if (description) {
             const paragraph = page.getByTestId("description");
             await expect.element(paragraph).toBeVisible();
             const bounds = paragraph.element().getBoundingClientRect();
@@ -359,7 +377,19 @@ for (const width of [375, 1024]) {
         </Page>
       </form>,
     );
-    const save = page.getByRole("button", { name: "Save" });
+    const save = page.getByRole("button", {
+      name: width === 375 ? "More actions" : "Save",
+    });
+    await expect.element(save).toBeVisible();
+    if (width === 375) {
+      // Wait for the primary action to move into More before tabbing.
+      await expect
+        .element(page.getByRole("button", { name: "Save" }))
+        .not.toBeInTheDocument();
+      await expect
+        .poll(() => save.element().getBoundingClientRect().width)
+        .toBe(40);
+    }
     const next = page.getByRole("button", { name: "Next item" });
     (save.element() as HTMLElement).focus();
     await userEvent.keyboard("{Tab}");
@@ -623,11 +653,16 @@ for (const mode of ["element", "function"] as const) {
           Content
         </Page>,
       );
-      await expect
-        .element(page.getByRole("button", { name: "Save" }))
-        .toBeDisabled();
-      if (width < 704)
+      if (width < 768) {
         await page.getByRole("button", { name: "More actions" }).click();
+        await expect
+          .element(page.getByRole("menuitem", { name: "Save" }))
+          .toHaveAttribute("aria-disabled", "true");
+      } else {
+        await expect
+          .element(page.getByRole("button", { name: "Save" }))
+          .toBeDisabled();
+      }
       const role = width < 704 ? "menuitem" : "link";
       const activity = page.getByRole(role, { name: "Activity" });
       await expect.element(activity).toHaveAttribute("href", "#activity");
@@ -769,4 +804,100 @@ test("only clipped titles offer the full text as the page and its title change",
     .element(page.getByRole("heading").getByRole("button"))
     .not.toBeInTheDocument();
   await expect.element(popup).not.toBeInTheDocument();
+});
+
+test("compact header keeps one menu and preserves links and form submission across resizing", async () => {
+  await page.viewport(740, 620);
+  const save = vi.fn();
+  mount(
+    <div style={{ width: 360 }}>
+      <Page
+        breadcrumbActions={[{ label: "Back", render: <a href="#back" /> }]}
+        description="Edit details"
+
+        primaryAction={{ label: "Save", type: "submit", form: "profile" }}
+        title="Profile"
+        secondaryActions={[
+          { label: "Help", render: <a href="#help" /> },
+          { label: "Copy", loading: true },
+        ]}
+      >
+        <form
+          id="profile"
+          onSubmit={(event) => {
+            event.preventDefault();
+            save();
+          }}
+        >
+          <input aria-label="Name" defaultValue="Alex" />
+        </form>
+      </Page>
+    </div>,
+  );
+  const menu = page.getByRole("button", { name: "More actions" });
+  await expect.element(menu).toBeVisible();
+  const header = container.querySelector('[data-slot="page-header"]')!;
+  await expect.poll(() => header.getBoundingClientRect().height).toBe(64);
+  expect(header.getBoundingClientRect().width).toBe(360);
+  await expect
+    .poll(() => menu.element().getBoundingClientRect().width)
+    .toBe(40);
+  await expect
+    .poll(
+      () =>
+        page
+          .getByRole("link", { name: "Back" })
+          .element()
+          .getBoundingClientRect().width,
+    )
+    .toBe(40);
+  await expect.element(page.getByText("Edit details")).not.toBeVisible();
+  await menu.click();
+  await expect
+    .element(page.getByRole("menuitem", { name: "Help" }))
+    .toHaveAttribute("href", "#help");
+  await expect
+    .element(page.getByRole("menuitem", { name: "Copy" }))
+    .toHaveAttribute("aria-disabled", "true");
+  await userEvent.keyboard("{Escape}");
+  await expect.element(menu).toHaveFocus();
+  await userEvent.keyboard("{Enter}");
+  await page.getByRole("menuitem", { name: "Save" }).click();
+  expect(save).toHaveBeenCalledOnce();
+  await page.getByLabelText("Name").fill("Jordan");
+  await page.viewport(768, 620);
+  await expect.element(page.getByText("Edit details")).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Save" }))
+    .toBeVisible();
+  await expect.element(page.getByLabelText("Name")).toHaveValue("Jordan");
+});
+
+test("a single primary link stays in More on wide phones and returns inline on desktop", async () => {
+  await page.viewport(740, 600);
+  const action = vi.fn();
+  mount(
+    <Page
+      title="Team"
+      primaryAction={{
+        label: "Invite",
+        render: <Link to="#invite" />,
+        onAction: action,
+      }}
+    />,
+  );
+  const menu = page.getByRole("button", { name: "More actions" });
+  await expect.element(menu).toBeVisible();
+  await menu.click();
+  const invite = page.getByRole("menuitem", { name: "Invite" });
+  await expect.element(invite).toHaveAttribute("href", "#invite");
+  await invite.click();
+  expect(action).toHaveBeenCalledOnce();
+  await menu.click();
+  await page.viewport(1024, 600);
+  await expect.element(invite).not.toBeInTheDocument();
+  await expect
+    .element(page.getByRole("link", { name: "Invite" }))
+    .toBeVisible();
+  await expect.element(menu).not.toBeInTheDocument();
 });

@@ -1,4 +1,6 @@
 import { expect, userEvent, waitFor, within } from "storybook/test";
+import { LayoutToolbarExample } from "./examples/layout-toolbar";
+import toolbarSource from "./examples/layout-toolbar.tsx?raw";
 import { testOnly } from "./utils/test-only";
 import { LayoutExample } from "./examples/layout";
 import { LayoutOrdersExample } from "./examples/layout-orders";
@@ -25,7 +27,7 @@ const meta = {
       story: { inline: false, height: "720px" },
       description: {
         component:
-          "Two-column application layout with full-height sidebar navigation and independently scrolling content. The sidebar collapses to an icon rail on desktop and opens as a drawer on mobile. Compose LayoutSidebar, SidebarAccountMenu, and LayoutContent directly. The default sidebar variant keeps content flush with the viewport. LayoutSidebar automatically enables mobile navigation above the scrolling viewport.",
+          "Two-column application layout with full-height sidebar navigation and independently scrolling content. The sidebar collapses to an icon rail on desktop and opens as a drawer on mobile. Compose LayoutSidebar, SidebarAccountMenu, and LayoutContent directly. The default sidebar variant keeps content flush with the viewport. On phones the drawer button floats at the bottom left and the page header stays at the top.",
       },
     },
   },
@@ -196,5 +198,17 @@ export const WithoutSidebar: Story = {
     skip.focus();
     await userEvent.keyboard("{Enter}");
     await expect(main).toHaveFocus();
+  }),
+};
+
+export const Toolbar: Story = {
+  name: "Floating toolbar and compact mobile header",
+  render: (args) => <LayoutToolbarExample {...args} />,
+  parameters: { docs: { source: withExampleSource(toolbarSource) } },
+  play: testOnly(async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Help" }));
+    await expect(canvas.getByRole("status")).toHaveTextContent(
+      "Select Create to add a project.",
+    );
   }),
 };

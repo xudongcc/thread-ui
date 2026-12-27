@@ -10,6 +10,8 @@ import {
   PageSecondaryAction,
 } from "../index";
 
+vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => false }));
+
 afterEach(cleanup);
 
 it("forwards primary and breadcrumb action properties", async () => {
