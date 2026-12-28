@@ -22,6 +22,7 @@ export const filters: DataFilterField[] = [
     type: "date-picker",
     operators: ["$eq", "$between"],
   },
+  { field: "scheduledAt", label: "Scheduled at", type: "datetime-picker" },
   { field: "published", label: "Published", type: "checkbox" },
   { field: "status", label: "Status", type: "select", options },
 ];

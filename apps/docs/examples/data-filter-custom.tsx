@@ -11,7 +11,8 @@ import { DatePicker } from "@/components/thread-ui/date-picker";
 import { Button } from "@/components/thread-ui/button";
 
 const formatDate = (value: Date | string) => {
-  const date = value instanceof Date ? value : new Date(value);
+  if (typeof value === "string") return value;
+  const date = value;
   const year = date.getFullYear();
   const month = `${date.getMonth() + 1}`.padStart(2, "0");
   const day = `${date.getDate()}`.padStart(2, "0");
@@ -65,7 +66,6 @@ export default function DataFilterCustomExample() {
 
         return (
           <DatePicker
-            selected={selectedValue ? new Date(selectedValue) : undefined}
             render={
               <Button
                 className="w-full justify-start text-left font-normal"
@@ -74,7 +74,12 @@ export default function DataFilterCustomExample() {
                 {selectedValue ? formatDate(selectedValue) : "Pick a date"}
               </Button>
             }
-            onSelect={(date) => onChange(date ? date.toISOString() : undefined)}
+            selected={
+              typeof selectedValue === "string"
+                ? new Date(selectedValue + "T00:00:00")
+                : selectedValue
+            }
+            onSelect={(date) => onChange(date ? formatDate(date) : undefined)}
           />
         );
       },

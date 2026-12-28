@@ -154,7 +154,7 @@ const DocsDataFilterExample = () => {
         $between: [18, 30],
       },
       createdAt: {
-        $between: ["2025-03-01T00:00:00.000Z", "2025-03-15T00:00:00.000Z"],
+        $between: ["2025-03-01", "2025-03-15"],
       },
       name: {
         $fulltext: "Acme",
@@ -198,8 +198,8 @@ const DocsDataFilterExample = () => {
       defaultOperator: "$between",
       field: "createdAt",
       label: "Created At",
-      max: new Date("2026-12-31"),
-      min: new Date("2024-01-01"),
+      max: "2026-12-31",
+      min: "2024-01-01",
       operators: ["$eq", "$ne", "$gt", "$gte", "$lt", "$lte", "$between"],
       type: "date-picker",
     },
@@ -411,6 +411,104 @@ describe("DataFilter", () => {
     expect(
       screen.getByRole("button", { name: "Name matches Acme" }),
     ).toBeTruthy();
+  });
+
+  it("emits calendar dates and keeps a partial date range out of the query", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <DataFilter
+        filters={[{ field: "due", label: "Due", type: "date-picker" }]}
+        defaultValue={{
+          query: "",
+          filter: { due: { $between: ["2026-09-01", "2026-09-03"] } },
+        }}
+        onChange={onChange}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: /Due between/ }));
+    await user.click(
+      await screen.findByRole("button", { name: /September 5, 2026/ }),
+    );
+    expect(onChange.mock.lastCall?.[0].filter).toEqual({});
+    await user.click(screen.getByRole("button", { name: /September 9, 2026/ }));
+    expect(onChange.mock.lastCall?.[0].filter.due).toEqual({
+      $between: ["2026-09-05", "2026-09-09"],
+    });
+  });
+
+  it("preserves local time when changing days and clamps to the allowed instant", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const min = new Date(2026, 8, 10, 11, 30, 15);
+    render(
+      <DataFilter
+        defaultValue={{
+          query: "",
+          filter: {
+            event: { $gte: new Date(2026, 8, 11, 9, 15, 5).toISOString() },
+          },
+        }}
+        filters={[
+          {
+            field: "event",
+            label: "Event",
+            type: "datetime-picker",
+            min,
+            max: new Date(2026, 8, 15),
+          },
+        ]}
+        onChange={onChange}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: /Event .*09:15:05/ }));
+    expect(
+      (
+        await screen.findByRole("button", { name: /September 9, 2026/ })
+      ).hasAttribute("disabled"),
+    ).toBe(true);
+    await user.click(
+      screen.getByRole("button", { name: /September 12, 2026/ }),
+    );
+    expect(onChange.mock.lastCall?.[0].filter.event).toEqual({
+      $gte: new Date(2026, 8, 12, 9, 15, 5).toISOString(),
+    });
+    await user.click(
+      screen.getByRole("button", { name: /September 10, 2026/ }),
+    );
+    expect(onChange.mock.lastCall?.[0].filter.event).toEqual({
+      $gte: min.toISOString(),
+    });
+  });
+
+  it("permits a same-day datetime range and enforces both clock bounds", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const min = new Date(2026, 8, 10, 9, 15, 15);
+    const max = new Date(2026, 8, 10, 20, 45, 30);
+    render(
+      <DataFilter
+        filters={[
+          { field: "event", label: "Event", type: "datetime-picker", min, max },
+        ]}
+        onChange={onChange}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Add Filter" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Event" }));
+    await user.click(await screen.findByRole("button", { name: "is" }));
+    await user.click(await screen.findByRole("menuitem", { name: "between" }));
+    const day = () =>
+      screen.getByRole("button", { name: /September 10, 2026/ });
+    await user.click(day());
+    expect(onChange.mock.lastCall?.[0].filter).toEqual({});
+    await user.click(day());
+    expect(onChange.mock.lastCall?.[0].filter.event).toEqual({
+      $between: [min.toISOString(), max.toISOString()],
+    });
+    await user.click(day());
+    expect(onChange.mock.lastCall?.[0].filter).toEqual({});
+    expect(screen.getByRole("button", { name: "between" })).toBeTruthy();
   });
 
   it("passes the AppProvider language calendar locale to date filter calendars", async () => {

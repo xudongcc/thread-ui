@@ -16,6 +16,7 @@ import {
 } from "@/components/thread-ui/layout";
 import { SidebarContent } from "@/components/thread-ui/sidebar";
 import { Page } from "@/components/thread-ui/page";
+import { SaveBar } from "@/components/thread-ui/save-bar";
 import "../styles.css";
 
 const i18n = createInstance();
@@ -287,4 +288,98 @@ test("mobile header stays pinned and only shows a divider after scrolling", asyn
     }
     viewport.scrollTop = 0;
   }
+});
+
+test.each([390, 1200])(
+  "SaveBar stays over the current pane at %ipx",
+  async (width) => {
+    await page.viewport(width, 840);
+    render(false);
+    const bar = (
+      <SaveBar
+        discardLabel="Discard"
+        form="profile"
+        label="Unsaved changes"
+        pending={false}
+        saveLabel="Save"
+        onDiscard={() => {}}
+      />
+    );
+    const update = (dirty: boolean) =>
+      flushSync(() =>
+        root!.render(
+          <I18nextProvider i18n={i18n}>
+            <Layout>
+              {width >= 768 && <Navigation fixed />}
+              <LayoutContent>
+                <Page title="Profile">
+                  <form className="h-500" id="profile" />
+                  {dirty && bar}
+                </Page>
+              </LayoutContent>
+            </Layout>
+          </I18nextProvider>,
+        ),
+      );
+    update(false);
+    const viewport = container.querySelector<HTMLElement>(
+      '[data-slot="layout-content-viewport"]',
+    )!;
+    const header = container.querySelector('[data-slot="page-header"]')!;
+    const form = container.querySelector("form")!;
+    const top = form.getBoundingClientRect().top;
+    const padding = getComputedStyle(viewport).scrollPaddingTop;
+    update(true);
+    const controls = container.querySelector('[data-slot="save-bar"]')!;
+    expect(viewport.contains(controls)).toBe(false);
+    expect(form.getBoundingClientRect().top).toBe(top);
+    const rect = controls.getBoundingClientRect();
+    const pane = viewport.getBoundingClientRect();
+    expect(rect.left + rect.width / 2).toBeCloseTo(
+      pane.left + pane.width / 2,
+      0,
+    );
+    expect(getComputedStyle(viewport).scrollPaddingTop).toBe(
+      width < 768 ? "64px" : "56px",
+    );
+    expect(getComputedStyle(header).visibility).toBe(
+      width < 768 ? "hidden" : "visible",
+    );
+    if (width < 768) {
+      expect(rect.width).toBe(pane.width);
+      expect(rect.height).toBe(64);
+    }
+    viewport.scrollTop = 500;
+    expect(viewport.scrollTop).toBeGreaterThan(0);
+    expect(controls.getBoundingClientRect().top).toBe(rect.top);
+    update(false);
+    expect(getComputedStyle(header).visibility).toBe("visible");
+    expect(getComputedStyle(viewport).scrollPaddingTop).toBe(padding);
+  },
+);
+
+test("SaveBar renders inline without LayoutContent", async () => {
+  await page.viewport(1024, 840);
+  render(false);
+  flushSync(() =>
+    root!.render(
+      <SaveBar
+        destructive
+        discardLabel="Discard"
+        form="profile"
+        label="Unsaved changes"
+        pending={false}
+        saveLabel="Delete"
+        onDiscard={() => {}}
+      />,
+    ),
+  );
+  expect(container.firstElementChild?.getAttribute("data-slot")).toBe(
+    "save-bar",
+  );
+  expect(
+    container
+      .querySelector('button[type="submit"]')
+      ?.classList.contains("bg-destructive"),
+  ).toBe(true);
 });

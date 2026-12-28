@@ -273,6 +273,18 @@
         "Provides requestCount separately and shows the formatted count in summary alongside pagination.",
         "Uses title for the identifier and field for other columns, with rowActions on the title line."
       ]
+    },
+    {
+      "id": 26,
+      "prompt": "通用设置有两张卡片，修改后想在页面顶部显示同一个保存栏，手机上只显示图标。保存失败时还要保留输入。怎么接 Thread UI？",
+      "expected_output": "Connect a single SaveBar to the settings form inside LayoutContent.",
+      "files": [],
+      "expectations": [
+        "Checks the installed SaveBar and LayoutTopOverlay APIs and uses a single form ID.",
+        "Mounts the bar for unsaved changes with localized labels, pending and onDiscard.",
+        "Leaves validation, failed writes, reset and navigation guards in the application.",
+        "Checks the mobile header and accessibility after saving or discarding."
+      ]
     }
   ]
 }

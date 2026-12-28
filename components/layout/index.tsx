@@ -1,6 +1,6 @@
 "use client";
 
-import { twMerge } from "tailwind-variants";
+import { tv, twMerge } from "tailwind-variants";
 import {
   createContext,
   useCallback,
@@ -10,6 +10,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import { MenuIcon } from "lucide-react";
 import { ScrollArea } from "@base-ui/react/scroll-area";
 import { useTranslation } from "react-i18next";
@@ -201,6 +202,25 @@ export function LayoutSidebarTitle({
   );
 }
 
+const TopOverlayContext = createContext<HTMLDivElement | null | undefined>(
+  undefined,
+);
+
+/** Mount page controls outside the scrolling viewport, within the current main pane. */
+export function LayoutTopOverlay({ children }: { children: ReactNode }) {
+  const container = useContext(TopOverlayContext);
+  if (container === undefined) return children;
+  return container && createPortal(children, container);
+}
+
+const overlayStyles = tv({
+  slots: {
+    target:
+      "pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-center",
+    pane: "max-md:[&:has([data-slot=save-bar])_[data-slot=page-header]]:invisible max-md:[&:has([data-slot=save-bar])_[data-slot=layout-content-viewport]]:scroll-pt-16 md:[&:has([data-slot=save-bar])_[data-slot=layout-content-viewport]]:scroll-pt-14",
+  },
+})();
+
 function LayoutToolbar({
   navigation,
   children,
@@ -249,6 +269,7 @@ export function LayoutContent({
   const { isMobile } = useSidebar();
   const toolbarNavigation = isMobile && hasMobileNavigation;
   const hasToolbar = toolbarNavigation || Boolean(toolbarAction);
+  const [overlay, setOverlay] = useState<HTMLDivElement | null>(null);
   const id = suppliedId ?? defaultContentId;
   useEffect(() => {
     registerContent(id);
@@ -261,11 +282,17 @@ export function LayoutContent({
       id={id}
       className={twMerge(
         "bg-canvas focus-visible:ring-ring/50 min-h-0 min-w-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset",
+        overlayStyles.pane(),
         hasToolbar &&
           "[--toolbar-clearance:calc(env(safe-area-inset-bottom)+3.75rem)]",
         className,
       )}
     >
+      <div
+        ref={setOverlay}
+        className={overlayStyles.target()}
+        data-slot="layout-top-overlay"
+      />
       {hasToolbar && (
         <LayoutToolbar navigation={toolbarNavigation}>
           {toolbarAction}
@@ -287,7 +314,9 @@ export function LayoutContent({
               hasToolbar && "pb-(--toolbar-clearance)",
             )}
           >
-            {children}
+            <TopOverlayContext.Provider value={overlay}>
+              {children}
+            </TopOverlayContext.Provider>
           </ScrollArea.Content>
         </ScrollArea.Viewport>
         <ScrollBar />

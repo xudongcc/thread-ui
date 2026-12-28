@@ -72,6 +72,14 @@ const filters: DataFilterField[] = [
     max: new Date("2024-12-31"),
   },
   {
+    field: "startsAt",
+    label: "Starts at",
+    type: "datetime-picker",
+    min: "2026-01-01T00:00:00Z",
+    defaultOperator: "$between",
+    operators: ["$eq", "$gte", "$between"],
+  },
+  {
     field: "verified",
     label: "Verified",
     type: "checkbox",

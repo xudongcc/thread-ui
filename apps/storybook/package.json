@@ -58,6 +58,7 @@
     "@repo/popover": "workspace:*",
     "@repo/radio-group": "workspace:*",
     "@repo/resizable": "workspace:*",
+    "@repo/save-bar": "workspace:*",
     "@repo/scroll-area": "workspace:*",
     "@repo/select": "workspace:*",
     "@repo/separator": "workspace:*",

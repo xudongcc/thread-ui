@@ -32,6 +32,38 @@ test("Button installs with Base UI and Tailwind Variants without shadcn componen
   }
 });
 
+test("SaveBar installs its portal and buttons without application form logic", async () => {
+  const bar = await getItem("save-bar");
+  assert.deepEqual(bar.registryDependencies, [
+    "https://thread-ui.vercel.app/r/button.json",
+    "https://thread-ui.vercel.app/r/layout.json",
+  ]);
+  assert.deepEqual(
+    bar.files.map((file) => file.target),
+    ["components/thread-ui/save-bar/index.tsx"],
+  );
+  const layout = await getItem("layout");
+  assert.ok(
+    layout.files.some((file) =>
+      file.content.includes("export function LayoutTopOverlay"),
+    ),
+  );
+  assert.doesNotMatch(
+    bar.files[0].content,
+    /useUnsavedChanges|@tanstack\/(react-form|react-router)/,
+  );
+});
+
+test("DataTable ships the column hook alongside the renderer", async () => {
+  const table = await getItem("data-table");
+  assert.ok(
+    table.files.some(
+      (file) =>
+        file.target === "components/thread-ui/data-table/use-table-columns.tsx",
+    ),
+  );
+});
+
 test("Card installs independently of shadcn Card and Page Layout", async () => {
   const card = await getItem("card");
   assert.deepEqual(card.registryDependencies, []);
@@ -182,10 +214,17 @@ test("DataFilter includes saved view controls, public types and dialogs", async 
   const item = await getItem("data-filter");
   assert.ok(
     item.registryDependencies.includes(
+      "https://thread-ui.vercel.app/r/time-picker.json",
+    ),
+  );
+  assert.ok(
+    item.registryDependencies.includes(
       "https://thread-ui.vercel.app/r/dialog.json",
     ),
   );
   for (const path of [
+    "utils/data-filter-date-time.ts",
+    "components/data-filter-time.tsx",
     "types/data-filter-views.ts",
     "use-data-filter-views.ts",
     "components/data-filter-display.tsx",

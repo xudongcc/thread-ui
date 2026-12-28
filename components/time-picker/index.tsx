@@ -59,6 +59,7 @@ export const TimePicker: FC<TimePickerProps> = (allProps) => {
   );
   const {
     render,
+    "aria-label": label,
     align = "start",
     open: controlledOpen,
     defaultOpen = false,
@@ -126,6 +127,7 @@ export const TimePicker: FC<TimePickerProps> = (allProps) => {
       <PopoverTrigger render={render} />
       <PopoverContent
         align={align}
+        aria-label={label}
         initialFocus={panelRef}
         className={twMerge(
           "w-auto gap-0 overflow-hidden rounded-2xl p-0",

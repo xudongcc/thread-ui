@@ -8,7 +8,6 @@ import {
   useState,
 } from "react";
 import {
-  getDataFilterBetweenValue,
   getDataFilterCondition,
   hydrateDataFilterValueFilter,
   isEmptyDataFilterValue,
@@ -89,21 +88,6 @@ const getActiveFields = (values: Record<string, unknown>) => {
   );
 };
 
-const isIncompleteBetweenValue = (value: unknown) => {
-  const condition = getDataFilterCondition(value);
-
-  if (condition.operator !== "$between") {
-    return false;
-  }
-
-  const range = getDataFilterBetweenValue(condition.value);
-  const hasValue = range.some(
-    (rangeValue) => !isEmptyDataFilterValue(rangeValue),
-  );
-
-  return hasValue && isEmptyDataFilterValue(value);
-};
-
 const getSelectValues = (value: unknown) => {
   const rawValue = getDataFilterCondition(value).value;
 
@@ -166,7 +150,7 @@ export const DataFilterProvider: FC<DataFilterProviderProps> = ({
     isFieldControlled,
   });
 
-  // Reconcile external values before children render, while retaining partial ranges.
+  // Reconcile external values before children render, while retaining unfinished conditions.
   if (
     previousInputs.filters !== filters ||
     previousInputs.filter !== value.filter ||
@@ -180,7 +164,9 @@ export const DataFilterProvider: FC<DataFilterProviderProps> = ({
         for (const item of filters) {
           const currentValue = currentValues[item.field];
           if (
-            isIncompleteBetweenValue(currentValue) &&
+            // Keep the chosen operator until the editor closes, even before the first date.
+            getDataFilterCondition(currentValue).operator &&
+            isEmptyDataFilterValue(currentValue) &&
             isEmptyDataFilterValue(hydratedValues[item.field])
           ) {
             mergedValues[item.field] = currentValue;

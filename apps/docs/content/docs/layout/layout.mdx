@@ -200,3 +200,13 @@ drawer footer.
 Storybook includes a dashboard, Page/DataFilter/DataTable orders, a two-column
 collection editor, and a layout without a sidebar. Use viewport, theme and
 language toolbars to inspect responsive behavior.
+
+## Top overlay
+
+`LayoutTopOverlay` portals its children into the nearest `LayoutContent` above the
+scrolling viewport. Interactive children need `pointer-events-auto`. Outside
+`LayoutContent` the children render in place.
+
+[SaveBar](/docs/action/save-bar) uses this slot automatically. While mounted,
+the viewport reserves scroll padding for focused controls and hides the covered
+page header on phones. Keep the form and the bar inside the same layout pane.

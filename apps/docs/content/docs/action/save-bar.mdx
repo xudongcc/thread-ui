@@ -1,0 +1,97 @@
+---
+title: SaveBar
+description: Show save and discard actions for unsaved changes in a native form.
+---
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add @thread-ui/save-bar
+```
+
+Update `@thread-ui/layout` as well if you already have a copy without `LayoutTopOverlay`.
+
+## Usage
+
+Give the form a unique ID and render one `SaveBar` for all the sections that save together.
+The submit button targets that ID, so keyboard submission and clicking Save use the same
+validation and submit handler.
+
+```tsx
+import { useId, useState } from "react";
+import { SaveBar } from "@/components/thread-ui/save-bar";
+
+export function Profile({
+  initialName,
+  saveName,
+}: {
+  initialName: string;
+  saveName: (name: string) => Promise<void>;
+}) {
+  const id = useId();
+  const [saved, setSaved] = useState(initialName);
+  const [draft, setDraft] = useState(initialName);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState(false);
+
+  return (
+    <>
+      <form
+        id={id}
+        onSubmit={async (event) => {
+          event.preventDefault();
+          if (pending || draft === saved) return;
+          setPending(true);
+          setError(false);
+          try {
+            await saveName(draft);
+            setSaved(draft);
+          } catch {
+            setError(true);
+          } finally {
+            setPending(false);
+          }
+        }}
+      >
+        <label>
+          Name
+          <input
+            required
+            disabled={pending}
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+          />
+        </label>
+        {error && <p role="alert">Could not save. Try again.</p>}
+      </form>
+      {draft !== saved && (
+        <SaveBar
+          form={id}
+          label="Unsaved changes"
+          discardLabel="Discard"
+          saveLabel="Save"
+          pending={pending}
+          onDiscard={() => {
+            setDraft(saved);
+            setError(false);
+          }}
+        />
+      )}
+    </>
+  );
+}
+```
+
+## Behavior
+
+Inside `LayoutContent` the bar stays centered above the scrolling pane. Below the
+`md` breakpoint it replaces the page header with two icon buttons. The header
+keeps its space and its controls leave the tab order. Outside `LayoutContent`
+the bar renders inline.
+
+Supply localized `label`, `discardLabel` and `saveLabel` strings. They name
+the region and both buttons even when text is hidden. Set `pending` during a
+write to disable both buttons and show a spinner. Use `destructive` for a
+destructive submit action.
+
+Keep validation, error recovery, navigation guards and the saved baseline in the application.

@@ -62,8 +62,8 @@ const filters: DataFilterField[] = [
     type: "date-picker",
     defaultOperator: "$between",
     operators: ["$eq", "$ne", "$gt", "$gte", "$lt", "$lte", "$between"],
-    min: new Date("2024-01-01"),
-    max: new Date("2026-12-31"),
+    min: "2024-01-01",
+    max: "2026-12-31",
   },
   {
     field: "archived",
@@ -88,7 +88,7 @@ const value: DataFilterValue = {
       $between: [18, 30],
     },
     createdAt: {
-      $between: ["2025-03-01T00:00:00.000Z", "2025-03-15T00:00:00.000Z"],
+      $between: ["2025-03-01", "2025-03-15"],
     },
     name: {
       $fulltext: "Acme",
@@ -101,6 +101,29 @@ const value: DataFilterValue = {
 
 <DataFilter filters={filters} value={value} onChange={(v) => console.log(v)} />;
 ```
+
+## Dates and times
+
+```tsx
+const filters: DataFilterField[] = [
+  { field: "dueDate", label: "Due date", type: "date-picker" },
+  {
+    field: "scheduledAt",
+    label: "Scheduled at",
+    type: "datetime-picker",
+    defaultOperator: "$between",
+    min: "2026-01-01T00:00:00Z",
+    max: "2026-12-31T23:59:59Z",
+  },
+];
+```
+
+- `date-picker` emits calendar dates such as `"2026-09-12"`. Use this for day-based filters. Compare these values as calendar dates in your business timezone.
+- `datetime-picker` displays local dates and 24-hour times in the browser timezone. Selecting a day starts at midnight. Use the time button to edit hours, minutes and seconds. Each change emits a UTC ISO string such as `"2026-09-12T07:30:00.000Z"`.
+- For `$between` select the first and last days. Select the same day twice for a single-day range. The time controls default to `00:00:00` and `23:59:59` and stay ordered. Only complete ranges enter `DataFilterValue.filter`.
+- Both accept inclusive `min` and `max` as strings or Date objects. For datetime limits, specify the time and offset. Bounds are rounded inward to whole seconds.
+
+**Upgrade note.** Earlier `date-picker` versions emitted ISO timestamps. Update callers that expect timestamps, or switch those fields to `datetime-picker`. Refresh the TimePicker dependency and both locale files when updating installed components.
 
 ## Saved views
 
@@ -258,7 +281,7 @@ Select filters can load options from an async function. The function receives th
 
 ### Custom Render Components
 
-Built-in editors support `input`, `number-input`, `date-picker`, `checkbox`, and `select`. Use `render` to replace an editor; it receives the selected `operator`, raw `field.value`, and `field.onChange`. Return the editor directly: the filter popover supplies its outer padding. Use `renderValue` to format the value in the filter trigger and tooltip; it can return text or non-interactive JSX.
+Built-in editors support `input`, `number-input`, `date-picker`, `datetime-picker`, `checkbox`, and `select`. Use `render` to replace an editor; it receives the selected `operator`, raw `field.value`, and `field.onChange`. Return the editor directly: the filter popover supplies its outer padding. Use `renderValue` to format the value in the filter trigger and tooltip; it can return text or non-interactive JSX.
 
 <Preview path="data-filter-custom" />
 
@@ -350,7 +373,7 @@ props. It does not expose the trigger, operator selector, or popover subcomponen
 
 ### DataFilterField
 
-A discriminated union selected by `type`: `input`, `number-input`, `date-picker`,
+A discriminated union selected by `type`: `input`, `number-input`, `date-picker`, `datetime-picker`,
 `checkbox`, or `select`. Pass these definitions to `DataFilter.filters` or spread
 one into `DataFilterItem`. Shared and type-specific configuration properties are
 listed below.
@@ -412,9 +435,9 @@ Shared configuration for an individual filter field.
 
 ### DataFilterOperator
 
-Built-in filters support `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$between`, `$fulltext`, `$in`, and `$nin`. Input filters support `$eq`, `$ne`, and `$fulltext`; number-input and date-picker filters support `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, and `$between`; checkbox filters support `$eq` and `$ne`; select filters support `$in` and `$nin`.
+Built-in filters support `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$between`, `$fulltext`, `$in`, and `$nin`. Input filters support `$eq`, `$ne`, and `$fulltext`; number-input, date-picker and datetime-picker filters support `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, and `$between`; checkbox filters support `$eq` and `$ne`; select filters support `$in` and `$nin`.
 
-The number-input and date-picker `$between` operators output a native range tuple inside `value.filter`, for example `{ age: { $between: [18, 30] } }` or `{ createdAt: { $between: ["2025-03-01T00:00:00.000Z", "2025-03-15T00:00:00.000Z"] } }`. A `$between` filter is included in `value.filter` only after both range endpoints are set.
+The number-input, date-picker and datetime-picker `$between` operators output a native range tuple inside `value.filter`, for example `{ age: { $between: [18, 30] } }` or `{ createdAt: { $between: ["2025-03-01", "2025-03-15"] } }`. A `$between` filter is included in `value.filter` only after both range endpoints are set.
 
 All built-in filter types also support `is empty` and `is not empty`. These options output `$eq: null` and `$ne: null` respectively, and the value editor content is hidden while either option is selected.
 
@@ -443,6 +466,13 @@ Configuration for a built-in date filter.
 <AutoTypeTable
   path="../../components/data-filter/types/data-filter-item-date-picker-props.ts"
   type={`Pick<DataFilterItemDatePickerProps, 'type' | 'min' | 'max' | 'placeholder'>`}
+/>
+
+### DataFilterItemDateTimePickerProps
+
+<AutoTypeTable
+  path="../../components/data-filter/types/data-filter-item-date-picker-props.ts"
+  type={`Pick<DataFilterItemDateTimePickerProps, 'type' | 'min' | 'max' | 'placeholder'>`}
 />
 
 ### DataFilterItemCheckboxProps

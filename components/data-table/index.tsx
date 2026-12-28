@@ -1,47 +1,17 @@
 "use client";
 
-import { twMerge } from "tailwind-variants";
-import { useRender } from "@base-ui/react/use-render";
-import {
-  columnPinningFeature,
-  columnSizingFeature,
-  columnVisibilityFeature,
-  rowSelectionFeature,
-  tableFeatures,
-  useTable,
-} from "@tanstack/react-table";
-import { ChevronDown, MoreHorizontal } from "lucide-react";
+import { useTable } from "@tanstack/react-table";
+import { ChevronDown } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { twMerge } from "tailwind-variants";
 import { DataTableFooter } from "./footer";
 import { DataListRow, useListLayout } from "./list";
-import { createColumnFormatter, getColumnAlign } from "./format";
-import type {
-  Column,
-  ColumnDef,
-  Row,
-  RowSelectionState,
-} from "@tanstack/react-table";
+import { features, publicRow, useTableColumns } from "./use-table-columns";
+import type { DataTableProps } from "./types";
 import type { CSSProperties, ReactNode } from "react";
-import type {
-  DataTableColumnProps,
-  DataTableProps,
-  DataTableRender,
-  DataTableRow,
-  DataTableRowActionProps,
-} from "./types";
-
-import { Empty } from "@/components/thread-ui/empty";
-import { Button } from "@/components/thread-ui/button";
-import { Checkbox } from "@/components/thread-ui/checkbox";
-import { ScrollArea, ScrollBar } from "@/components/thread-ui/scroll-area";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/thread-ui/dropdown-menu";
+import type { Column, RowSelectionState } from "@tanstack/react-table";
+import type { InternalColumn } from "./use-table-columns";
 import {
   Table,
   TableBody,
@@ -50,6 +20,17 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/thread-ui/table";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/thread-ui/dropdown-menu";
+import { ScrollArea, ScrollBar } from "@/components/thread-ui/scroll-area";
+import { Checkbox } from "@/components/thread-ui/checkbox";
+import { Button } from "@/components/thread-ui/button";
+import { Empty } from "@/components/thread-ui/empty";
 
 export type * from "./types";
 export { DataTablePagination } from "./footer";
@@ -71,77 +52,6 @@ function TableContent<TContext>({
   return typeof render === "function" ? render(context) : render;
 }
 
-// Keep table structure/pinning outside the replaceable content element.
-function RenderContent<TState extends Record<string, unknown>>({
-  render,
-  state,
-  children,
-}: {
-  render?: DataTableRender<TState>;
-  state: TState;
-  children?: ReactNode;
-}) {
-  return useRender({
-    defaultTagName: "span",
-    render:
-      typeof render === "function"
-        ? (props, { context }) => render(props, context)
-        : render,
-    state: { context: state },
-    // Row data and functions belong to the render context, never DOM attributes.
-    stateAttributesMapping: { context: () => null },
-    props: { children },
-  });
-}
-
-function RowActionItem<TData extends object>({
-  action,
-  row,
-}: {
-  action: DataTableRowActionProps<TData>;
-  row: DataTableRow<TData>;
-}) {
-  const { render } = action;
-  return (
-    <DropdownMenuItem
-      disabled={action.disabled}
-      render={
-        typeof render === "function"
-          ? (props, state) =>
-              render(props, {
-                row,
-                disabled: state.disabled,
-                highlighted: state.highlighted,
-              })
-          : render
-      }
-      onClick={action.onClick ? () => action.onClick?.(row) : undefined}
-    >
-      {action.icon}
-      {action.label}
-    </DropdownMenuItem>
-  );
-}
-
-const features = tableFeatures({
-  columnPinningFeature,
-  columnSizingFeature,
-  columnVisibilityFeature,
-  rowSelectionFeature,
-});
-
-type InternalColumn<TData extends object> = ColumnDef<typeof features, TData> &
-  Pick<
-    DataTableColumnProps<TData>,
-    "pinned" | "align" | "hidden" | "listSlot"
-  > & { listLabel?: ReactNode };
-
-function publicRow<TData extends object>(
-  row: Row<typeof features, TData>,
-): DataTableRow<TData> {
-  return { id: row.id, index: row.index, original: row.original };
-}
-
 function getColumnClassNames<TData extends object>(
   column: Column<typeof features, TData>,
 ): string {
@@ -156,13 +66,12 @@ function getColumnClassNames<TData extends object>(
   );
 }
 
-function getCommonPinningStyles<TData extends object>(
+function getColumnOffset<TData extends object>(
   column: Column<typeof features, TData>,
-): CSSProperties {
-  return {
-    "--column-width": `${column.getSize()}px`,
-    "--column-offset": `${column.getIsPinned() === "end" ? column.getAfter("end") : column.getStart("start")}px`,
-  } as CSSProperties;
+) {
+  return column.getIsPinned() === "end"
+    ? column.getAfter("end")
+    : column.getStart("start");
 }
 
 function defaultGetRowId<TData extends object>(
@@ -202,135 +111,13 @@ export function DataTable<TData extends object, TValue = unknown>({
   const { t } = useTranslation("thread-ui");
   const list = useListLayout(variant);
   const hasRowSelection = !!onRowSelectionChange;
-  const hasRowActions = !!rowActions;
-
-  const tableColumns = useMemo(() => {
-    return [
-      ...(hasRowSelection
-        ? [
-            {
-              id: "$select",
-              header: ({ table }) => (
-                <Checkbox
-                  aria-label={t("dataTable.selectAllRows")}
-                  checked={table.getIsAllPageRowsSelected()}
-                  onCheckedChange={(value) =>
-                    table.toggleAllPageRowsSelected(!!value)
-                  }
-                />
-              ),
-              cell: ({ row }) => (
-                <Checkbox
-                  aria-label={t("dataTable.selectRow")}
-                  checked={row.getIsSelected()}
-                  onCheckedChange={(value) => row.toggleSelected(!!value)}
-                  onClick={(event) => event.stopPropagation()}
-                />
-              ),
-              enableHiding: false,
-              size: 32,
-              pinned: "left",
-            } satisfies InternalColumn<TData>,
-          ]
-        : []),
-      ...columns.map((column, index): InternalColumn<TData> => {
-        const format = createColumnFormatter(column, locale, timeZone);
-        return {
-          id: column.id ?? column.field ?? `column_${index}`,
-          accessorKey:
-            column.field === null ? undefined : (column.field ?? column.id),
-          accessorFn: column.getValue,
-          size: column.size,
-          minSize: column.minSize,
-          maxSize: column.maxSize,
-          pinned: column.pinned,
-          hidden: column.hidden,
-          listSlot: column.listSlot,
-          listLabel:
-            typeof column.header === "function" ? (
-              <RenderContent render={column.header} state={{ column }} />
-            ) : (
-              column.header
-            ),
-          align: getColumnAlign(column),
-          header: () =>
-            typeof column.header === "function" ? (
-              <RenderContent render={column.header} state={{ column }} />
-            ) : (
-              column.header
-            ),
-          cell: (context) => {
-            // Read the current accessor once. TanStack's per-row value cache is
-            // keyed by column ID and can outlive changes to field/getValue.
-            const value = context.column.accessorFn?.(
-              context.row.original,
-              context.row.index,
-            ) as TValue;
-            return (
-              <RenderContent
-                render={column.render}
-                state={{
-                  column,
-                  row: publicRow(context.row),
-                  getValue: () => value,
-                }}
-              >
-                {format(value)}
-              </RenderContent>
-            );
-          },
-        };
-      }),
-      ...(hasRowActions
-        ? [
-            {
-              id: "$actions",
-              header: () => (
-                <span className="sr-only">{t("dataTable.openRowActions")}</span>
-              ),
-              cell: ({ row }) => (
-                <DropdownMenu>
-                  <DropdownMenuTrigger
-                    render={
-                      <Button
-                        aria-label={t("dataTable.openRowActions")}
-                        className="cursor-pointer"
-                        size="icon"
-                        variant="ghost"
-                        onClick={(event) => event.stopPropagation()}
-                      >
-                        <MoreHorizontal />
-                      </Button>
-                    }
-                  />
-                  <DropdownMenuContent align="end">
-                    {rowActions?.(publicRow(row)).map((action) => (
-                      <RowActionItem
-                        key={action.label}
-                        action={action}
-                        row={publicRow(row)}
-                      />
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              ),
-              size: 60,
-              pinned: "right",
-              align: "right",
-            } satisfies InternalColumn<TData>,
-          ]
-        : []),
-    ];
-  }, [
+  const tableColumns = useTableColumns({
     columns,
-    hasRowSelection,
-    hasRowActions,
-    rowActions,
-    t,
     locale,
     timeZone,
-  ]);
-
+    rowActions,
+    hasRowSelection,
+  });
   const currentRowIds = useMemo(
     () => new Set(data.map(getRowId)),
     [data, getRowId],
@@ -582,11 +369,16 @@ export function DataTable<TData extends object, TValue = unknown>({
                     {headerGroup.headers.map((header) => (
                       <TableHead
                         key={header.id}
-                        style={getCommonPinningStyles(header.column)}
                         className={twMerge(
                           "bg-card group-hover:bg-muted whitespace-normal",
                           getColumnClassNames<TData>(header.column),
                         )}
+                        style={
+                          {
+                            "--column-width": `${header.column.getSize()}px`,
+                            "--column-offset": `${getColumnOffset(header.column)}px`,
+                          } as CSSProperties
+                        }
                       >
                         {header.isPlaceholder ? null : (
                           <TableContent
@@ -624,11 +416,16 @@ export function DataTable<TData extends object, TValue = unknown>({
                       {row.getVisibleCells().map((cell) => (
                         <TableCell
                           key={cell.id}
-                          style={getCommonPinningStyles(cell.column)}
                           className={twMerge(
                             "bg-card group-hover:bg-muted whitespace-normal",
                             getColumnClassNames<TData>(cell.column),
                           )}
+                          style={
+                            {
+                              "--column-width": `${cell.column.getSize()}px`,
+                              "--column-offset": `${getColumnOffset(cell.column)}px`,
+                            } as CSSProperties
+                          }
                           onClick={
                             cell.column.id === "$actions"
                               ? (event) => event.stopPropagation()

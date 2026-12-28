@@ -29,6 +29,9 @@
     "removeGroup": "Remove group"
   },
   "dataFilter": {
+    "time": "Time",
+    "startTime": "Start time",
+    "endTime": "End time",
     "views": {
       "choose": "Choose view",
       "current": "View: {{name}}",

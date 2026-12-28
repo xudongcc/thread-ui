@@ -5,7 +5,7 @@ import type { DataFilterBetweenValue } from "../types";
 
 export const getDataFilterDate = (value: unknown): Date | undefined => {
   if (value instanceof Date) {
-    return value;
+    return Number.isNaN(value.getTime()) ? undefined : value;
   }
 
   if (typeof value !== "string") {
@@ -17,13 +17,18 @@ export const getDataFilterDate = (value: unknown): Date | undefined => {
   return date.isValid() ? date.toDate() : undefined;
 };
 
-export const formatDataFilterDateValue = (value: unknown): unknown => {
+export const formatDataFilterDateValue = (
+  value: unknown,
+  withTime = false,
+): unknown => {
   const date =
     value instanceof Date || typeof value === "string"
       ? dayjs(value)
       : undefined;
 
-  return date?.isValid() ? date.format("YYYY-MM-DD") : value;
+  return date?.isValid()
+    ? date.format(withTime ? "YYYY-MM-DD HH:mm:ss" : "YYYY-MM-DD")
+    : value;
 };
 
 export const getDataFilterDateRange = (
@@ -34,11 +39,17 @@ export const getDataFilterDateRange = (
   return [getDataFilterDate(from), getDataFilterDate(to)];
 };
 
+export const getDataFilterDateValue = (date?: Date): string | undefined =>
+  date ? dayjs(date).format("YYYY-MM-DD") : undefined;
+
 export const getDataFilterDateRangeValue = (dateRange?: {
   from?: Date;
   to?: Date;
 }): DataFilterBetweenValue<string> => {
-  return [dateRange?.from?.toISOString(), dateRange?.to?.toISOString()];
+  return [
+    getDataFilterDateValue(dateRange?.from),
+    getDataFilterDateValue(dateRange?.to),
+  ];
 };
 
 export const getDataFilterDateDisabled = ({

@@ -122,6 +122,55 @@ export const SavedViews: Story = {
   }),
 };
 
+export const DateTime: Story = {
+  args: {
+    value: {
+      query: "",
+      filter: {
+        scheduledAt: {
+          $between: [
+            new Date(2026, 8, 12, 9, 15).toISOString(),
+            new Date(2026, 8, 12, 12, 45).toISOString(),
+          ],
+        },
+      },
+    },
+  },
+  play: testOnly(async ({ canvas, canvasElement, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(
+      canvas.getByRole("button", { name: /Scheduled at .*09:15:00/ }),
+    );
+    await userEvent.click(
+      await body.findByRole("button", { name: "Start time 09:15:00" }),
+    );
+    const start = within(
+      await body.findByRole("dialog", { name: "Start time" }),
+    );
+    const hours = within(await start.findByRole("group", { name: "Hours" }));
+    await expect(hours.getByRole("button", { name: "13" })).toBeDisabled();
+    await userEvent.click(hours.getByRole("button", { name: "10" }));
+    await userEvent.click(body.getByRole("button", { name: "OK" }));
+    await userEvent.click(
+      await body.findByRole("button", { name: "End time 12:45:00" }),
+    );
+    const minutes = within(await body.findByRole("group", { name: "Minutes" }));
+    await userEvent.click(minutes.getByRole("button", { name: "35" }));
+    await userEvent.keyboard("{Escape}");
+    await expect(canvas.getByLabelText("Filter value")).toHaveTextContent(
+      new Date(2026, 8, 12, 10, 15).toISOString(),
+    );
+    await expect(canvas.getByLabelText("Filter value")).toHaveTextContent(
+      new Date(2026, 8, 12, 12, 35).toISOString(),
+    );
+    await waitFor(() =>
+      expect(body.queryByRole("dialog", { name: "End time" })).toBeNull(),
+    );
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(body.queryByRole("dialog")).toBeNull());
+  }),
+};
+
 export const Populated: Story = {
   args: {
     value: {
@@ -132,7 +181,7 @@ export const Populated: Story = {
         status: { $in: ["active"] },
         published: { $eq: true },
         createdAt: {
-          $between: ["2026-09-01T00:00:00.000Z", "2026-09-21T00:00:00.000Z"],
+          $between: ["2026-09-01", "2026-09-21"],
         },
       },
     },

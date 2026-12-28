@@ -17,7 +17,7 @@ export default function DataFilterExample() {
         $between: [18, 30],
       },
       createdAt: {
-        $between: ["2025-03-01T00:00:00.000Z", "2025-03-15T00:00:00.000Z"],
+        $between: ["2025-03-01", "2025-03-15"],
       },
       customer: {
         $fulltext: "Acme",
@@ -68,11 +68,17 @@ export default function DataFilterExample() {
       defaultOperator: "$between",
       field: "createdAt",
       label: "Created At",
-      max: new Date("2026-12-31"),
-      min: new Date("2024-01-01"),
+      max: "2026-12-31",
+      min: "2024-01-01",
       operators: ["$eq", "$ne", "$gt", "$gte", "$lt", "$lte", "$between"],
       placeholder: "Pick a date",
       type: "date-picker",
+    },
+    {
+      defaultOperator: "$eq",
+      field: "scheduledAt",
+      label: "Scheduled At",
+      type: "datetime-picker",
     },
     {
       defaultOperator: "$eq",

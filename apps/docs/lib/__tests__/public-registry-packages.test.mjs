@@ -18,6 +18,11 @@ const registryPackages = [
     repoDependencies: ["@repo/locales"],
   },
   {
+    name: "save-bar",
+    dependencies: ["tailwind-variants", "lucide-react"],
+    repoDependencies: ["@repo/button", "@repo/layout"],
+  },
+  {
     name: "form-layout",
     dependencies: ["tailwind-variants"],
     repoDependencies: [],
@@ -33,7 +38,13 @@ const registryPackages = [
   },
   {
     name: "data-table",
-    requiredFiles: ["index.tsx", "types.ts", "list.tsx", "footer.tsx"],
+    requiredFiles: [
+      "index.tsx",
+      "types.ts",
+      "list.tsx",
+      "footer.tsx",
+      "use-table-columns.tsx",
+    ],
     dependencies: ["react-i18next"],
     repoDependencies: ["@repo/app-provider", "@repo/empty"],
   },
@@ -61,6 +72,7 @@ const registryPackages = [
       "@repo/dialog",
       "@repo/select",
       "@repo/tabs",
+      "@repo/time-picker",
       "@repo/number-input",
       "@repo/radio-group",
     ],

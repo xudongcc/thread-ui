@@ -30,9 +30,10 @@ export const Default: StoryObj = {
     trigger.focus();
     await userEvent.keyboard("{ArrowDown}");
     const body = within(document.body);
-    await waitFor(() =>
-      expect(body.getByRole("menuitem", { name: "Rename" })).toHaveFocus(),
-    );
+    await waitFor(() => {
+      expect(body.getByRole("menu")).toBeVisible();
+      expect(body.getByRole("menuitem", { name: "Rename" })).toHaveFocus();
+    });
     await userEvent.keyboard("{ArrowDown}");
     const disabled = body.getByRole("menuitem", { name: "Duplicate" });
     await expect(disabled).toHaveFocus();

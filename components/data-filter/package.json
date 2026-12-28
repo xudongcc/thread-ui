@@ -21,6 +21,7 @@
     "@repo/separator": "workspace:*",
     "@repo/spinner": "workspace:*",
     "@repo/tabs": "workspace:*",
+    "@repo/time-picker": "workspace:*",
     "@repo/tooltip": "workspace:*",
     "dayjs": "^1.11.23",
     "lodash-es": "^4.18.1",
