@@ -1,4 +1,6 @@
-import { expect, userEvent } from "storybook/test";
+import { expect, userEvent, waitFor } from "storybook/test";
+import { SaveBarFormExample } from "./examples/save-bar-form";
+import formSource from "./examples/save-bar-form.tsx?raw";
 import { SaveBarExample } from "./examples/save-bar";
 import implementation from "./examples/save-bar.tsx?raw";
 import { withExampleSource } from "./utils/example-source";
@@ -60,5 +62,33 @@ export const Pending: Story = {
     await expect(save).toBeDisabled();
     await expect(save).toHaveAttribute("aria-busy", "true");
     await expect(canvas.getByRole("button", { name: "放弃" })).toBeDisabled();
+  }),
+};
+
+export const TanStackForm: Story = {
+  name: "TanStack Form",
+  render: () => <SaveBarFormExample />,
+  globals: { locale: "zh" },
+  parameters: { docs: { source: withExampleSource(formSource) } },
+  play: testOnly(async ({ canvas }) => {
+    const input = canvas.getByRole("textbox", { name: "Name" });
+    const bar = () => canvas.queryByRole("region", { name: "有未保存的更改" });
+    await expect(bar()).toBeNull();
+    await userEvent.type(input, "X");
+    await expect(bar()).toBeVisible();
+    await userEvent.keyboard("{Backspace}");
+    await expect(bar()).toBeNull();
+    await userEvent.type(input, " West");
+    const save = canvas.getByRole("button", { name: "保存" });
+    const discard = canvas.getByRole("button", { name: "放弃更改" });
+    await userEvent.click(save);
+    await expect(save).toBeDisabled();
+    await expect(discard).toBeDisabled();
+    await waitFor(() => expect(bar()).toBeNull(), { timeout: 3000 });
+    await expect(input).toHaveValue("Oak Studio West");
+    await userEvent.type(input, " draft");
+    await userEvent.click(canvas.getByRole("button", { name: "放弃更改" }));
+    await expect(input).toHaveValue("Oak Studio West");
+    await expect(bar()).toBeNull();
   }),
 };

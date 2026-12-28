@@ -11,7 +11,86 @@ pnpm dlx shadcn@latest add @thread-ui/save-bar
 
 Update `@thread-ui/layout` as well if you already have a copy without `LayoutTopOverlay`.
 
-## Usage
+## TanStack Form
+
+The registry installs `@tanstack/react-form` and the English and Chinese labels.
+Pass the form instance to `SaveBar` and use `id={form.formId}` on the native form.
+Clicking Save and pressing Enter both reach the same submit handler.
+
+```tsx
+import { useState } from "react";
+import { useForm, useSelector } from "@tanstack/react-form";
+import { SaveBar } from "@/components/thread-ui/save-bar";
+
+export function ProfileForm({
+  saveName,
+}: {
+  saveName: (name: string) => Promise<void>;
+}) {
+  const [saved, setSaved] = useState({ name: "Oak Studio" });
+  const form = useForm({
+    defaultValues: saved,
+    onSubmit: async ({ value, formApi }) => {
+      try {
+        await saveName(value.name);
+        setSaved(value);
+        formApi.reset(value);
+      } catch {
+        formApi.setErrorMap({
+          onSubmit: { form: "Could not save. Try again.", fields: {} },
+        });
+      }
+    },
+  });
+  const pending = useSelector(form.store, (state) => state.isSubmitting);
+  const error = useSelector(form.store, (state) => state.errorMap.onSubmit);
+
+  return (
+    <>
+      <form
+        id={form.formId}
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!pending) {
+            form.setErrorMap({ onSubmit: undefined });
+            void form.handleSubmit();
+          }
+        }}
+      >
+        <form.Field name="name">
+          {(field) => (
+            <label>
+              Name
+              <input
+                required
+                disabled={pending}
+                value={field.state.value}
+                onChange={(event) => field.handleChange(event.target.value)}
+              />
+            </label>
+          )}
+        </form.Field>
+        {error && <p role="alert">{String(error)}</p>}
+      </form>
+      <SaveBar form={form} />
+    </>
+  );
+}
+```
+
+The bar observes `!state.isDefaultValue` and `state.isSubmitting`. Restoring the
+initial value hides the bar. Discard calls `form.reset()`. After a successful
+write, update the source of `defaultValues` and call `formApi.reset(savedValues)`.
+This keeps the next render and Discard on the same saved value.
+Keep the draft on failure. If inputs stay editable during a write, preserve
+any subsequent edits when applying the response.
+
+Pass `dirty={hasChanges}` for a normalized update or an editor with hidden
+fields. For navigation guards, call `const state = useSaveBar(form, hasChanges)`
+in a wrapper. Use `state.dirty` and `state.pending` to guard navigation and
+render `<SaveBar {...state} />` to reuse that subscription.
+
+## Controlled form ID
 
 Give the form a unique ID and render one `SaveBar` for all the sections that save together.
 The submit button targets that ID, so keyboard submission and clicking Save use the same
@@ -89,9 +168,11 @@ Inside `LayoutContent` the bar stays centered above the scrolling pane. Below th
 keeps its space and its controls leave the tab order. Outside `LayoutContent`
 the bar renders inline.
 
-Supply localized `label`, `discardLabel` and `saveLabel` strings. They name
-the region and both buttons even when text is hidden. Set `pending` during a
-write to disable both buttons and show a spinner. Use `destructive` for a
+Override `label`, `discardLabel` and `saveLabel` to customize the localized status
+and button names, including when the text is hidden. With a string form ID,
+supply `pending` and `onDiscard`. The bar stays visible while mounted unless
+you pass `dirty={false}`. With a TanStack Form instance, the bar manages both
+props. During a write, both buttons are disabled and Save shows a spinner. Use `destructive` for a
 destructive submit action.
 
 Keep validation, error recovery, navigation guards and the saved baseline in the application.

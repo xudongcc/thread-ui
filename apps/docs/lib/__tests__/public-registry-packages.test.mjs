@@ -19,8 +19,13 @@ const registryPackages = [
   },
   {
     name: "save-bar",
-    dependencies: ["tailwind-variants", "lucide-react"],
-    repoDependencies: ["@repo/button", "@repo/layout"],
+    dependencies: [
+      "@tanstack/react-form",
+      "react-i18next",
+      "tailwind-variants",
+      "lucide-react",
+    ],
+    repoDependencies: ["@repo/button", "@repo/layout", "@repo/locales"],
   },
   {
     name: "form-layout",

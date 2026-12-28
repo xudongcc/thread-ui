@@ -363,15 +363,17 @@ test("SaveBar renders inline without LayoutContent", async () => {
   render(false);
   flushSync(() =>
     root!.render(
-      <SaveBar
-        destructive
-        discardLabel="Discard"
-        form="profile"
-        label="Unsaved changes"
-        pending={false}
-        saveLabel="Delete"
-        onDiscard={() => {}}
-      />,
+      <I18nextProvider i18n={i18n}>
+        <SaveBar
+          destructive
+          discardLabel="Discard"
+          form="profile"
+          label="Unsaved changes"
+          pending={false}
+          saveLabel="Delete"
+          onDiscard={() => {}}
+        />
+      </I18nextProvider>,
     ),
   );
   expect(container.firstElementChild?.getAttribute("data-slot")).toBe(

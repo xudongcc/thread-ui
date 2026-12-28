@@ -75,6 +75,7 @@
     "@repo/toast": "workspace:*",
     "@repo/tooltip": "workspace:*",
     "@repo/use-data-view": "workspace:*",
+    "@tanstack/react-form": "^1.33.5",
     "i18next": "^26.4.2",
     "lucide-react": "^1.48.0",
     "react": "^19.3.0",

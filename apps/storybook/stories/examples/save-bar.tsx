@@ -1,12 +1,12 @@
 import { useId, useState } from "react";
-import type { SaveBarProps } from "@/components/thread-ui/save-bar";
+import type { ControlledSaveBarProps } from "@/components/thread-ui/save-bar";
 import { Card, CardContent } from "@/components/thread-ui/card";
 import { Input } from "@/components/thread-ui/input";
 import { Layout, LayoutContent } from "@/components/thread-ui/layout";
 import { Page } from "@/components/thread-ui/page";
 import { SaveBar } from "@/components/thread-ui/save-bar";
 
-type ExampleProps = Omit<SaveBarProps, "form" | "onDiscard">;
+type ExampleProps = Omit<ControlledSaveBarProps, "form" | "onDiscard">;
 
 export function SaveBarExample(props: ExampleProps) {
   const form = useId();

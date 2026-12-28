@@ -333,5 +333,10 @@
     "removeItem": "移除 {{item}}",
     "removeSelection": "移除所选项",
     "clearSelection": "清除选择"
+  },
+  "saveBar": {
+    "unsaved": "有未保存的更改",
+    "discard": "放弃更改",
+    "save": "保存"
   }
 }

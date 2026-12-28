@@ -32,11 +32,12 @@ test("Button installs with Base UI and Tailwind Variants without shadcn componen
   }
 });
 
-test("SaveBar installs its portal and buttons without application form logic", async () => {
+test("SaveBar installs TanStack Form and localized actions without a router", async () => {
   const bar = await getItem("save-bar");
   assert.deepEqual(bar.registryDependencies, [
     "https://thread-ui.vercel.app/r/button.json",
     "https://thread-ui.vercel.app/r/layout.json",
+    "https://thread-ui.vercel.app/r/locales.json",
   ]);
   assert.deepEqual(
     bar.files.map((file) => file.target),
@@ -48,9 +49,12 @@ test("SaveBar installs its portal and buttons without application form logic", a
       file.content.includes("export function LayoutTopOverlay"),
     ),
   );
+  for (const name of ["@tanstack/react-form", "react-i18next"]) {
+    assert.ok(bar.dependencies.some((dep) => dep.startsWith(name + "@")));
+  }
   assert.doesNotMatch(
     bar.files[0].content,
-    /useUnsavedChanges|@tanstack\/(react-form|react-router)/,
+    /useUnsavedChanges|@tanstack\/react-router/,
   );
 });
 

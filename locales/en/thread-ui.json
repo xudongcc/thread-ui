@@ -320,5 +320,10 @@
     "removeItem": "Remove {{item}}",
     "removeSelection": "Remove selection",
     "clearSelection": "Clear selection"
+  },
+  "saveBar": {
+    "unsaved": "Unsaved changes",
+    "discard": "Discard",
+    "save": "Save"
   }
 }
