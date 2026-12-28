@@ -208,10 +208,7 @@ const numberInputFilter: DataFilterItemNumberInputProps = {
   operators: ["$eq", "$gte", "$lte", betweenNumberInputOperator],
   render: ({ field: { value, onChange } }) => {
     const nextValue:
-      | DataFilterNumberInputBetweenValue
-      | number
-      | null
-      | undefined = value;
+      DataFilterNumberInputBetweenValue | number | null | undefined = value;
 
     return (
       <button
@@ -236,11 +233,8 @@ const datePickerFilter: DataFilterItemDatePickerProps = {
   operators: ["$eq", "$lt", "$lte", betweenDatePickerOperator],
   render: ({ field: { value, onChange } }) => {
     const nextValue:
-      | DataFilterDatePickerBetweenValue
-      | Date
-      | string
-      | null
-      | undefined = value;
+      DataFilterDatePickerBetweenValue | Date | string | null | undefined =
+      value;
 
     return (
       <button
@@ -356,10 +350,7 @@ const DataFilterDefaultDatePickerFieldApi = () => (
     value={datePickerBetweenTuple}
     onChange={(value) => {
       const nextValue:
-        | DataFilterDatePickerBetweenValue
-        | Date
-        | string
-        | undefined = value;
+        DataFilterDatePickerBetweenValue | Date | string | undefined = value;
       void nextValue;
     }}
   />

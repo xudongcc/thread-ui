@@ -9,9 +9,7 @@ import type {
 import { NumberInput } from "@/components/thread-ui/number-input";
 
 type DataFilterDefaultNumberInputFieldValue =
-  | DataFilterNumberInputBetweenValue
-  | number
-  | undefined;
+  DataFilterNumberInputBetweenValue | number | undefined;
 
 interface DataFilterDefaultNumberInputFieldProps {
   item: DataFilterItemNumberInputProps;

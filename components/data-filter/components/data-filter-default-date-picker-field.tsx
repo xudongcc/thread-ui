@@ -14,10 +14,7 @@ import type {
 import { Calendar } from "@/components/thread-ui/calendar";
 
 type DataFilterDefaultDatePickerFieldValue =
-  | DataFilterDatePickerBetweenValue
-  | Date
-  | string
-  | undefined;
+  DataFilterDatePickerBetweenValue | Date | string | undefined;
 
 interface DataFilterDefaultDatePickerFieldProps {
   item: DataFilterItemDatePickerProps;

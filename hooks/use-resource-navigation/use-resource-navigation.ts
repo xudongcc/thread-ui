@@ -38,9 +38,7 @@ type ResourceSearchUpdater<Schema extends z.ZodType> = (
 ) => z.input<Schema> | undefined;
 
 type ResourceSearchUpdate<Schema extends z.ZodType> =
-  | z.input<Schema>
-  | undefined
-  | ResourceSearchUpdater<Schema>;
+  z.input<Schema> | undefined | ResourceSearchUpdater<Schema>;
 
 interface Entry {
   value: string | null;

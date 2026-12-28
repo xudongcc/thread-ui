@@ -1,12 +1,7 @@
 import PQueue from "p-queue";
 
 export type FileUploadStatus =
-  | "idle"
-  | "queued"
-  | "uploading"
-  | "done"
-  | "error"
-  | "canceled";
+  "idle" | "queued" | "uploading" | "done" | "error" | "canceled";
 
 export interface FileUploadEntry<TResult = unknown> {
   id: string;
