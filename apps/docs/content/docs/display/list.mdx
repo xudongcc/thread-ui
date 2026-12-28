@@ -8,14 +8,14 @@ description: Group short settings, navigation links and inline choices.
 ## Installation
 
 ```bash
-pnpm dlx shadcn@latest add @thread-ui/list
+pnpm dlx shadcn@latest add @thread-ui/list @thread-ui/card
 ```
 
 List uses Tailwind Variants for row styles and Base UI for the full-row trigger.
-The registry installs [Card](/docs/layout/card) and [Select](/docs/form/select) for the container and choice controls.
-Review local changes to existing registry items before updating.
-By default, `List` renders its own Card. Remove any wrapper used only to add a card. Use `<List variant="plain" ... />` inside an existing container.
-For settings, a single form can wrap a Card of text inputs and a separate List of preferences. Share one save action between them.
+The list installs [Select](/docs/form/select) for inline choices. [Card](/docs/layout/card) is optional.
+For a standalone settings group, wrap the list in `<Card flush>` so each row highlights all the way to the edge.
+Inside an existing layout, render the list directly. Remove the old `variant` prop when upgrading.
+A single form can save text inputs and preferences in separate cards.
 
 ## Data and composition
 
@@ -23,15 +23,18 @@ Pass `items` with stable IDs for data-driven rows. For custom rows, pass childre
 Give the list an accessible name with `aria-label` or `aria-labelledby`.
 
 ```tsx
+import { Card } from "@/components/thread-ui/card";
 import { List } from "@/components/thread-ui/list";
 
-<List
-  aria-label="Workspace"
-  items={[
-    { id: "owner", title: "Owner", description: "Alex" },
-    { id: "plan", title: "Plan", description: "Team" },
-  ]}
-/>;
+<Card flush>
+  <List
+    aria-label="Workspace"
+    items={[
+      { id: "owner", title: "Owner", description: "Alex" },
+      { id: "plan", title: "Plan", description: "Team" },
+    ]}
+  />
+</Card>;
 ```
 
 - For navigation, render a `ListItem` as a link with `render={<a href="/profile" />}`. Place `ListItemValue` in `actions` for a summary and directional chevron.

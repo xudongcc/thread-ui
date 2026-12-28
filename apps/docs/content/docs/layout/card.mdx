@@ -17,6 +17,8 @@ remove the previous Card file once nothing imports it.
 
 ## Composition
 
+Use `<Card flush>` when the children provide their own spacing, such as a [List](/docs/display/list) with full-width row highlights. It removes the outer vertical padding and the gap between children. `CardContent` still provides horizontal padding when included.
+
 ```tsx
 import {
   Card,

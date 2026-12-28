@@ -28,34 +28,36 @@ const languages = [
 function Preferences() {
   const [language, setLanguage] = useState("en");
   return (
-    <List aria-label="Preferences" className="w-80 max-w-full">
-      <ListItem
-        actions={<ListItemValue>Alex</ListItemValue>}
-        icon={<UserRound />}
-        render={<a href="#profile" />}
-      >
-        Profile
-      </ListItem>
-      <ListSelect
-        description="Choose a display language."
-        icon={<Languages />}
-        items={languages}
-        label="Language"
-        value={language}
-        onValueChange={(next) => {
-          if (next !== null) setLanguage(next);
-        }}
-      />
-      <ListSelect
-        disabled
-        items={languages}
-        label="Default language"
-        value="en"
-      />
-      <ListItem actions={<Switch aria-label="Notifications" />}>
-        Notifications
-      </ListItem>
-    </List>
+    <Card flush className="w-80 max-w-full">
+      <List aria-label="Preferences">
+        <ListItem
+          actions={<ListItemValue>Alex</ListItemValue>}
+          icon={<UserRound />}
+          render={<a href="#profile" />}
+        >
+          Profile
+        </ListItem>
+        <ListSelect
+          description="Choose a display language."
+          icon={<Languages />}
+          items={languages}
+          label="Language"
+          value={language}
+          onValueChange={(next) => {
+            if (next !== null) setLanguage(next);
+          }}
+        />
+        <ListSelect
+          disabled
+          items={languages}
+          label="Default language"
+          value="en"
+        />
+        <ListItem actions={<Switch aria-label="Notifications" />}>
+          Notifications
+        </ListItem>
+      </List>
+    </Card>
   );
 }
 
@@ -63,6 +65,12 @@ export const Settings: Story = {
   render: () => <Preferences />,
   play: testOnly(async ({ canvas, canvasElement, userEvent }) => {
     const body = within(canvasElement.ownerDocument.body);
+    const list = canvas.getByRole("list", { name: "Preferences" });
+    const card = list.parentElement!;
+    await expect(card).toHaveAttribute("data-slot", "card");
+    await expect(list.getBoundingClientRect().height).toBe(
+      card.getBoundingClientRect().height,
+    );
     await expect(canvas.getAllByRole("listitem")).toHaveLength(4);
     await expect(canvas.getByRole("link", { name: /Profile/ })).toHaveAttribute(
       "href",
@@ -114,7 +122,8 @@ export const DataRows: Story = {
     const hint = canvas.getByText(/Manage access/);
     await expect(title.scrollWidth).toBeGreaterThan(title.clientWidth);
     await expect(hint.scrollWidth).toBeGreaterThan(hint.clientWidth);
-    await expect(list).toHaveAttribute("data-slot", "card");
+    await expect(list).toHaveAttribute("data-slot", "list");
+    await expect(list.closest('[data-slot="card"]')).toBeNull();
     await expect(list.scrollWidth).toBeLessThanOrEqual(list.clientWidth);
   }),
 };
@@ -161,7 +170,7 @@ export const Plain: Story = {
   render: () => (
     <Card className="w-80 max-w-full">
       <CardContent>
-        <List aria-label="Alerts" variant="plain">
+        <List aria-label="Alerts" className="[--list-inset:0px]">
           <ListItem actions={<Switch aria-label="Mentions" />}>
             Mentions
           </ListItem>

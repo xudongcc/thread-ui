@@ -84,7 +84,7 @@ test("Card installs independently of shadcn Card and Page Layout", async () => {
 
 test("List and Select install a complete Thread UI dependency tree without shadcn components", async () => {
   const graph = {
-    list: ["card", "select"],
+    list: ["select"],
     select: ["common", "field"],
     field: ["label", "separator"],
     label: [],

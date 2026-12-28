@@ -5,7 +5,6 @@
   "private": true,
   "dependencies": {
     "@base-ui/react": "^1.8.0",
-    "@repo/card": "workspace:*",
     "@repo/select": "workspace:*",
     "lucide-react": "^1.48.0",
     "react": "^19.3.0",

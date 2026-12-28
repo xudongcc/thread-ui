@@ -213,6 +213,7 @@
       "expected_output": "Compose short settings with List and isolate destructive operations.",
       "files": [],
       "expectations": [
+        "Wraps a standalone List in an explicit Card with flush and omits the old variant prop.",
         "Uses ListItemValue for navigation and ListSelect for the inline choice.",
         "Keeps the labeled switch outside interactive rows.",
         "Places deletion in a separate Card with an unclamped description and a footer action."
