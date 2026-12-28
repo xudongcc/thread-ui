@@ -10,14 +10,10 @@ import {
   tableFeatures,
   useTable,
 } from "@tanstack/react-table";
-import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  MoreHorizontal,
-} from "lucide-react";
+import { ChevronDown, MoreHorizontal } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { DataTableFooter } from "./footer";
 import { DataListRow, useListLayout } from "./list";
 import { createColumnFormatter, getColumnAlign } from "./format";
 import type {
@@ -37,7 +33,6 @@ import type {
 
 import { Empty } from "@/components/thread-ui/empty";
 import { Button } from "@/components/thread-ui/button";
-import { ButtonGroup } from "@/components/thread-ui/button-group";
 import { Checkbox } from "@/components/thread-ui/checkbox";
 import { ScrollArea, ScrollBar } from "@/components/thread-ui/scroll-area";
 import {
@@ -57,6 +52,7 @@ import {
 } from "@/components/thread-ui/table";
 
 export type * from "./types";
+export { DataTablePagination } from "./footer";
 export { createDataTableColumnHelper } from "./column-helper";
 export type {
   DataTableColumnHelper,
@@ -190,6 +186,7 @@ export function DataTable<TData extends object, TValue = unknown>({
   data,
   locale,
   timeZone,
+  summary,
   pagination,
   variant = "auto",
   bulkActions,
@@ -666,30 +663,7 @@ export function DataTable<TData extends object, TValue = unknown>({
         )}
       </div>
 
-      {pagination && (
-        <div className="flex items-center justify-center">
-          <ButtonGroup>
-            <Button
-              aria-label={t("dataTable.previousPage")}
-              disabled={!pagination.hasPreviousPage}
-              size="icon"
-              variant="outline"
-              onClick={pagination.onPreviousPage}
-            >
-              <ChevronLeft />
-            </Button>
-            <Button
-              aria-label={t("dataTable.nextPage")}
-              disabled={!pagination.hasNextPage}
-              size="icon"
-              variant="outline"
-              onClick={pagination.onNextPage}
-            >
-              <ChevronRight />
-            </Button>
-          </ButtonGroup>
-        </div>
-      )}
+      <DataTableFooter pagination={pagination} summary={summary} />
     </div>
   );
 }

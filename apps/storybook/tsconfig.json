@@ -14,6 +14,7 @@
     "types": ["vite/client"],
     "paths": {
       "@/components/thread-ui/*": ["../../components/*"],
+      "@/hooks/use-data-view": ["../../hooks/use-data-view/use-data-view"],
       "@/hooks/use-mobile": ["../../hooks/use-mobile/use-mobile"]
     }
   },

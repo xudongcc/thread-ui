@@ -10,6 +10,6 @@ export {
   useDataFilterContext,
 } from "./data-filter-context";
 export { DataFilterSearch } from "./data-filter-search";
-export { DataFilterSort } from "./data-filter-sort";
+export { DataFilterDisplay } from "./data-filter-display";
 export { DataFilterTagItem } from "./data-filter-tag-item";
 export { DataFilterTagList } from "./data-filter-tag-list";

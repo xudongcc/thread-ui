@@ -210,11 +210,12 @@ export const DataFilterProvider: FC<DataFilterProviderProps> = ({
     (nextFilterValues: Record<string, unknown>): DataFilterValue => {
       return {
         filter: serializeDataFilterValueFilter(nextFilterValues),
+        ...(value.columns && { columns: value.columns }),
         ...(value.orderBy ? { orderBy: value.orderBy } : {}),
         query: value.query,
       };
     },
-    [value.orderBy, value.query],
+    [value.columns, value.orderBy, value.query],
   );
 
   const setQuery = useCallback(

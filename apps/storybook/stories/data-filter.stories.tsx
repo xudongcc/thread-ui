@@ -1,5 +1,7 @@
 import { expect, waitFor, within } from "storybook/test";
 import { testOnly } from "./utils/test-only";
+import { SavedViewsExample } from "./examples/data-filter-views";
+import viewsSource from "./examples/data-filter-views.tsx?raw";
 import { FilterExample } from "./examples/data-filter-shared";
 import { filters } from "./examples/data-filter";
 import { noFilters } from "./examples/data-filter-search";
@@ -56,6 +58,70 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   name: "Props API",
 };
+export const SavedViews: Story = {
+  parameters: { docs: { source: withExampleSource(viewsSource) } },
+  render: () => <SavedViewsExample />,
+  play: testOnly(async ({ canvas, canvasElement, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    const picker = canvas.getByRole("button", { name: "View: All" });
+    await userEvent.click(picker);
+    await body.findByRole("menuitemradio", { name: /Launch/ });
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(picker).toHaveFocus());
+    await userEvent.keyboard("{Enter}");
+    await userEvent.click(
+      await body.findByRole("menuitemradio", { name: /Launch/ }),
+    );
+    const search = canvas.getByPlaceholderText("Search projects...");
+    await expect(search).toHaveValue("Launch");
+    await userEvent.type(search, " plan{Enter}");
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    );
+    await userEvent.click(await body.findByRole("tab", { name: "Columns" }));
+    const move = await body.findByRole("button", { name: "Move Status" });
+    move.focus();
+    await userEvent.keyboard("{ArrowUp}");
+    await expect(body.getAllByRole("checkbox")[0]).toHaveAccessibleName(
+      "Status",
+    );
+    await userEvent.click(body.getByRole("checkbox", { name: "Owner" }));
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(canvas.queryByText("Alex")).not.toBeInTheDocument(),
+    );
+    await userEvent.click(await canvas.findByRole("button", { name: "Save" }));
+    await userEvent.click(
+      await body.findByRole("menuitem", { name: "Save as new view" }),
+    );
+    const dialog = within(await body.findByRole("dialog"));
+    await userEvent.type(
+      dialog.getByRole("textbox", { name: "View name" }),
+      "Planning",
+    );
+    await userEvent.click(dialog.getByRole("button", { name: "Save" }));
+    await expect(
+      await canvas.findByRole("button", { name: "View: Planning" }),
+    ).toBeVisible();
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    );
+    await userEvent.click(await body.findByRole("tab", { name: "Columns" }));
+    await userEvent.click(await body.findByRole("checkbox", { name: "Owner" }));
+    await userEvent.keyboard("{Escape}");
+    await canvas.findByText("Alex");
+    await userEvent.clear(canvas.getByPlaceholderText("Search projects..."));
+    await userEvent.keyboard("{Enter}");
+    await userEvent.click(canvas.getByRole("button", { name: "Reset view" }));
+    await waitFor(() =>
+      expect(canvas.queryByText("Alex")).not.toBeInTheDocument(),
+    );
+    await expect(canvas.getByPlaceholderText("Search projects...")).toHaveValue(
+      "Launch plan",
+    );
+  }),
+};
+
 export const Populated: Story = {
   args: {
     value: {

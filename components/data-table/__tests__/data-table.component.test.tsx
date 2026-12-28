@@ -763,6 +763,12 @@ describe("DataTable", () => {
     );
   });
 
+  it("shows a zero summary even without pagination", () => {
+    renderWithProvider(<DataTable columns={columns} data={[]} summary={0} />);
+    expect(screen.getByText("0").closest("footer")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "下一页" })).toBeNull();
+  });
+
   it("uses AppProvider translations for the built-in empty state", () => {
     renderWithProvider(<DataTable columns={columns} data={[]} />);
 
@@ -1013,7 +1019,7 @@ it("maps visible columns to list slots and keeps custom cells, selection and act
       columns={[
         {
           field: "name",
-          listSlot: "primary",
+          listSlot: "title",
           header: "Name",
           render: (props, { row }) => (
             <strong {...props}>{row.original.name}</strong>

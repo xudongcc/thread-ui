@@ -25,11 +25,10 @@ test("auto follows the viewport, preserving selection and pagination through a r
   await i18n.init({ lng: "en", resources: { en: { "thread-ui": en } } });
   const next = vi.fn();
   const columns = userColumnHelper.columns([
-    userColumnHelper.column("id", { listSlot: "kicker", header: "ID" }),
-    userColumnHelper.column("name", { listSlot: "primary", header: "Name" }),
-    userColumnHelper.column("role", { listSlot: "inline", header: "Role" }),
+    userColumnHelper.column("id", { listSlot: "field", header: "ID" }),
+    userColumnHelper.column("name", { listSlot: "title", header: "Name" }),
+    userColumnHelper.column("role", { header: "Role" }),
     userColumnHelper.column("email", {
-      listSlot: "secondary",
       header: "Contact",
     }),
   ]);
@@ -39,6 +38,7 @@ test("auto follows the viewport, preserving selection and pagination through a r
         <DataTable
           columns={columns}
           data={data}
+          summary={data.length + " users"}
           pagination={{
             hasNextPage: true,
             hasPreviousPage: false,
@@ -58,14 +58,25 @@ test("auto follows the viewport, preserving selection and pagination through a r
   await page.viewport(767, 850);
   await expect.element(page.getByRole("listitem").first()).toBeVisible();
   expect(host.querySelector("table")).toBeNull();
-  expect(host.querySelector('[data-list-slot="primary"]')?.textContent).toBe(
+  expect(host.querySelector('[data-list-slot="title"]')?.textContent).toBe(
     "Alice Johnson",
   );
-  const pos = (slot: string) =>
-    host.querySelector(`[data-list-slot="${slot}"]`)!.getBoundingClientRect();
-  expect(pos("kicker").bottom).toBeLessThan(pos("primary").top);
-  expect(pos("inline").top).toBeCloseTo(pos("primary").top, 0);
-  expect(pos("secondary").top).toBeGreaterThan(pos("inline").top);
+  const title = host
+    .querySelector('[data-list-slot="title"]')!
+    .getBoundingClientRect();
+  const fields = host.querySelectorAll(
+    'li:first-child [data-list-slot="field"]',
+  );
+  expect(fields).toHaveLength(3);
+  let bottom = title.bottom;
+  for (const field of fields) {
+    const box = field.getBoundingClientRect();
+    expect(box.top).toBeGreaterThanOrEqual(bottom);
+    bottom = box.bottom;
+  }
+  expect(
+    host.querySelector('[data-slot="data-table-summary"]')?.textContent,
+  ).toBe("4 users");
   expect(host.scrollWidth).toBe(host.clientWidth);
   await expect
     .element(

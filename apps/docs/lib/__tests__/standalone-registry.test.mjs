@@ -48,7 +48,7 @@ test("Card installs independently of shadcn Card and Page Layout", async () => {
 
 test("List and Select install a complete Thread UI dependency tree without shadcn components", async () => {
   const graph = {
-    list: ["select"],
+    list: ["card", "select"],
     select: ["common", "field"],
     field: ["label", "separator"],
     label: [],
@@ -176,4 +176,63 @@ test("only the conversation scroller installs the unstyled React primitive", asy
         : [],
     );
   }
+});
+
+test("DataFilter includes saved view controls, public types and dialogs", async () => {
+  const item = await getItem("data-filter");
+  assert.ok(
+    item.registryDependencies.includes(
+      "https://thread-ui.vercel.app/r/dialog.json",
+    ),
+  );
+  for (const path of [
+    "types/data-filter-views.ts",
+    "use-data-filter-views.ts",
+    "components/data-filter-display.tsx",
+    "components/data-filter-columns.tsx",
+    "components/data-filter-view-search.tsx",
+    "components/data-filter-view-picker.tsx",
+    "components/data-filter-view-bar.tsx",
+    "components/data-filter-view-dialog.tsx",
+  ]) {
+    assert.ok(
+      item.files.some(
+        (file) => file.target === "components/thread-ui/data-filter/" + path,
+      ),
+      path,
+    );
+  }
+});
+
+test("useDataView installs the filter, table, and its helper files under the hooks alias", async () => {
+  const item = await getItem("use-data-view");
+  assert.equal(item.type, "registry:hook");
+  assert.deepEqual(item.registryDependencies, [
+    "https://thread-ui.vercel.app/r/data-filter.json",
+    "https://thread-ui.vercel.app/r/data-table.json",
+  ]);
+  assert.deepEqual(item.files.map((file) => file.target).sort(), [
+    "@hooks/data-view-columns.ts",
+    "@hooks/use-data-request.ts",
+    "@hooks/use-data-view.ts",
+    "@hooks/use-stable-search-value.ts",
+  ]);
+  assert.ok(item.files.every((file) => file.type === "registry:hook"));
+  // shadcn redirects a bare data-filter path to the component file, which
+  // does not export the filter value and column types from the public index.
+  for (const file of item.files) {
+    assert.doesNotMatch(
+      file.content,
+      /from "@\/components\/thread-ui\/data-filter"/,
+    );
+  }
+  assert.ok(
+    item.devDependencies.some((dep) => dep.startsWith("@types/lodash-es@")),
+  );
+  assert.ok(
+    item.files.every(
+      (file) =>
+        !/@repo\/|@\/gql|@\/app|@tanstack\/react-router/.test(file.content),
+    ),
+  );
 });

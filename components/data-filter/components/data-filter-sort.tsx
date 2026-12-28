@@ -1,43 +1,40 @@
-import { twMerge } from "tailwind-variants";
-import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-
+import { tv } from "tailwind-variants";
 import {
   getDataFilterSortFieldChoices,
   getDataFilterSortOptionByKey,
 } from "../utils";
-import type {
-  DataFilterSortDirection,
-  DataFilterSortOptions,
-  DataFilterSortValue,
-} from "../types";
-import type { FC } from "react";
-import { RadioGroup } from "@/components/thread-ui/radio-group";
-import { Button } from "@/components/thread-ui/button";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/thread-ui/popover";
+import { useDataFilterContext } from "./data-filter-context";
+import type { DataFilterSortOptions, DataFilterSortValue } from "../types";
 import { Separator } from "@/components/thread-ui/separator";
+import { RadioGroup } from "@/components/thread-ui/radio-group";
+
+const sortStyles = tv({
+  slots: {
+    fields: "p-3 pb-2",
+    directions: "p-1",
+    direction:
+      "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm transition-colors disabled:pointer-events-none disabled:opacity-50 aria-pressed:bg-accent aria-pressed:text-accent-foreground aria-[pressed=false]:text-muted-foreground aria-[pressed=false]:hover:bg-accent/50",
+    icon: "size-3.5",
+  },
+})();
 
 export interface DataFilterSortProps {
   options: Array<DataFilterSortOptions>;
 }
 
-interface DataFilterSortViewProps extends DataFilterSortProps {
-  selected?: DataFilterSortValue;
-  onChange?: (selected: DataFilterSortValue) => void;
-}
-
-export const DataFilterSort: FC<DataFilterSortViewProps> = ({
-  options,
-  selected,
-  onChange,
-}) => {
+export function DataFilterSort({ options }: DataFilterSortProps) {
+  const { value, setOrderBy } = useDataFilterContext();
   const { t } = useTranslation("thread-ui");
-  const [open, setOpen] = useState(false);
+  // A route change can still be pending when the user picks a direction.
+  const [draft, setDraft] = useState<DataFilterSortValue>();
+  const selected = draft ?? value.orderBy;
+  function choose({ field, direction }: DataFilterSortValue) {
+    setDraft({ field, direction });
+    setOrderBy({ field, direction });
+  }
 
   const selectedKey = selected?.field ?? "";
   const selectedDirection = selected?.direction ?? "DESC";
@@ -62,86 +59,51 @@ export const DataFilterSort: FC<DataFilterSortViewProps> = ({
       return;
     }
 
-    onChange?.({
-      field: option.field,
-      direction: option.direction,
-    });
-  };
-
-  const handleDirectionChange = (direction: DataFilterSortDirection) => {
-    const match = options.find(
-      (o) => o.field === selectedKey && o.direction === direction,
-    );
-    if (match) {
-      onChange?.({ field: selectedKey, direction });
-    }
+    choose(option);
   };
 
   return (
-    <div className="flex" data-slot="data-filter-sort">
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger
-          render={
-            <Button
-              aria-label={t("dataFilter.sort", "Sort")}
-              className="shrink-0"
-              size="icon"
-              variant="outline"
-            >
-              <ArrowUpDown className="size-4" />
-            </Button>
-          }
+    <div>
+      <div className={sortStyles.fields()}>
+        <RadioGroup
+          aria-label={t("dataFilter.sortField", "Sort field")}
+          value={selectedValue}
+          items={fieldChoices.map(({ key, option }) => ({
+            label: option.fieldLabel,
+            value: key,
+            disabled: option.disabled,
+          }))}
+          onValueChange={(val) => handleFieldChange(val)}
         />
-        <PopoverContent align="end" className="w-64 p-0">
-          <div>
-            <div className="p-3 pb-2">
-              <RadioGroup
-                aria-label={t("dataFilter.sortField", "Sort field")}
-                value={selectedValue}
-                items={fieldChoices.map(({ key, option }) => ({
-                  label: option.fieldLabel,
-                  value: key,
-                  disabled: option.disabled,
-                }))}
-                onValueChange={(val) => handleFieldChange(val)}
-              />
-            </div>
+      </div>
 
-            {directionChoices.length > 0 && (
-              <>
-                <Separator />
-                <div className="p-1">
-                  {directionChoices.map((option) => {
-                    const isActive = option.direction === selectedDirection;
-                    return (
-                      <button
-                        key={`${option.field}:${option.direction}`}
-                        disabled={option.disabled}
-                        type="button"
-                        className={twMerge(
-                          "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm transition-colors",
-                          option.disabled && "pointer-events-none opacity-50",
-                          isActive
-                            ? "bg-accent text-accent-foreground"
-                            : "hover:bg-accent/50 text-muted-foreground",
-                        )}
-                        onClick={() => handleDirectionChange(option.direction)}
-                      >
-                        {option.direction === "ASC" ? (
-                          <ArrowUp className="size-3.5" />
-                        ) : (
-                          <ArrowDown className="size-3.5" />
-                        )}
-                        {option.directionLabel}
-                      </button>
-                    );
-                  })}
-                </div>
-              </>
-            )}
+      {directionChoices.length > 1 && (
+        <>
+          <Separator />
+          <div className={sortStyles.directions()}>
+            {directionChoices.map((option) => {
+              const isActive = option.direction === selectedDirection;
+              return (
+                <button
+                  key={`${option.field}:${option.direction}`}
+                  aria-pressed={isActive}
+                  className={sortStyles.direction()}
+                  disabled={option.disabled}
+                  type="button"
+                  onClick={() => choose(option)}
+                >
+                  {option.direction === "ASC" ? (
+                    <ArrowUp className={sortStyles.icon()} />
+                  ) : (
+                    <ArrowDown className={sortStyles.icon()} />
+                  )}
+                  {option.directionLabel}
+                </button>
+              );
+            })}
           </div>
-        </PopoverContent>
-      </Popover>
+        </>
+      )}
     </div>
   );
-};
+}

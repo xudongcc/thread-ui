@@ -73,6 +73,7 @@
     "@repo/time-picker": "workspace:*",
     "@repo/toast": "workspace:*",
     "@repo/tooltip": "workspace:*",
+    "@repo/use-data-view": "workspace:*",
     "i18next": "^26.4.2",
     "lucide-react": "^1.48.0",
     "react": "^19.3.0",

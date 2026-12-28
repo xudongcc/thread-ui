@@ -12,9 +12,10 @@ pnpm dlx shadcn@latest add @thread-ui/list
 ```
 
 List uses Tailwind Variants for row styles and Base UI for the full-row trigger.
-The registry installs [Thread UI Select](/docs/form/select) for the popup, options and scroll arrows.
+The registry installs [Card](/docs/layout/card) and [Select](/docs/form/select) for the container and choice controls.
 Review local changes to existing registry items before updating.
-It can stand alone or sit inside a [Card](/docs/layout/card).
+By default, `List` renders its own Card. Remove any wrapper used only to add a card. Use `<List variant="plain" ... />` inside an existing container.
+For settings, a single form can wrap a Card of text inputs and a separate List of preferences. Share one save action between them.
 
 ## Data and composition
 
@@ -37,4 +38,4 @@ import { List } from "@/components/thread-ui/list";
 - For a single choice, use `ListSelect`. Pass a label, optional description, string-valued items, value and `onValueChange`. The entire row is one combobox. Keep the draft and save action in the form.
 - For an independent switch, use `actions` on a plain row and label the switch. Keep interactive controls outside links and other interactive rows.
 
-Titles occupy one line and descriptions up to two. Keep irreversible consequences fully visible in a separate Card with its own footer action. Use [Data Table](/docs/display/data-table) for sortable or paginated records.
+Titles and descriptions each truncate to one line. Interactive rows highlight across the card, with dividers inset to align with the row content. Keep irreversible consequences fully visible in a separate Card with its own footer action. Use [Data Table](/docs/display/data-table) for sortable or paginated records.

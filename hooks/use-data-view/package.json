@@ -1,0 +1,27 @@
+{
+  "name": "@repo/use-data-view",
+  "description": "Connect DataFilter and DataTable to cursor-paginated requests, optional counts, saved views and column layouts.",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repo/data-filter": "workspace:*",
+    "@repo/data-table": "workspace:*",
+    "lodash-es": "^4.18.1",
+    "react": "^19.3.0"
+  },
+  "devDependencies": {
+    "@repo/tsconfig": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "@types/lodash-es": "^4.17.12",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^30.1.1",
+    "react-dom": "^19.3.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11"
+  }
+}

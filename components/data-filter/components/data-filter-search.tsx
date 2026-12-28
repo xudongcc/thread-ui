@@ -13,6 +13,7 @@ import { Spinner } from "@/components/thread-ui/spinner";
 export interface DataFilterSearchProps {
   "aria-label"?: string;
   placeholder?: string;
+  maxLength?: number;
 }
 
 interface DataFilterSearchViewProps extends DataFilterSearchProps {
@@ -41,6 +42,7 @@ export const DataFilterSearch: FC<DataFilterSearchViewProps> = ({
   loading,
   "aria-label": ariaLabel,
   placeholder,
+  maxLength,
   value,
   onChange,
 }) => {
@@ -72,6 +74,7 @@ export const DataFilterSearch: FC<DataFilterSearchViewProps> = ({
       <InputGroup>
         <InputGroupInput
           aria-label={ariaLabel ?? t("dataFilter.search", "Search")}
+          maxLength={maxLength}
           placeholder={placeholder}
           value={query}
           onBlur={emitChange}

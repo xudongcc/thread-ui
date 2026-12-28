@@ -13,6 +13,7 @@ export function PaginationDataTableExample(
       <DataTable
         {...args}
         data={data.slice(page * 2, page * 2 + 2)}
+        summary={<output>Page {page + 1} of 2</output>}
         pagination={{
           hasPreviousPage: page > 0,
           hasNextPage: page < 1,
@@ -20,7 +21,6 @@ export function PaginationDataTableExample(
           onNextPage: () => setPage(page + 1),
         }}
       />
-      <output>Page {page + 1} of 2</output>
     </div>
   );
 }

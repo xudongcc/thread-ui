@@ -3,6 +3,7 @@ import {
   render as renderWithTestingLibrary,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createInstance } from "i18next";
@@ -911,4 +912,115 @@ it("keeps a standalone partial range controlled and supports external reset", as
   );
   await user.type(screen.getByRole("textbox", { name: "Minimum" }), "5");
   expect(onChange).toHaveBeenLastCalledWith({ $between: [5, undefined] });
+});
+
+describe("saved views", () => {
+  const item = {
+    id: "1",
+    name: "Mine",
+    value: { query: "saved", filter: { published: { $eq: false } } },
+  };
+  it("uses the preset on ID conflicts and compares missing columns with the default order", async () => {
+    const user = userEvent.setup();
+    render(
+      <DataFilter
+        columns={{ defaultValue: ["owner"], items: [] }}
+        filters={[]}
+        value={{ ...item.value, columns: ["owner"] }}
+        views={{
+          presets: [{ ...item, name: "Default" }],
+          items: [item],
+          selectedId: item.id,
+          onSelect: vi.fn(),
+          onDelete: vi.fn(),
+        }}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "Reset view" })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "View: Default" }));
+    await screen.findByRole("menuitemradio", { name: "Default" });
+    expect(screen.queryByRole("menuitemradio", { name: "Mine" })).toBeNull();
+    expect(
+      screen.queryByRole("menuitem", { name: "Actions for Default" }),
+    ).toBeNull();
+  });
+
+  it("keeps read-only actions separate and copies the saved definition after a rejected write", async () => {
+    const onCreate = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValue(undefined);
+    const onUpdate = vi.fn();
+    render(
+      <DataFilter
+        filters={[]}
+        value={{ query: "edited", filter: {} }}
+        views={{
+          items: [{ ...item, readOnly: true }],
+          selectedId: item.id,
+          onSelect: vi.fn(),
+          onCreate,
+          onUpdate,
+          onDelete: vi.fn(),
+        }}
+      />,
+      { language: "zh" },
+    );
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "当前视图：Mine" }));
+    await user.click(
+      await screen.findByRole("menuitem", { name: "Mine的视图操作" }),
+    );
+    expect(screen.queryByRole("menuitem", { name: "删除视图" })).toBeNull();
+    await user.click(await screen.findByRole("menuitem", { name: "复制视图" }));
+    const field = await screen.findByRole("textbox", { name: "视图名称" });
+    await user.type(field, "副本{Enter}");
+    expect((await screen.findByRole("alert")).textContent).toBe(
+      zh.dataFilter.views.failed,
+    );
+    expect((field as HTMLInputElement).value).toBe("副本");
+    await user.click(
+      within(screen.getByRole("dialog")).getByRole("button", { name: "保存" }),
+    );
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(onCreate).toHaveBeenLastCalledWith("副本", item.value);
+    expect(onUpdate).not.toHaveBeenCalled();
+  });
+  it("requires confirmation before sharing and blocks repeat submissions", async () => {
+    let finish!: () => void;
+    const onShare = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          finish = resolve;
+        }),
+    );
+    render(
+      <DataFilter
+        filters={[]}
+        views={{
+          items: [item],
+          selectedId: item.id,
+          onSelect: vi.fn(),
+          onShare,
+        }}
+      />,
+    );
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "View: Mine" }));
+    await user.click(
+      await screen.findByRole("menuitem", { name: "Actions for Mine" }),
+    );
+    await user.click(
+      await screen.findByRole("menuitem", { name: "Share view" }),
+    );
+    expect(onShare).not.toHaveBeenCalled();
+    const confirm = await screen.findByRole("button", { name: "Share view" });
+    await user.click(confirm);
+    expect(onShare).toHaveBeenCalledWith("1", true);
+    expect(confirm.hasAttribute("disabled")).toBe(true);
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeNull();
+    finish();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
 });

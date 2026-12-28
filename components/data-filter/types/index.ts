@@ -29,3 +29,4 @@ export type * from "./data-filter-sort-direction";
 export type * from "./data-filter-sort-options";
 export type * from "./data-filter-sort-value";
 export type * from "./data-filter-value";
+export type * from "./data-filter-views";

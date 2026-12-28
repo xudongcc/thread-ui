@@ -4,19 +4,23 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
+    "@base-ui/react": "^1.8.0",
     "@repo/app-provider": "workspace:*",
     "@repo/button": "workspace:*",
     "@repo/calendar": "workspace:*",
     "@repo/combobox": "workspace:*",
     "@repo/common": "workspace:*",
+    "@repo/dialog": "workspace:*",
     "@repo/dropdown-menu": "workspace:*",
     "@repo/input": "workspace:*",
     "@repo/input-group": "workspace:*",
     "@repo/number-input": "workspace:*",
     "@repo/popover": "workspace:*",
     "@repo/radio-group": "workspace:*",
+    "@repo/select": "workspace:*",
     "@repo/separator": "workspace:*",
     "@repo/spinner": "workspace:*",
+    "@repo/tabs": "workspace:*",
     "@repo/tooltip": "workspace:*",
     "dayjs": "^1.11.23",
     "lodash-es": "^4.18.1",
@@ -39,5 +43,9 @@
     "jsdom": "^30.1.1",
     "typescript": "^6.0.3",
     "vitest": "^4.1.11"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "check-types": "tsc --noEmit"
   }
 }

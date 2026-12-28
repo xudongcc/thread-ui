@@ -102,6 +102,82 @@ const value: DataFilterValue = {
 <DataFilter filters={filters} value={value} onChange={(v) => console.log(v)} />;
 ```
 
+## Saved views
+
+Pass `views` to put a view picker beside search and sort. Each item has a stable
+ID, a name, and a saved `DataFilterValue`. The application owns the items,
+selected ID, permissions, and persistence. Existing filters without `views` keep
+their layout and behavior.
+
+```tsx
+import { useState } from "react";
+import {
+  DataFilter,
+  type DataFilterView,
+} from "@/components/thread-ui/data-filter";
+
+const all: DataFilterView = {
+  id: "all",
+  name: "All",
+  value: { query: "", filter: {} },
+};
+
+export function ProjectSearch() {
+  const [items, setItems] = useState<DataFilterView[]>([]);
+  const [selected, setSelected] = useState(all.id);
+  const [value, setValue] = useState(all.value);
+  function select(view: DataFilterView) {
+    setSelected(view.id);
+    setValue(view.value);
+  }
+  return (
+    <DataFilter
+      filters={[]}
+      value={value}
+      onChange={setValue}
+      views={{
+        presets: [all],
+        items,
+        selectedId: selected,
+        onSelect: select,
+        onCreate(name, value) {
+          const view = { id: crypto.randomUUID(), name, value };
+          setItems((current) => [...current, view]);
+          select(view);
+        },
+        onUpdate(id, value) {
+          setItems((current) =>
+            current.map((item) => (item.id === id ? { ...item, value } : item)),
+          );
+        },
+      }}
+    />
+  );
+}
+```
+
+- Supply built-in views in `views.presets`. They appear first, are read-only, and win ID conflicts with `views.items`. Pass user and shared views in `items`.
+- `onChange` receives temporary edits. Selecting or resetting calls `onSelect`
+  with the full saved item. For controlled filters, apply its value and ID
+  together and reset pagination. Uncontrolled filters use the selected item's
+  value when mounted and when the ID changes.
+- Save as new passes the current criteria to `onCreate`. Duplicate passes the
+  saved criteria. Update replaces the selected baseline after confirmation.
+  Reject an asynchronous write to preserve the dialog and its draft.
+- Supply `onRename`, `onShare`, and `onDelete` to enable those actions. Select a
+  fallback after deletion. Mark protected items `readOnly` to allow copying
+  while hiding edits. A `shared` marker describes visibility. Enforce access
+  server-side and omit callbacks the caller cannot use.
+- When upgrading, refresh the registry dependencies and both `thread-ui` translation
+  catalogs. The [Storybook example](https://github.com/xudongcc/thread-ui/blob/main/apps/storybook/stories/examples/data-filter-views.tsx)
+  demonstrates local updates with a preset and a read-only shared view.
+
+### Saving columns with a view
+
+Pass `columns` and `sort` independently. When both are present, they share a popover with two tabs. Use a drag handle or focus it and press Arrow Up or Arrow Down to reorder visible columns. Supply `columns.onReorder` to enable reordering.
+
+Save `value.columns` as the ordered IDs of visible optional columns. Omit the property for the default layout. An empty array hides every optional column. With standalone `DataFilter`, update the controlled value in each column callback. [useDataView](/docs/hooks/use-data-view) wires the callbacks and table layout for you.
+
 ## Localization
 
 `DataFilter` reads its built-in labels from `AppProvider`. Register the `thread-ui` namespace on your i18next instance and pass that instance to `AppProvider`.
@@ -170,7 +246,7 @@ You can use the search feature entirely on its own by providing an empty `filter
 
 ### Sort Menu
 
-The Search bar provides an anchor for the `sort` control menu, allowing users to select directional grouping for different fields directly from the primary bar.
+Use `sort.options` to offer fields and directions. The selected option updates `value.orderBy`.
 
 <Preview path="data-filter-sort" />
 
@@ -285,7 +361,35 @@ The root component props for the data filter.
 
 <AutoTypeTable
   path="../../components/data-filter/data-filter.tsx"
-  type={`Pick<DataFilterProps, 'className' | 'loading' | 'filters' | 'search' | 'sort' | 'value' | 'defaultValue' | 'onChange'>`}
+  type={`Pick<DataFilterProps, 'className' | 'loading' | 'filters' | 'search' | 'sort' | 'columns' | 'views' | 'value' | 'defaultValue' | 'onChange'>`}
+/>
+
+### DataFilterViews
+
+<AutoTypeTable
+  path="../../components/data-filter/types/data-filter-views.ts"
+  type="DataFilterViews"
+/>
+
+### DataFilterViewPreset
+
+<AutoTypeTable
+  path="../../components/data-filter/types/data-filter-views.ts"
+  type="DataFilterViewPreset"
+/>
+
+### DataFilterColumnsProps
+
+<AutoTypeTable
+  path="../../components/data-filter/components/data-filter-display.tsx"
+  type="DataFilterColumnsProps"
+/>
+
+### DataFilterView
+
+<AutoTypeTable
+  path="../../components/data-filter/types/data-filter-views.ts"
+  type="DataFilterView"
 />
 
 ### DataFilterItemBaseProps
@@ -299,11 +403,11 @@ Shared configuration for an individual filter field.
 
 ### DataFilterValue
 
-`DataFilterValue` contains the submitted search query, selected sort, and a MongoDB-style `filter` object. The root `onChange` callback receives the full value after search, sort, or filter changes.
+`DataFilterValue` contains the submitted search query, selected sort, optional column layout, and a MongoDB-style `filter` object. The root `onChange` callback receives the full value after search, sort, or filter changes.
 
 <AutoTypeTable
   path="../../components/data-filter/types/data-filter-value.ts"
-  type={`Pick<DataFilterValue, 'query' | 'orderBy' | 'filter'>`}
+  type={`Pick<DataFilterValue, 'query' | 'orderBy' | 'columns' | 'filter'>`}
 />
 
 ### DataFilterOperator
@@ -365,7 +469,7 @@ Configuration for the integrated search input.
 
 <AutoTypeTable
   path="../../components/data-filter/components/data-filter-search.tsx"
-  type={`Pick<DataFilterSearchProps, 'placeholder'>`}
+  type={`Pick<DataFilterSearchProps, 'placeholder' | 'maxLength'>`}
 />
 
 ### DataFilterSortProps

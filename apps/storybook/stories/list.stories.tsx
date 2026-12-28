@@ -9,6 +9,7 @@ import {
   ListItemValue,
   ListSelect,
 } from "@/components/thread-ui/list";
+import { Card, CardContent } from "@/components/thread-ui/card";
 import { Switch } from "@/components/thread-ui/switch";
 
 const meta = {
@@ -112,7 +113,8 @@ export const DataRows: Story = {
     const title = canvas.getByText(/Alexandria/);
     const hint = canvas.getByText(/Manage access/);
     await expect(title.scrollWidth).toBeGreaterThan(title.clientWidth);
-    await expect(hint.scrollHeight).toBeGreaterThan(hint.clientHeight);
+    await expect(hint.scrollWidth).toBeGreaterThan(hint.clientWidth);
+    await expect(list).toHaveAttribute("data-slot", "card");
     await expect(list.scrollWidth).toBeLessThanOrEqual(list.clientWidth);
   }),
 };
@@ -152,5 +154,28 @@ export const LongMenu: Story = {
     list.scrollTop = list.scrollHeight;
     await checkArrow("up");
     await userEvent.keyboard("{Escape}");
+  }),
+};
+
+export const Plain: Story = {
+  render: () => (
+    <Card className="w-80 max-w-full">
+      <CardContent>
+        <List aria-label="Alerts" variant="plain">
+          <ListItem actions={<Switch aria-label="Mentions" />}>
+            Mentions
+          </ListItem>
+          <ListItem actions={<Switch aria-label="Replies" />}>Replies</ListItem>
+        </List>
+      </CardContent>
+    </Card>
+  ),
+  play: testOnly(async ({ canvas, canvasElement, userEvent }) => {
+    await expect(
+      canvasElement.querySelectorAll('[data-slot="card"]'),
+    ).toHaveLength(1);
+    const toggle = canvas.getByRole("switch", { name: "Replies" });
+    await userEvent.click(toggle);
+    await expect(toggle).toBeChecked();
   }),
 };

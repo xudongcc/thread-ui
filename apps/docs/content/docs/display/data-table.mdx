@@ -23,19 +23,15 @@ scrollable table. `variant="list"` keeps the list at every width.
 
 ```tsx
 const columns = helper.columns([
-  helper.column("name", { header: "Name", listSlot: "primary" }),
-  helper.column("role", { header: "Role", listSlot: "inline" }),
+  helper.column("name", { header: "Name", listSlot: "title" }),
+  helper.column("role", { header: "Role" }),
   helper.column("email", { header: "Email" }),
 ]);
 ```
 
-| Column `listSlot`   | List presentation                               |
-| ------------------- | ----------------------------------------------- |
-| `kicker`            | Short identifier above the title                |
-| `primary`           | Main identifier or link                         |
-| `inline`            | Short value beside the title when space permits |
-| `secondary`         | Supporting text below the title                 |
-| `labeled` (default) | Header and value on the same line               |
+Set `listSlot: "title"` on the main identifier. The actions menu sits at the end of the title row. Other columns default to `"field"` and display their header and value side by side.
+
+When upgrading, replace `primary` with `title`. Remove `labeled`, `inline`, `secondary` and `kicker` placements. Compose the cell renderer of the title column if an identifier belongs beside the name.
 
 Use a short text header for labeled values. The list reuses cell renderers and
 omits hidden columns. Its header row disappears, so keep sorting and filters
@@ -43,8 +39,20 @@ outside the table. Store drafts above cell renderers if they must survive a
 layout switch. Row drag handlers can receive a table row or a list item. Use
 `event.currentTarget` for bounds and keep keyboard alternatives available.
 
-These placements follow the [Polaris Table model](https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/table).
-Thread UI uses its own React implementation and a 48rem viewport breakpoint.
+## Summary and pagination
+
+Pass `summary` for a count or status message. It stays outside the horizontal scroller, at the start of the footer, with pagination at the other end. You can also pass either prop alone. Pagination centers when there is no summary. Zero is a valid summary.
+
+```tsx
+<DataTable
+  columns={columns}
+  data={rows}
+  summary={total}
+  pagination={pagination}
+/>
+```
+
+[useDataView](/docs/hooks/use-data-view) can supply table props and a separate count. Format the count in your application to include units or an estimate.
 
 ## Installation
 
@@ -259,7 +267,7 @@ The root component props for the data table.
 
 <AutoTypeTable
   path="../../components/data-table/types.ts"
-  type={`Pick<DataTableProps<any>, 'columns' | 'data' | 'variant' | 'locale' | 'timeZone' | 'rowActions' | 'pagination' | 'onRowSelectionChange' | 'onAllRowsSelectedChange' | 'bulkActions' | 'empty' | 'getRowId' | 'onRowClick' | 'onRowDragOver' | 'onRowDrop'>`}
+  type={`Pick<DataTableProps<any>, 'columns' | 'data' | 'variant' | 'locale' | 'timeZone' | 'rowActions' | 'summary' | 'pagination' | 'onRowSelectionChange' | 'onAllRowsSelectedChange' | 'bulkActions' | 'empty' | 'getRowId' | 'onRowClick' | 'onRowDragOver' | 'onRowDrop'>`}
 />
 
 ### DataTableColumnProps

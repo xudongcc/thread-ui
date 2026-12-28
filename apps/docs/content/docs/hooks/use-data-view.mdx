@@ -1,0 +1,73 @@
+---
+title: useDataView
+description: Connect a filter and table to paginated data, saved column layouts and optional counts.
+---
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add @thread-ui/use-data-view
+```
+
+This installs the hook and its helpers under your hooks alias, plus [DataFilter](/docs/form/data-filter) and [DataTable](/docs/display/data-table). Set up the `thread-ui` translations for both controls.
+
+## Connect a list
+
+```tsx
+import { DataFilter } from "@/components/thread-ui/data-filter";
+import {
+  DataTable,
+  createDataTableColumnHelper,
+} from "@/components/thread-ui/data-table";
+import { useDataView, type DataViewOptions } from "@/hooks/use-data-view";
+
+type Project = { name: string; owner: string };
+const helper = createDataTableColumnHelper<Project>();
+const columns = helper.columns([
+  helper.column("name", { header: "Name", listSlot: "title" }),
+  helper.column("owner", { header: "Owner" }),
+]);
+
+type Props = Pick<
+  DataViewOptions<Project>,
+  "request" | "requestCount" | "scopeKey"
+>;
+
+export function Projects({ request, requestCount, scopeKey }: Props) {
+  const view = useDataView({ columns, request, requestCount, scopeKey });
+  const { count } = view;
+  return (
+    <>
+      <DataFilter {...view.filterProps} />
+      {view.error ? (
+        <p role="alert">{view.error.message}</p>
+      ) : (
+        <DataTable
+          {...view.tableProps}
+          summary={
+            count && (
+              <>
+                {count.count}
+                {count.precision === "AT_LEAST" && "+"} projects
+              </>
+            )
+          }
+        />
+      )}
+    </>
+  );
+}
+```
+
+## Request contract
+
+- `request` receives `query`, `filter`, `orderBy`, `first` (default 30), `after` and an abort `signal`. Return `{ data, pageInfo: { hasNextPage, endCursor }, count? }`. Provide the cursor when another page is available. Pass the signal to your client to cancel superseded work.
+- `requestCount` is optional. It receives `query`, `filter` and `signal`. Return `{ count, precision }` with `"EXACT"` or `"AT_LEAST"`. Paging and sorting reuse this count. The hook falls back to the count on the current page response if supplied.
+- Include user and resource identity in `scopeKey`. Use `requestKey` for extra page dependencies such as requested fields. Changing the callback alone does not reload a page.
+- Use `loading`, `error` and `retry()` for the page, and `countLoading`, `countError` and `retryCount()` for the count. Handle rejected promises when retrying. `refresh({ firstPage: true })` reloads both and returns to the first page.
+
+## Views and columns
+
+Use `defaultValue` for local state or `value` and `onChange` for controlled state. In a controlled [saved view](/docs/form/data-filter#saved-views), apply the selected ID and the full value together in `views.onSelect`. Persistence, access checks and URL synchronization belong to your application.
+
+Give each optional column a stable ID and a text header. The hook keeps title columns visible and uses `value.columns` for the ordered optional IDs. Changing visibility or order alone does not refetch rows. See the [working example](https://github.com/xudongcc/thread-ui/blob/main/apps/storybook/stories/examples/data-filter-views.tsx).
