@@ -26,6 +26,7 @@ import {
   TooltipTrigger,
 } from "@/components/thread-ui/tooltip";
 import { Button } from "@/components/thread-ui/button";
+import { controlSurfaceVariants } from "@/components/thread-ui/common";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -36,7 +37,10 @@ import {
 const styles = tv({
   slots: {
     root: "@container min-w-0",
-    pill: "flex min-w-0 items-center gap-0.5 rounded-full border border-foreground/12 bg-popover p-1 text-popover-foreground shadow-[0_1px_3px_#0000000a,0_4px_14px_#00000006] transition-shadow has-[input:focus]:border-foreground/30 group-data-[size=default]/filter:has-[input:focus]:shadow-md group-data-[size=sm]/filter:py-[3px] group-data-[size=sm]/filter:shadow-none @lg:py-0.5",
+    pill: [
+      controlSurfaceVariants(),
+      "flex min-w-0 items-center gap-0.5 rounded-full p-1 text-card-foreground transition-[color,box-shadow] duration-200 has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/30 group-data-[size=sm]/filter:py-[3px] @lg:py-0.5",
+    ],
     actions: "hidden shrink-0 items-center @lg:flex",
     more: "group-data-[size=sm]/filter:size-6 text-foreground/75 @lg:hidden",
     spinner:

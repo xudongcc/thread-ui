@@ -11,6 +11,7 @@ import {
   ComboboxChipsInput,
   ComboboxInput,
 } from "@/components/thread-ui/combobox";
+import { DataFilter } from "@/components/thread-ui/data-filter";
 import { InputControl } from "@/components/thread-ui/input";
 import {
   InputGroup,
@@ -37,6 +38,8 @@ test.for(["light", "dark"])(
       root.render(
         <I18nextProvider i18n={i18n}>
           <InputControl aria-label="Title" />
+          <DataFilter filters={[]} />
+          <DataFilter filters={[]} size="sm" />
           <TextareaControl aria-label="Notes" />
           <MarkdownInput label="Body" value="" onValueChange={() => {}} />
           <SelectRoot>
@@ -120,5 +123,26 @@ test.for(["light", "dark"])(
     expect(surface('[data-slot="card-action"] button').boxShadow).not.toContain(
       shadow,
     );
+
+    const input = host.querySelector<HTMLInputElement>('[data-slot="input"]')!;
+    const appearance = (element: Element) => {
+      const { backgroundColor, borderColor, boxShadow } =
+        getComputedStyle(element);
+      return { backgroundColor, borderColor, boxShadow };
+    };
+    const idle = appearance(input);
+    input.focus();
+    await expect
+      .poll(() => appearance(input).boxShadow)
+      .toContain("0px 0px 0px 3px");
+    const focused = appearance(input);
+    for (const size of ["default", "sm"]) {
+      const bar = host.querySelector(
+        `[data-size="${size}"] [data-slot="data-filter-views"] > div`,
+      )!;
+      expect(appearance(bar), size).toEqual(idle);
+      bar.querySelector("input")!.focus();
+      await expect.poll(() => appearance(bar)).toEqual(focused);
+    }
   },
 );
