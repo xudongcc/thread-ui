@@ -106,8 +106,16 @@ test.for(["light", "dark"])(
       expect(getComputedStyle(inner).borderTopWidth).toBe("0px");
       expect(getComputedStyle(inner).boxShadow).not.toContain(shadow);
     }
-    expect(surface('[data-testid="save"]').boxShadow).toContain(shadow);
-    expect(surface('[data-testid="secondary"]').boxShadow).toContain(shadow);
+    const outline = surface('[data-testid="outline"]');
+    for (const selector of [
+      '[data-testid="save"]',
+      '[data-testid="secondary"]',
+    ]) {
+      const style = surface(selector);
+      expect(style.backgroundClip, selector).toBe("border-box");
+      expect(style.height, selector).toBe(outline.height);
+      expect(style.boxShadow, selector).toContain(shadow);
+    }
     expect(surface('[data-testid="ghost"]').boxShadow).not.toContain(shadow);
     expect(surface('[data-slot="card-action"] button').boxShadow).not.toContain(
       shadow,
