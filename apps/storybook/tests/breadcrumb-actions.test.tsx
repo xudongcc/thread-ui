@@ -294,7 +294,7 @@ for (const width of [320, 1024]) {
               .getByRole("navigation")
               .element()
               .getBoundingClientRect();
-            expect(title.left).toBeGreaterThanOrEqual(nav.right);
+            expect(title.left - nav.right).toBe(width === 320 ? 12 : 8);
             expect(
               Math.abs(title.top + title.height / 2 - nav.top - nav.height / 2),
             ).toBeLessThan(2);

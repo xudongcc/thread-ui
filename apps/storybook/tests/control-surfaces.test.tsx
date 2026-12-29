@@ -57,6 +57,9 @@ test.for(["light", "dark"])(
             Preview
           </Button>
           <Button data-testid="save">Save</Button>
+          <Button data-testid="secondary" variant="secondary">
+            Link issues
+          </Button>
           <Button data-testid="ghost" variant="ghost">
             Cancel
           </Button>
@@ -104,6 +107,7 @@ test.for(["light", "dark"])(
       expect(getComputedStyle(inner).boxShadow).not.toContain(shadow);
     }
     expect(surface('[data-testid="save"]').boxShadow).toContain(shadow);
+    expect(surface('[data-testid="secondary"]').boxShadow).toContain(shadow);
     expect(surface('[data-testid="ghost"]').boxShadow).not.toContain(shadow);
     expect(surface('[data-slot="card-action"] button').boxShadow).not.toContain(
       shadow,
