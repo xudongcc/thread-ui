@@ -42,11 +42,18 @@ const Example = () => {
       <DataTable
         columns={columns}
         data={data}
-        bulkActions={
-          <Button size="sm" variant="outline">
-            Delete Selected
+        getRowSelectionLabel={(row) => row.name}
+        isRowSelectable={(row) => row.role !== "Admin"}
+        selectedRowIds={selectedRows.map((row) => row.id)}
+        bulkActions={({ clearSelection, isListLayout }) => (
+          <Button
+            size={isListLayout ? "lg" : "sm"}
+            variant="secondary"
+            onClick={clearSelection}
+          >
+            Clear selection
           </Button>
-        }
+        )}
         onRowSelectionChange={setSelectedRows}
       />
       {selectedRows.length > 0 && (

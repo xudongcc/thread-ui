@@ -98,18 +98,36 @@ const data: Array<User> = [
 
 ### Row Selection
 
-Enable row selection with `onRowSelectionChange` and display bulk actions when rows are selected.
+Pass `onRowSelectionChange` to receive the selected records on the current page.
+Use stable IDs or `getRowId` when sorting or paging. By default, selection drops
+IDs that leave `data`. Use `isRowSelectable` to exclude locked rows and
+`getRowSelectionLabel` to give each checkbox an accessible name.
 
-Selection belongs to the supplied `data`. Updating data preserves selected IDs
-that still exist and removes IDs that are no longer present; returning to an old
-page does not restore its selection. Use stable record IDs or `getRowId` when
-reordering, filtering, or paginating records.
+Pass `selectedRowIds` to control selection in a picker. The callback then runs
+only on user edits and returns selectable records on the current page. Keep any
+locked or off-page IDs in the parent. Clicking a row toggles its selection unless
+you supply `onRowClick`. Omit `bulkActions` in a controlled picker to hide the bar.
 
-`onAllRowsSelectedChange` reports the explicit “Select all” mode. Unchecking a row,
-clearing the header checkbox, or changing data so the selection is no longer valid
-exits that mode and reports `false`. It does not load or retain records across pages.
+`bulkActions` accepts content or a function receiving `selectedRows`,
+`allRowsSelected`, `isListLayout` and `clearSelection`. The bar replaces the
+table header on desktop and floats near the bottom in list layout.
 
 <Preview path="data-table-selection" />
+
+**Selecting across pages**
+
+The header checkbox selects the current page. Pass `onAllRowsSelectedChange`
+to offer “Select all matching items” in the selection menu. This choice survives
+page changes. Use `allRowsSelected` to control it from the parent, especially
+when you also control `selectedRowIds`.
+
+**When upgrading**, reset selection when the query, filters or workspace change.
+Replacing `data` alone no longer cancels all-results mode. For an uncontrolled
+table, key it by the search scope and leave the page cursor out of the key.
+
+`selectedRows` always contains current-page records. When `allRowsSelected` is
+true, apply the action to the matching query on the server. Unchecking one row
+returns to the remaining selectable rows on that page.
 
 ### Column Types
 
@@ -267,7 +285,7 @@ The root component props for the data table.
 
 <AutoTypeTable
   path="../../components/data-table/types.ts"
-  type={`Pick<DataTableProps<any>, 'columns' | 'data' | 'variant' | 'locale' | 'timeZone' | 'rowActions' | 'summary' | 'pagination' | 'onRowSelectionChange' | 'onAllRowsSelectedChange' | 'bulkActions' | 'empty' | 'getRowId' | 'onRowClick' | 'onRowDragOver' | 'onRowDrop'>`}
+  type={`Pick<DataTableProps<any>, 'columns' | 'data' | 'variant' | 'locale' | 'timeZone' | 'rowActions' | 'summary' | 'pagination' | 'selectedRowIds' | 'getRowSelectionLabel' | 'isRowSelectable' | 'allRowsSelected' | 'onRowSelectionChange' | 'onAllRowsSelectedChange' | 'bulkActions' | 'empty' | 'getRowId' | 'onRowClick' | 'onRowDragOver' | 'onRowDrop'>`}
 />
 
 ### DataTableColumnProps

@@ -1,4 +1,4 @@
-import { expect, fn, within } from "storybook/test";
+import { expect, fn } from "storybook/test";
 import { testOnly } from "./utils/test-only";
 import { DataTableExample, data, getRowId } from "./examples/data-table-shared";
 import { columns } from "./examples/data-table";
@@ -130,13 +130,12 @@ export const RowSelection: Story = {
   render: (args) => <RowSelectionDataTableExample {...args} />,
   play: testOnly(async ({ canvas, userEvent }) => {
     await userEvent.click(
-      within(canvas.getByRole("row", { name: /Alice Johnson/ })).getByRole(
-        "checkbox",
-      ),
+      canvas.getByRole("checkbox", { name: "Alice Johnson" }),
     );
-    await expect(canvas.getByLabelText("Selected people")).toHaveTextContent(
-      "Alice Johnson",
-    );
+    const selected = canvas.getByLabelText("Selected people");
+    await expect(selected).toHaveTextContent("Alice Johnson");
+    await userEvent.click(canvas.getByRole("button", { name: "Clear 1" }));
+    await expect(selected).toHaveTextContent("None");
   }),
 };
 export const RowActions: Story = {

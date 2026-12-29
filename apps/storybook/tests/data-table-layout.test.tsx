@@ -38,6 +38,8 @@ test("auto follows the viewport, preserving selection and pagination through a r
         <DataTable
           columns={columns}
           data={data}
+          getRowSelectionLabel={(row) => row.name}
+          isRowSelectable={(row) => row.role !== "Admin"}
           summary={data.length + " users"}
           pagination={{
             hasNextPage: true,
@@ -51,10 +53,13 @@ test("auto follows the viewport, preserving selection and pagination through a r
     ),
   );
   await expect.element(page.getByRole("table")).toBeVisible();
-  await page
-    .getByRole("checkbox", { name: "Select row", exact: true })
-    .first()
-    .click();
+  const bob = page.getByRole("checkbox", { name: "Bob Smith" });
+  const alice = page.getByRole("checkbox", { name: "Alice Johnson" });
+  const bulkActions = page.getByRole("group", { name: "Bulk actions" });
+  await bob.click();
+  await expect
+    .element(bulkActions.getByRole("checkbox", { name: "Select all rows" }))
+    .toBePartiallyChecked();
   await page.viewport(767, 850);
   await expect.element(page.getByRole("listitem").first()).toBeVisible();
   expect(host.querySelector("table")).toBeNull();
@@ -78,18 +83,20 @@ test("auto follows the viewport, preserving selection and pagination through a r
     host.querySelector('[data-slot="data-table-summary"]')?.textContent,
   ).toBe("4 users");
   expect(host.scrollWidth).toBe(host.clientWidth);
+  await expect.element(bob).toBeChecked();
+  await page.getByRole("button", { name: "1 selected" }).click();
+  await page.getByRole("menuitem", { name: "Select all 3 on page" }).click();
+  await expect.element(alice).not.toBeChecked();
   await expect
-    .element(
-      page.getByRole("checkbox", { name: "Select row", exact: true }).first(),
-    )
-    .toBeChecked();
+    .element(page.getByRole("button", { name: "3 selected" }))
+    .toBeVisible();
   await page.getByRole("button", { name: "Next page" }).click();
   expect(next).toHaveBeenCalledOnce();
   await page.viewport(768, 850);
   await expect.element(page.getByRole("table")).toBeVisible();
+  await expect.element(bob).toBeChecked();
+  await expect.element(alice).not.toBeChecked();
   await expect
-    .element(
-      page.getByRole("checkbox", { name: "Select row", exact: true }).first(),
-    )
+    .element(bulkActions.getByRole("checkbox", { name: "Select all rows" }))
     .toBeChecked();
 });

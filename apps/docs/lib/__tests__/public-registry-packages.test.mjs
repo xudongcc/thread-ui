@@ -49,6 +49,7 @@ const registryPackages = [
       "list.tsx",
       "footer.tsx",
       "use-table-columns.tsx",
+      "selection-bar.tsx",
     ],
     dependencies: ["react-i18next"],
     repoDependencies: ["@repo/app-provider", "@repo/empty"],

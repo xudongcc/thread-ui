@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { fn } from "storybook/test";
 import type { ComponentProps } from "react";
 import type { User } from "./data-table-shared";
 import { DataTable } from "@/components/thread-ui/data-table";
@@ -13,11 +12,17 @@ export function RowSelectionDataTableExample(
     <div className="space-y-3">
       <DataTable
         {...args}
-        bulkActions={
-          <Button size="xs" variant="outline" onClick={fn()}>
-            Export selected
+        getRowSelectionLabel={(row) => row.name}
+        selectedRowIds={selected.map((row) => row.id)}
+        bulkActions={({ selectedRows, clearSelection, isListLayout }) => (
+          <Button
+            size={isListLayout ? "lg" : "sm"}
+            variant="secondary"
+            onClick={clearSelection}
+          >
+            Clear {selectedRows.length}
           </Button>
-        }
+        )}
         onRowSelectionChange={setSelected}
       />
       <output aria-label="Selected people">

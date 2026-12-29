@@ -93,13 +93,14 @@
     "sortField": "Sort field"
   },
   "dataTable": {
-    "allSelected": "All selected",
+    "allSelected": "All matching items selected",
     "emptyDescription": "Try changing the filters or search term.",
     "emptyTitle": "No items found",
     "nextPage": "Next page",
     "openRowActions": "Open row actions",
     "previousPage": "Previous page",
-    "selectAll": "Select all",
+    "selection": "Bulk actions",
+    "selectAll": "Select all matching items",
     "selectAllRows": "Select all rows",
     "selectAllRowsOnPage": "Select all {{count}} on page",
     "selectedRows": "{{count}} selected",

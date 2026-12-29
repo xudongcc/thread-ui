@@ -4,6 +4,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { StrictMode, createRef, useState } from "react";
 import userEvent from "@testing-library/user-event";
@@ -82,6 +83,14 @@ beforeAll(() => {
 afterEach(() => {
   cleanup();
 });
+
+function rowCheckbox(name: RegExp) {
+  return within(screen.getByRole("row", { name })).getByRole("checkbox");
+}
+
+function selectionBar() {
+  return within(screen.getByRole("group", { name: "批量操作" }));
+}
 
 describe("DataTable", () => {
   it("reports the drop target row when dragging over a cell", () => {
@@ -584,7 +593,7 @@ describe("DataTable", () => {
         .style.getPropertyValue("--column-offset"),
     ).toBe("32px");
 
-    await user.click(screen.getAllByRole("checkbox")[1]!);
+    await user.click(rowCheckbox(/Ada/));
     await waitFor(() =>
       expect(onSelection).toHaveBeenLastCalledWith([data[0]]),
     );
@@ -747,7 +756,7 @@ describe("DataTable", () => {
         />
       </AppProvider>,
     );
-    await user.click(screen.getAllByLabelText("选择行")[0]!);
+    await user.click(rowCheckbox(/Ada/));
     const updated = [{ id: "1", name: "Updated Ada" }, data[1]!];
     view.rerender(
       <AppProvider i18n={i18n}>
@@ -794,6 +803,7 @@ describe("DataTable", () => {
             label: "Edit",
           },
         ]}
+        onAllRowsSelectedChange={vi.fn()}
         onRowSelectionChange={vi.fn()}
       />,
     );
@@ -801,18 +811,20 @@ describe("DataTable", () => {
     expect(screen.getByRole("button", { name: "上一页" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "下一页" })).toBeTruthy();
     expect(screen.getAllByLabelText("选择行")).toHaveLength(2);
-    expect(screen.getAllByLabelText("选择所有行").length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole("checkbox", { name: "选择所有行", checked: false }),
+    ).toBeTruthy();
     expect(screen.getAllByLabelText("打开行操作")).toHaveLength(2);
 
-    await user.click(screen.getAllByLabelText("选择行")[0]!);
+    await user.click(rowCheckbox(/Ada/));
 
-    const selectionMenu = screen.getByRole("button", { name: /已选择 1 行/ });
+    const selectionMenu = screen.getByRole("button", { name: /已选择 1 项/ });
     expect(selectionMenu).toBeTruthy();
 
     await user.click(selectionMenu);
 
-    expect(await screen.findByText("选择本页全部 2 行")).toBeTruthy();
-    expect(screen.getByText("选择全部")).toBeTruthy();
+    expect(await screen.findByText("选择本页全部 2 项")).toBeTruthy();
+    expect(screen.getByText("选择所有匹配项")).toBeTruthy();
     expect(screen.getByText("取消全选")).toBeTruthy();
   });
 
@@ -829,14 +841,14 @@ describe("DataTable", () => {
           onRowSelectionChange={vi.fn()}
         />,
       );
-      await user.click(screen.getAllByLabelText("选择行")[0]!);
-      await user.click(screen.getByRole("button", { name: /已选择 1 行/ }));
-      await user.click(await screen.findByText("选择全部"));
+      await user.click(rowCheckbox(/Ada/));
+      await user.click(screen.getByRole("button", { name: /已选择 1 项/ }));
+      await user.click(await screen.findByText("选择所有匹配项"));
       expect(onAll).toHaveBeenLastCalledWith(true);
       await user.click(
-        screen.getAllByLabelText(
-          source === "row" ? "选择行" : "选择所有行",
-        )[0]!,
+        source === "row"
+          ? rowCheckbox(/Ada/)
+          : selectionBar().getByRole("checkbox", { name: "选择所有行" }),
       );
       expect(onAll.mock.calls).toEqual([[true], [false]]);
     },
@@ -855,7 +867,7 @@ describe("DataTable", () => {
         />
       </AppProvider>,
     );
-    await user.click(screen.getAllByLabelText("选择行")[0]!);
+    await user.click(rowCheckbox(/Ada/));
     view.rerender(
       <AppProvider i18n={i18n}>
         <DataTable
@@ -866,7 +878,7 @@ describe("DataTable", () => {
       </AppProvider>,
     );
     expect(onSelected).toHaveBeenLastCalledWith([]);
-    expect(screen.queryByRole("button", { name: /已选择 1 行/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /已选择 1 项/ })).toBeNull();
     view.rerender(
       <AppProvider i18n={i18n}>
         <DataTable
@@ -881,7 +893,7 @@ describe("DataTable", () => {
         .getAllByLabelText("选择行")
         .every((checkbox) => checkbox.getAttribute("aria-checked") === "false"),
     ).toBe(true);
-    expect(screen.queryByRole("button", { name: /已选择 1 行/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /已选择 1 项/ })).toBeNull();
   });
 
   it("retains custom cell state when only rowActions callback identity changes", async () => {
@@ -978,70 +990,156 @@ describe("DataTable", () => {
     }
   });
 
-  it("revokes all-record selection when replacing the current page", async () => {
+  it("maps visible columns to list slots and keeps custom cells, selection and actions", async () => {
+    const user = userEvent.setup();
+    const onAction = vi.fn();
+    const onRowClick = vi.fn();
+    const selected = vi.fn();
+    renderWithProvider(
+      <DataTable<User>
+        data={data}
+        getRowSelectionLabel={(row) => row.name}
+        rowActions={() => [{ label: "Edit", onClick: onAction }]}
+        variant="list"
+        columns={[
+          {
+            field: "name",
+            listSlot: "title",
+            header: "Name",
+            render: (props, { row }) => (
+              <strong {...props}>{row.original.name}</strong>
+            ),
+          },
+          { field: "id", header: "Identifier" },
+          { field: "id", id: "private", header: "Private", hidden: true },
+        ]}
+        onRowClick={onRowClick}
+        onRowSelectionChange={selected}
+      />,
+    );
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+    expect(screen.getByText("Ada").tagName).toBe("STRONG");
+    expect(screen.getAllByText("Identifier")).toHaveLength(2);
+    expect(screen.queryByText("Private")).toBeNull();
+    await user.click(screen.getAllByLabelText("打开行操作")[0]!);
+    await user.click(await screen.findByRole("menuitem", { name: "Edit" }));
+    expect(onAction).toHaveBeenCalledOnce();
+    expect(onRowClick).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("checkbox", { name: "Ada" }));
+    expect(selected).toHaveBeenLastCalledWith([data[0]]);
+    expect(onRowClick).not.toHaveBeenCalled();
+  });
+
+  it("lets a picker own selection and excludes locked rows from edits", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const i18n = createI18n();
+    const view = (ids: string[]) => (
+      <AppProvider i18n={i18n}>
+        <DataTable
+          columns={columns}
+          data={data}
+          getRowId={(row) => row.name}
+          getRowSelectionLabel={(row) => row.name}
+          isRowSelectable={(row) => row.name !== "Ada"}
+          selectedRowIds={ids}
+          onRowSelectionChange={onChange}
+        />
+      </AppProvider>
+    );
+    const { rerender } = render(view(["Ada", "Other"]));
+    screen.getByRole("checkbox", { name: "Ada", checked: true });
+    await user.click(screen.getByText("Ada"));
+    expect(onChange).not.toHaveBeenCalled();
+    await user.click(screen.getByText("Grace"));
+    expect(onChange).toHaveBeenCalledExactlyOnceWith([data[1]]);
+    screen.getByRole("checkbox", { name: "Grace", checked: false });
+    rerender(view(["Ada", "Grace"]));
+    screen.getByRole("checkbox", { name: "Grace", checked: true });
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("group", { name: "批量操作" })).toBeNull();
+    await user.click(
+      screen.getByRole("checkbox", { name: "选择所有行", checked: true }),
+    );
+    expect(onChange).toHaveBeenLastCalledWith([]);
+  });
+
+  it("does not restore the previous page selection after the owner resets all results", async () => {
+    const user = userEvent.setup();
     const i18n = createI18n();
     const onAll = vi.fn();
-    const onSelected = vi.fn();
-    const makeView = (records: User[]) => (
-      <StrictMode>
-        <AppProvider i18n={i18n}>
-          <DataTable
-            columns={columns}
-            data={records}
-            onAllRowsSelectedChange={onAll}
-            onRowSelectionChange={onSelected}
-          />
-        </AppProvider>
-      </StrictMode>
+    const view = (all: boolean) => (
+      <AppProvider i18n={i18n}>
+        <DataTable
+          allRowsSelected={all}
+          columns={columns}
+          data={data}
+          onAllRowsSelectedChange={onAll}
+          onRowSelectionChange={vi.fn()}
+        />
+      </AppProvider>
     );
-    const view = render(makeView(data));
-    const user = userEvent.setup();
-    await user.click(screen.getAllByLabelText("选择行")[0]!);
-    await user.click(screen.getByRole("button", { name: /已选择 1 行/ }));
-    await user.click(await screen.findByText("选择全部"));
-    view.rerender(makeView([{ id: "3", name: "Other" }]));
-    expect(onAll.mock.calls).toEqual([[true], [false]]);
-    expect(onSelected).toHaveBeenLastCalledWith([]);
-    expect(screen.queryByRole("button", { name: /已全选/ })).toBeNull();
+    const { rerender } = render(view(false));
+    await user.click(rowCheckbox(/Ada/));
+    rerender(view(true));
+    expect(rowCheckbox(/Grace/).getAttribute("aria-checked")).toBe("true");
+    rerender(view(false));
+    expect(screen.queryByRole("group", { name: "批量操作" })).toBeNull();
+    expect(onAll).not.toHaveBeenCalled();
   });
-});
 
-it("maps visible columns to list slots and keeps custom cells, selection and actions", async () => {
-  const user = userEvent.setup();
-  const onAction = vi.fn();
-  const onRowClick = vi.fn();
-  const selected = vi.fn();
-  renderWithProvider(
-    <DataTable<User>
-      data={data}
-      rowActions={() => [{ label: "Edit", onClick: onAction }]}
-      variant="list"
-      columns={[
-        {
-          field: "name",
-          listSlot: "title",
-          header: "Name",
-          render: (props, { row }) => (
-            <strong {...props}>{row.original.name}</strong>
-          ),
-        },
-        { field: "id", header: "Identifier" },
-        { field: "id", id: "private", header: "Private", hidden: true },
-      ]}
-      onRowClick={onRowClick}
-      onRowSelectionChange={selected}
-    />,
+  it.each(["controlled", "uncontrolled"])(
+    "keeps %s all-results selection across pages until a row is unchecked",
+    async (mode) => {
+      const user = userEvent.setup();
+      const onAll = vi.fn();
+      const i18n = createI18n();
+      const view = (records: User[], all: boolean) => (
+        <StrictMode>
+          <AppProvider i18n={i18n}>
+            <DataTable
+              allRowsSelected={mode === "controlled" ? all : undefined}
+              columns={columns}
+              data={records}
+              bulkActions={({ selectedRows, allRowsSelected }) => (
+                <output>
+                  {allRowsSelected
+                    ? "All results"
+                    : selectedRows.map((row) => row.name).join(", ")}
+                </output>
+              )}
+              onAllRowsSelectedChange={onAll}
+            />
+          </AppProvider>
+        </StrictMode>
+      );
+      const { rerender } = render(view(data, false));
+      const target = () => selectionBar().getByRole("status").textContent;
+      await user.click(screen.getByRole("checkbox", { name: "选择所有行" }));
+      expect(target()).toBe("Ada, Grace");
+      expect(onAll).not.toHaveBeenCalled();
+      await user.click(selectionBar().getByRole("button"));
+      await user.click(
+        await screen.findByRole("menuitem", { name: "选择所有匹配项" }),
+      );
+      if (mode === "controlled") {
+        expect(target()).toBe("Ada, Grace");
+        rerender(view(data, true));
+      }
+      expect(target()).toBe("All results");
+      const nextPage = [
+        { id: "3", name: "Lin" },
+        { id: "4", name: "Alex" },
+      ];
+      rerender(view(nextPage, true));
+      expect(onAll).toHaveBeenCalledExactlyOnceWith(true);
+      expect(target()).toBe("All results");
+      expect(rowCheckbox(/Lin/).getAttribute("aria-checked")).toBe("true");
+      await user.click(rowCheckbox(/Lin/));
+      expect(onAll).toHaveBeenLastCalledWith(false);
+      if (mode === "controlled") rerender(view(nextPage, false));
+      expect(target()).toBe("Alex");
+    },
   );
-  expect(screen.queryByRole("table")).toBeNull();
-  expect(screen.getAllByRole("listitem")).toHaveLength(2);
-  expect(screen.getByText("Ada").tagName).toBe("STRONG");
-  expect(screen.getAllByText("Identifier")).toHaveLength(2);
-  expect(screen.queryByText("Private")).toBeNull();
-  await user.click(screen.getAllByLabelText("打开行操作")[0]!);
-  await user.click(await screen.findByRole("menuitem", { name: "Edit" }));
-  expect(onAction).toHaveBeenCalledOnce();
-  expect(onRowClick).not.toHaveBeenCalled();
-  await user.click(screen.getAllByRole("checkbox")[1]!);
-  expect(selected).toHaveBeenLastCalledWith([data[0]]);
-  expect(onRowClick).not.toHaveBeenCalled();
 });
