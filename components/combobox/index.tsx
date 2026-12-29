@@ -55,7 +55,7 @@ const comboboxEmptyVariants = tv({
 const comboboxSeparatorVariants = tv({ base: "-mx-1 my-1 h-px bg-border" });
 const comboboxChipsVariants = tv({
   extend: controlSurfaceVariants,
-  base: "flex min-h-8 flex-wrap items-center gap-1 rounded-2xl bg-clip-padding px-2.5 py-1 text-sm transition-[color,box-shadow] duration-200 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
+  base: "flex min-h-8 flex-wrap items-center gap-1 rounded-2xl bg-clip-padding px-2.5 py-1 text-sm transition-[color,box-shadow] duration-200 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/7 dark:focus-within:ring-ring/18 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
 });
 const comboboxChipVariants = tv({
   base: "flex h-[calc(--spacing(5.25))] w-fit items-center justify-center gap-1 rounded-2xl bg-input px-1.5 text-xs font-medium whitespace-nowrap text-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0.5 dark:bg-input/60",

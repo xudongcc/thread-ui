@@ -38,6 +38,7 @@ test.for(["light", "dark"])(
       root.render(
         <I18nextProvider i18n={i18n}>
           <InputControl aria-label="Title" />
+          <InputControl aria-invalid aria-label="Invalid" />
           <DataFilter filters={[]} />
           <DataFilter filters={[]} size="sm" />
           <TextareaControl aria-label="Notes" />
@@ -87,14 +88,17 @@ test.for(["light", "dark"])(
       )
       .toBeTruthy();
     const shadow = "0px 1px 2px";
-    for (const selector of [
-      '[data-slot="input"]',
+    const fields = [
       '[data-slot="textarea"]',
       '[data-slot="markdown-editor"] [role="textbox"]',
       '[data-slot="select-trigger"]',
       '[data-slot="input-group"]:has(textarea)',
       '[data-slot="input-group"]:has(input)',
       '[data-slot="combobox-chips"]',
+    ];
+    for (const selector of [
+      '[data-slot="input"]',
+      ...fields,
       '[data-testid="outline"]',
     ]) {
       const style = surface(selector);
@@ -134,8 +138,26 @@ test.for(["light", "dark"])(
     input.focus();
     await expect
       .poll(() => appearance(input).boxShadow)
-      .toContain("0px 0px 0px 3px");
+      .toContain("0px 0px 0px 2px");
     const focused = appearance(input);
+    reference.style.color =
+      theme === "dark"
+        ? "color-mix(in oklab, var(--primary) 56%, white)"
+        : "color-mix(in srgb, var(--primary) 75%, white)";
+    expect(focused.borderColor).toBe(expected.color);
+    expect(focused.boxShadow).toContain(
+      theme === "dark" ? " / 0.18)" : " / 0.07)",
+    );
+    expect(focused.boxShadow).toContain(shadow);
+    for (const selector of fields) {
+      const field = host.querySelector<HTMLElement>(selector)!;
+      const control =
+        field.querySelector<HTMLElement>("input, textarea") ?? field;
+      control.focus();
+      await expect
+        .poll(() => appearance(field), { message: selector })
+        .toEqual(focused);
+    }
     for (const size of ["default", "sm"]) {
       const bar = host.querySelector(
         `[data-size="${size}"] [data-slot="data-filter-views"] > div`,
@@ -144,5 +166,15 @@ test.for(["light", "dark"])(
       bar.querySelector("input")!.focus();
       await expect.poll(() => appearance(bar)).toEqual(focused);
     }
+    const invalid = host.querySelector<HTMLInputElement>(
+      '[aria-label="Invalid"]',
+    )!;
+    const error = appearance(invalid);
+    expect(error.borderColor).not.toBe(idle.borderColor);
+    invalid.focus();
+    await Promise.all(
+      invalid.getAnimations().map((animation) => animation.finished),
+    );
+    expect(appearance(invalid)).toEqual(error);
   },
 );

@@ -39,7 +39,7 @@ const styles = tv({
     root: "@container min-w-0",
     pill: [
       controlSurfaceVariants(),
-      "flex min-w-0 items-center gap-0.5 rounded-full p-1 text-card-foreground transition-[color,box-shadow] duration-200 has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/30 group-data-[size=sm]/filter:py-[3px] @lg:py-0.5",
+      "flex min-w-0 items-center gap-0.5 rounded-full p-1 text-card-foreground transition-[color,box-shadow] duration-200 has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring/7 dark:has-[input:focus-visible]:ring-ring/18 group-data-[size=sm]/filter:py-[3px] @lg:py-0.5",
     ],
     actions: "hidden shrink-0 items-center @lg:flex",
     more: "group-data-[size=sm]/filter:size-6 text-foreground/75 @lg:hidden",
