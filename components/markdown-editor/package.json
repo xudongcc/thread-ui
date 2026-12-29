@@ -1,0 +1,42 @@
+{
+  "name": "@repo/markdown-editor",
+  "description": "A controlled Plate editor for Markdown with slash commands, block dragging, image insertion and optional streaming writing suggestions.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@ai-sdk/react": "4.0.181",
+    "@base-ui/react": "^1.8.0",
+    "@platejs/ai": "53.6.1",
+    "@platejs/basic-nodes": "53.0.0",
+    "@platejs/code-block": "53.0.0",
+    "@platejs/combobox": "53.0.0",
+    "@platejs/dnd": "53.3.8",
+    "@platejs/indent": "53.0.0",
+    "@platejs/link": "53.3.5",
+    "@platejs/list": "53.3.13",
+    "@platejs/markdown": "53.5.10",
+    "@platejs/media": "53.1.4",
+    "@platejs/slash-command": "53.0.0",
+    "@platejs/table": "53.0.9",
+    "@repo/button": "workspace:*",
+    "@repo/checkbox": "workspace:*",
+    "@repo/locales": "workspace:*",
+    "@repo/tooltip": "workspace:*",
+    "ai": "7.0.177",
+    "lucide-react": "^1.48.0",
+    "platejs": "53.6.4",
+    "react": "^19.3.0",
+    "react-dnd": "^16.0.1",
+    "react-dnd-touch-backend": "^16.0.1",
+    "react-dom": "^19.3.0",
+    "react-i18next": "^17.0.15",
+    "remark-gfm": "^4.0.1",
+    "tailwind-variants": "^4.2.1"
+  },
+  "devDependencies": {
+    "@repo/tsconfig": "workspace:*",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}

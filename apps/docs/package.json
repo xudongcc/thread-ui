@@ -17,6 +17,8 @@
     "@repo/attachment": "workspace:*",
     "@repo/default-theme": "workspace:*",
     "@repo/input": "workspace:*",
+    "@repo/markdown-editor": "workspace:*",
+    "@repo/markdown-input": "workspace:*",
     "@repo/resizable": "workspace:*",
     "@repo/sidebar": "workspace:*",
     "@repo/tabs": "workspace:*",

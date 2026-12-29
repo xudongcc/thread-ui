@@ -279,3 +279,57 @@ test("useDataView installs the filter, table, and its helper files under the hoo
     ),
   );
 });
+
+test("MarkdownInput installs the form shell around an independent MarkdownEditor", async () => {
+  const editor = await getItem("markdown-editor");
+  const input = await getItem("markdown-input");
+  assert.deepEqual(
+    input.registryDependencies,
+    ["field", "markdown-editor", "textarea"].map(
+      (name) => `https://thread-ui.vercel.app/r/${name}.json`,
+    ),
+  );
+  assert.deepEqual(
+    editor.registryDependencies,
+    ["button", "checkbox", "locales", "tooltip"].map(
+      (name) => `https://thread-ui.vercel.app/r/${name}.json`,
+    ),
+  );
+  for (const name of [
+    "platejs",
+    "@platejs/markdown",
+    "@platejs/ai",
+    "@ai-sdk/react",
+    "ai",
+    "react-dnd-touch-backend",
+  ]) {
+    assert.ok(
+      editor.dependencies.some((dep) => dep.startsWith(name + "@")),
+      name,
+    );
+  }
+  for (const file of [
+    "index.tsx",
+    "editor.tsx",
+    "slash-command.tsx",
+    "writing-menu.tsx",
+    "insert-images.ts",
+    "plugins.tsx",
+    "features.ts",
+    "blocks.tsx",
+  ]) {
+    assert.ok(
+      editor.files.some(
+        (item) =>
+          item.target === "components/thread-ui/markdown-editor/" + file,
+      ),
+      file,
+    );
+  }
+  for (const file of [...editor.files, ...input.files]) {
+    assert.doesNotMatch(
+      file.content,
+      /@\/app\/|@\/gql\/|useAbility|\/issues\/writing|\/projects\/writing/,
+    );
+  }
+});

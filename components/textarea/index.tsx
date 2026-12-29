@@ -10,6 +10,7 @@ import {
 } from "@/components/thread-ui/field";
 
 export { TextareaComponent as TextareaControl };
+export { textareaSurfaceVariants } from "./primitives";
 
 const descriptionVariants = tv({
   base: "",

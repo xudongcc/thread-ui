@@ -1,0 +1,53 @@
+---
+title: MarkdownEditor
+description: Edit a Markdown string in a document with Plate, slash commands and optional writing suggestions.
+---
+
+<Preview path="markdown-editor" />
+
+## Installation
+
+```sh
+pnpm dlx shadcn@latest add @thread-ui/markdown-editor
+```
+
+## Editing a document
+
+Pass the current Markdown string to `value` and update it from `onValueChange`.
+Set `label` to give the editing surface an accessible name. For a visible label
+and validation feedback, use [MarkdownInput](/docs/form/markdown-input).
+
+```tsx
+import { useState } from "react";
+import { MarkdownEditor } from "@/components/thread-ui/markdown-editor";
+
+export function Notes() {
+  const [value, setValue] = useState("## Notes");
+  return (
+    <MarkdownEditor label="Notes" value={value} onValueChange={setValue} />
+  );
+}
+```
+
+Plate loads on demand. Replacing the draft from outside resets selection and undo history.
+Passing the last emitted value back preserves both. Register the supplied English
+and Chinese resources under the `thread-ui` i18next namespace.
+
+## Options
+
+- `dnd` enables block handles and Alt + Shift + Arrow Up or Down. It defaults to true.
+- `slashCommand` enables the menu on empty paragraphs. It defaults to true. Use `placeholder` for the empty document.
+- `name` adds the Markdown to native form submissions. `readOnly` keeps the value in the form. `disabled` omits it.
+- `className` styles the outer container. `contentClassName` styles the editing surface and loading placeholder.
+
+## Images and writing
+
+Supply `onFiles(files, insert)` to handle pasted or dropped files and enable image selection.
+After upload, call `insert([{ url, filename }])` to insert images at the original selection.
+Set `imageAccept` to restrict the file chooser or `dropZoneRef` to receive drops over a larger area.
+
+Supply `onSuggest(action, text, signal)` to enable suggestions for selected text.
+Return a Promise resolving to an AI SDK UI message stream Response. Forward the
+abort signal to the request. The actions are `POLISH`, `REWRITE` and `CONTINUE`.
+The user can cancel the preview, retry, or apply the completed text as one undoable edit.
+The application chooses the endpoint and handles permissions.

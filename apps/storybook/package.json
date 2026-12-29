@@ -50,6 +50,8 @@
     "@repo/layout": "workspace:*",
     "@repo/list": "workspace:*",
     "@repo/locales": "workspace:*",
+    "@repo/markdown-editor": "workspace:*",
+    "@repo/markdown-input": "workspace:*",
     "@repo/message": "workspace:*",
     "@repo/message-scroller": "workspace:*",
     "@repo/number-input": "workspace:*",

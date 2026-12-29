@@ -1,0 +1,45 @@
+---
+title: MarkdownInput
+description: A controlled Markdown input with a label, helper text and validation feedback.
+---
+
+<Preview path="markdown-input" />
+
+## Installation
+
+```sh
+pnpm dlx shadcn@latest add @thread-ui/markdown-input
+```
+
+The registry installs [MarkdownEditor](/docs/form/markdown-editor), Field and Textarea.
+
+## Using the field
+
+```tsx
+import { useState } from "react";
+import { MarkdownInput } from "@/components/thread-ui/markdown-input";
+
+export function Description() {
+  const [value, setValue] = useState("");
+  return (
+    <MarkdownInput
+      name="description"
+      label="Description"
+      description="Use up to 200 characters."
+      value={value}
+      onValueChange={setValue}
+      error={value.length > 200 ? "Shorten the description." : undefined}
+      dnd={false}
+    />
+  );
+}
+```
+
+`MarkdownInputProps` extends `MarkdownEditorProps`. The label is visible above
+the editor. An `error` replaces the optional `description` and marks the editor
+invalid. Screen readers receive the message along with any external
+`aria-describedby` references. Use `className` on the field and
+`contentClassName` for the editable area.
+
+Use `onFiles` and `onSuggest` to connect application services. Keep attachment
+lists, validation rules and submission in the surrounding form.
