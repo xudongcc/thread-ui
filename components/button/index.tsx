@@ -4,15 +4,21 @@ import { tv } from "tailwind-variants";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { Loader2Icon } from "lucide-react";
 import type { VariantProps } from "tailwind-variants";
-import { mergeClassName } from "@/components/thread-ui/common";
+import {
+  controlSurfaceVariants,
+  mergeClassName,
+} from "@/components/thread-ui/common";
 
 export const buttonVariants = tv({
   base: "group/button relative inline-flex shrink-0 items-center justify-center rounded-2xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   variants: {
     variant: {
-      default: "bg-primary text-primary-foreground hover:bg-primary/80",
-      outline:
-        "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-transparent dark:hover:bg-input/30",
+      default:
+        "bg-primary text-primary-foreground shadow-xs hover:bg-primary/80",
+      outline: [
+        controlSurfaceVariants(),
+        "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+      ],
       secondary:
         "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
       ghost:
@@ -41,7 +47,7 @@ export const buttonVariants = tv({
 
 // Scope the implicit variant to the DOM so portalled dialogs keep their own defaults.
 const cardActionDefaults = tv({
-  base: "[[data-slot=card-action]_&]:bg-transparent [[data-slot=card-action]_&]:text-inherit [[data-slot=card-action]_&]:hover:bg-muted [[data-slot=card-action]_&]:hover:text-foreground [[data-slot=card-action]_&]:aria-expanded:bg-muted [[data-slot=card-action]_&]:aria-expanded:text-foreground dark:[[data-slot=card-action]_&]:hover:bg-muted/50",
+  base: "[[data-slot=card-action]_&]:bg-transparent [[data-slot=card-action]_&]:shadow-none [[data-slot=card-action]_&]:text-inherit [[data-slot=card-action]_&]:hover:bg-muted [[data-slot=card-action]_&]:hover:text-foreground [[data-slot=card-action]_&]:aria-expanded:bg-muted [[data-slot=card-action]_&]:aria-expanded:text-foreground dark:[[data-slot=card-action]_&]:hover:bg-muted/50",
 });
 
 export type ButtonProps = ButtonPrimitive.Props &

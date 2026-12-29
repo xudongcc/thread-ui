@@ -62,7 +62,12 @@ export const Link: Story = {
   play: testOnly(async ({ canvas }) => {
     const link = canvas.getByRole("button", { name: "Settings" });
     await expect(link).toHaveAttribute("href", "#settings");
-    await expect(link).toHaveClass("size-10", "border-border");
+    await expect(link).toHaveClass(
+      "size-10",
+      "border-input",
+      "bg-card",
+      "shadow-xs",
+    );
     await expect(link).not.toHaveClass("size-9");
   }),
 };

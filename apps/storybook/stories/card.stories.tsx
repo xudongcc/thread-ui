@@ -161,7 +161,7 @@ export const NarrowHeader: StoryObj<typeof meta> = {
       .getBoundingClientRect();
     await expect(
       canvas.getByRole("button", { name: "Add sub-issue" }),
-    ).toHaveClass("border-border");
+    ).toHaveClass("border-input", "bg-card", "shadow-xs");
     const description = canvas
       .getByText(/Track progress/)
       .getBoundingClientRect();
