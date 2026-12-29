@@ -35,6 +35,8 @@
     "views": {
       "choose": "Choose view",
       "current": "View: {{name}}",
+      "showFilters": "Show view filters",
+      "hideFilters": "Hide view filters",
       "reset": "Reset view",
       "save": "Save",
       "cancel": "Cancel",

@@ -178,7 +178,6 @@ const triggerVariants = tv({
   base: "hover:bg-muted/50 active:bg-foreground/10 active:transition-none cursor-pointer text-start select-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
 });
 const popupVariants = tv({ base: "w-max max-w-(--anchor-width)" });
-const optionVariants = tv({ base: "min-h-10" });
 
 export type ListSelectProps<Value extends string> = Pick<
   Select.Root.Props<Value>,
@@ -222,7 +221,7 @@ export function ListSelect<Value extends string>({
       </ListItem>
       <SelectContent align="end" className={popupVariants()}>
         {items.map(({ value, label }) => (
-          <SelectItem key={value} className={optionVariants()} value={value}>
+          <SelectItem key={value} value={value}>
             {label}
           </SelectItem>
         ))}

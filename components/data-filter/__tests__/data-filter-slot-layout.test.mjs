@@ -23,6 +23,9 @@ const dataFilterIndex = read("components/data-filter/index.tsx");
 const dataFilter = read("components/data-filter/data-filter.tsx");
 const typesIndex = read("components/data-filter/types/index.ts");
 const search = read("components/data-filter/components/data-filter-search.tsx");
+const display = read(
+  "components/data-filter/components/data-filter-display.tsx",
+);
 const sort = read("components/data-filter/components/data-filter-sort.tsx");
 const operatorSelect = read(
   "components/data-filter/components/data-filter-operator-select.tsx",
@@ -117,18 +120,9 @@ const asyncSelectExample = read(
 const dataFilterExample = read("apps/docs/examples/data-filter.tsx");
 
 assert.ok(dataFilter.includes('data-slot="data-filter"'));
-assert.ok(
-  dataFilter.includes(
-    "has-[>[data-slot=data-filter-sort]]:grid-cols-[minmax(0,1fr)_auto]",
-  ),
-);
-assert.ok(dataFilter.includes("*:data-[slot=data-filter-search]:min-w-0"));
-assert.ok(
-  dataFilter.includes("*:data-[slot=data-filter-sort]:justify-self-end"),
-);
-assert.ok(
-  dataFilter.includes("*:data-[slot=data-filter-tag-list]:col-span-full"),
-);
+assert.ok(dataFilter.includes("<DataFilterViewBar"));
+assert.ok(!dataFilter.includes("withViews"));
+assert.ok(search.includes('data-slot="data-filter-scroll"'));
 assert.ok(dataFilter.includes("export interface DataFilterProps"));
 assert.ok(!dataFilter.includes("DataFilterLocaleInput"));
 assert.ok(!dataFilter.includes("locale?:"));
@@ -160,11 +154,11 @@ assert.ok(search.includes("export interface DataFilterSearchProps"));
 assert.ok(search.includes("placeholder?: string;"));
 assert.ok(!search.includes("disabled?:"));
 assert.ok(!search.includes("className?:"));
-assert.ok(sort.includes('data-slot="data-filter-sort"'));
+assert.ok(display.includes('data-slot="data-filter-display"'));
 assert.ok(sort.includes("export interface DataFilterSortProps"));
-assert.ok(sort.includes("interface DataFilterSortViewProps"));
+assert.ok(display.includes("<DataFilterSort {...sort} />"));
 assert.ok(sort.includes("getDataFilterSortOptionByKey"));
-assert.ok(sort.includes('className="w-64 p-0"'));
+assert.ok(display.includes('sortPopup: "w-64 p-0"'));
 assert.ok(operatorSelect.includes("interface DataFilterOperatorSelectProps"));
 assert.ok(
   operatorSelect.includes('import { useTranslation } from "react-i18next";'),
@@ -197,11 +191,9 @@ assert.ok(!tagList.includes("useThreadUITranslation"));
 assert.ok(
   tagList.includes('import { Button } from "@/components/thread-ui/button";'),
 );
-assert.ok(
-  tagList.includes('<Button size="xs" type="button" variant="secondary">'),
-);
+assert.ok(tagList.includes('<Button size="xs" type="button" variant="ghost">'));
 assert.ok(tagList.includes('<DropdownMenuContent className="w-64">'));
-assert.ok(tagItem.includes("<DataFilterPopoverContent aria-label={label}>"));
+assert.match(tagItem, /<DataFilterPopoverContent\b[^>]*aria-label=\{label\}/);
 assert.ok(tagItem.includes("interface DataFilterTagItemProps"));
 assert.ok(tagItem.includes("useDataFilterContext"));
 assert.ok(tagItem.includes('import { useTranslation } from "react-i18next";'));
@@ -221,8 +213,8 @@ assert.ok(tagItem.includes("<TooltipProvider>"));
 assert.ok(tagItem.includes("<Tooltip>"));
 assert.ok(tagItem.includes("<TooltipTrigger"));
 assert.ok(tagItem.includes("<TooltipContent"));
-assert.ok(tagItem.includes('className="max-w-72 min-w-0"'));
-assert.ok(tagItem.includes('className="truncate"'));
+assert.ok(tagItem.includes('standalone: "max-w-72 min-w-0"'));
+assert.ok(tagItem.includes('text: "truncate"'));
 assert.ok(tagItem.includes("{labelValue}</TooltipContent>"));
 
 assert.ok(defaultField.includes("<DataFilterDefaultNumberInputField"));
@@ -297,9 +289,9 @@ assert.ok(!defaultDatePickerField.includes("value: unknown;"));
 assert.ok(defaultDatePickerField.includes('mode="single"'));
 assert.ok(defaultDatePickerField.includes('operator === "$between"'));
 assert.ok(defaultDatePickerField.includes('mode="range"'));
-assert.ok(defaultDatePickerField.includes("selected={selectedRange}"));
+assert.ok(defaultDatePickerField.includes("selected={{ from, to }}"));
 assert.ok(defaultDatePickerField.includes("selected={selected}"));
-assert.ok(defaultDatePickerField.includes("defaultMonth={selected}"));
+assert.ok(defaultDatePickerField.includes("defaultMonth={selected ?? month}"));
 assert.ok(defaultDatePickerField.includes("disabled={disabled}"));
 assert.ok(defaultNumberInputField.includes("<NumberInput"));
 assert.ok(
@@ -402,7 +394,12 @@ assert.ok(getOperatorLabel.includes('"dataFilter.operators.$between"'));
 assert.ok(!getOperatorLabel.includes("defaultValue"));
 assert.ok(!getOperatorLabel.includes("dataFilter.operators." + "$" + "{"));
 assert.ok(dateValue.includes("getDataFilterDateRangeValue"));
-assert.ok(dateValue.includes("toISOString"));
+assert.ok(dateValue.includes('format("YYYY-MM-DD")'));
+assert.ok(
+  read("components/data-filter/utils/data-filter-date-time.ts").includes(
+    "toISOString",
+  ),
+);
 assert.ok(defaultRenderValue.includes("getDataFilterDefaultRenderValue"));
 assert.ok(defaultRenderValue.includes("formatDataFilterDateValue"));
 assert.ok(createCondition.includes('operator === "$between"'));
@@ -415,7 +412,7 @@ assert.ok(isEmptyDataFilterValue.includes("getDataFilterBetweenValue"));
 assert.ok(tagItem.includes("getDataFilterDefaultRenderValue"));
 assert.ok(tagItem.includes("isEmptyDataFilterValue(fieldValue)"));
 assert.ok(!packageJson.includes('"@repo/date-picker": "workspace:*"'));
-assert.ok(!packageJson.includes('"@repo/select": "workspace:*"'));
+assert.ok(packageJson.includes('"@repo/select": "workspace:*"'));
 assert.ok(packageJson.includes('"@repo/app-provider": "workspace:*"'));
 assert.ok(packageJson.includes('"react-i18next":'));
 assert.ok(
@@ -485,6 +482,6 @@ assert.ok(!dataFilterExample.includes("icon:"));
 assert.ok(dataFilterExample.includes('field: "age"'));
 assert.ok(dataFilterExample.includes('defaultOperator: "$between"'));
 assert.ok(dataFilterExample.includes('field: "createdAt"'));
-assert.ok(dataFilterExample.includes('"2025-03-01T00:00:00.000Z"'));
-assert.ok(dataFilterExample.includes('"2025-03-15T00:00:00.000Z"'));
+assert.ok(dataFilterExample.includes('"2025-03-01"'));
+assert.ok(dataFilterExample.includes('"2025-03-15"'));
 assert.ok(dataFilterExample.includes("$between: [18, 30]"));

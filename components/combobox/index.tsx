@@ -5,7 +5,10 @@ import { useTranslation } from "react-i18next";
 import * as React from "react";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
-import { mergeClassName } from "@/components/thread-ui/common";
+import {
+  dropdownItemVariants,
+  mergeClassName,
+} from "@/components/thread-ui/common";
 
 import { Button } from "@/components/thread-ui/button";
 import {
@@ -34,7 +37,10 @@ const comboboxListVariants = tv({
   base: "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0",
 });
 const comboboxItemVariants = tv({
-  base: "relative flex min-h-7 w-full cursor-default items-center gap-2 rounded-xl py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  base: [
+    dropdownItemVariants(),
+    "relative flex w-full cursor-default items-center gap-2 rounded-xl py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  ],
 });
 const indicatorVariants = tv({
   base: "pointer-events-none absolute right-2 flex size-4 items-center justify-center",

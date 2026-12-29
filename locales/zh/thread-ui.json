@@ -35,6 +35,8 @@
     "views": {
       "choose": "选择视图",
       "current": "当前视图：{{name}}",
+      "showFilters": "显示视图筛选条件",
+      "hideFilters": "隐藏视图筛选条件",
       "reset": "重置视图",
       "save": "保存",
       "cancel": "取消",
@@ -335,8 +337,8 @@
     "clearSelection": "清除选择"
   },
   "saveBar": {
-    "unsaved": "有未保存的更改",
-    "discard": "放弃更改",
+    "unsaved": "未保存的更改",
+    "discard": "放弃",
     "save": "保存"
   }
 }

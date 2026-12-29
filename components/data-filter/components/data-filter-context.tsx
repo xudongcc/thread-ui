@@ -62,10 +62,8 @@ const getFilterGroups = (
 ): DataFilterGroups => {
   return filters.reduce<DataFilterGroups>(
     (groups, item) => {
-      if (
-        visibleFields.has(item.field) ||
-        !isEmptyDataFilterValue(values[item.field])
-      ) {
+      // Drafts include incomplete ranges until the editor closes.
+      if (visibleFields.has(item.field) || values[item.field] !== undefined) {
         groups.visibleFilters.push(item);
       } else {
         groups.hiddenFilters.push(item);
@@ -77,14 +75,6 @@ const getFilterGroups = (
       visibleFilters: [],
       hiddenFilters: [],
     },
-  );
-};
-
-const getActiveFields = (values: Record<string, unknown>) => {
-  return new Set(
-    Object.entries(values)
-      .filter(([, value]) => !isEmptyDataFilterValue(value))
-      .map(([field]) => field),
   );
 };
 
@@ -131,9 +121,8 @@ export const DataFilterProvider: FC<DataFilterProviderProps> = ({
   const filterValues = isFieldControlled
     ? (controlledValue?.filter ?? value.filter)
     : draftFilterValues;
-  const [visibleFields, setVisibleFields] = useState(() => {
-    return getActiveFields(value.filter);
-  });
+  // Active conditions are visible from their values. Only track newly opened editors here.
+  const [visibleFields, setVisibleFields] = useState(() => new Set<string>());
   const filterGroups = useMemo(
     () => getFilterGroups(filters, filterValues, visibleFields),
     [filters, filterValues, visibleFields],
@@ -175,8 +164,12 @@ export const DataFilterProvider: FC<DataFilterProviderProps> = ({
         return mergedValues;
       });
       setVisibleFields(
-        (currentFields) =>
-          new Set([...currentFields, ...getActiveFields(hydratedValues)]),
+        (fields) =>
+          new Set(
+            [...fields].filter((field) =>
+              isEmptyDataFilterValue(hydratedValues[field]),
+            ),
+          ),
       );
     }
   }

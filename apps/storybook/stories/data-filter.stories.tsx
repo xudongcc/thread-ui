@@ -47,7 +47,7 @@ const meta = {
       ...exampleParameters.docs,
       description: {
         component:
-          "Search, typed filter chips, and sorting in one toolbar. Search commits on Enter or blur. These examples show the resulting query object below the controls.",
+          "Search, typed filter chips, and sorting in one toolbar. Search updates after 500 ms of inactivity. Enter, blur, and clearing the input apply immediately. These examples show the resulting query object below the controls.",
       },
     },
   },
@@ -65,7 +65,8 @@ export const SavedViews: Story = {
     const body = within(canvasElement.ownerDocument.body);
     const picker = canvas.getByRole("button", { name: "View: All" });
     await userEvent.click(picker);
-    await body.findByRole("menuitemradio", { name: /Launch/ });
+    const view = await body.findByRole("menuitemradio", { name: /Launch/ });
+    await expect(view.offsetHeight).toBe(36);
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(picker).toHaveFocus());
     await userEvent.keyboard("{Enter}");
@@ -119,6 +120,61 @@ export const SavedViews: Story = {
     await expect(canvas.getByPlaceholderText("Search projects...")).toHaveValue(
       "Launch plan",
     );
+    await userEvent.click(
+      canvas.getByRole("button", { name: "View: Planning" }),
+    );
+    await userEvent.click(
+      await body.findByRole("menuitemradio", { name: "Active" }),
+    );
+    const status = () =>
+      canvas.queryByRole("button", { name: "Status contains Active" });
+    await expect(status()).not.toBeInTheDocument();
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Show view filters" }),
+    );
+    await expect(status()).toBeVisible();
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Hide view filters" }),
+    );
+    await expect(status()).not.toBeInTheDocument();
+    await expect(
+      canvas.queryByRole("button", { name: "Reset view" }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Show view filters" }),
+    );
+    await userEvent.click(
+      canvas.getByRole("combobox", { name: "Search projects..." }),
+    );
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Clear filters" }),
+    );
+    await waitFor(() =>
+      expect(
+        canvas.queryByRole("button", { name: /^Status/ }),
+      ).not.toBeInTheDocument(),
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Reset view" }));
+    await expect(
+      canvas.getByRole("button", { name: "Show view filters" }),
+    ).toBeVisible();
+    const input = canvas.getByRole("combobox", { name: "Search projects..." });
+    await userEvent.click(input);
+    await userEvent.keyboard("{Backspace}");
+    await expect(body.queryByRole("dialog")).not.toBeInTheDocument();
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Show view filters" }),
+    );
+    await userEvent.click(input);
+    await userEvent.keyboard("{Backspace}");
+    await body.findByRole("dialog", { name: "Status" });
+    await userEvent.keyboard("{Backspace}");
+    await waitFor(() => expect(status()).not.toBeInTheDocument());
+    await waitFor(() => expect(input).toHaveFocus());
+    await userEvent.click(canvas.getByRole("button", { name: "Reset view" }));
+    await expect(
+      canvas.getByRole("button", { name: "Show view filters" }),
+    ).toBeVisible();
   }),
 };
 
@@ -193,10 +249,28 @@ export const Search: Story = {
   play: testOnly(async ({ canvas, userEvent }) => {
     await userEvent.type(
       canvas.getByPlaceholderText("Search projects..."),
-      "Thread{Enter}",
+      "Thread",
     );
+    await waitFor(() =>
+      expect(canvas.getByLabelText("Filter value")).toHaveTextContent(
+        '"query": "Thread"',
+      ),
+    );
+  }),
+};
+export const Small: Story = {
+  parameters: filterParameters(searchSource),
+  args: { size: "sm", filters: noFilters },
+  play: testOnly(async ({ canvas, userEvent }) => {
+    const input = canvas.getByRole("combobox", { name: "Search projects..." });
+    await userEvent.click(input);
+    await expect(input).toHaveFocus();
+    await expect(input).toHaveStyle({ fontSize: "14px" });
+    const root = input.closest('[data-slot="data-filter"]');
+    await expect(root?.getBoundingClientRect().height).toBe(32);
+    await userEvent.type(input, "Launch{Enter}");
     await expect(canvas.getByLabelText("Filter value")).toHaveTextContent(
-      '"query": "Thread"',
+      '"query": "Launch"',
     );
   }),
 };
@@ -220,7 +294,17 @@ export const Sort: Story = {
     },
   },
 };
-export const Loading: Story = { args: { loading: true } };
+export const Loading: Story = {
+  args: { loading: true },
+  play: testOnly(async ({ canvas }) => {
+    const input = canvas.getByPlaceholderText("Search projects...");
+    const spinner = canvas.getByRole("status");
+    await expect(input).toBeEnabled();
+    await expect(spinner.getBoundingClientRect().left).toBeGreaterThan(
+      input.getBoundingClientRect().left,
+    );
+  }),
+};
 export const FiltersOnly: Story = { args: { search: false } };
 export const AsyncOptions: Story = {
   parameters: filterParameters(asyncSource),

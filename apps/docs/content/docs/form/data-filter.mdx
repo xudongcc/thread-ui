@@ -127,10 +127,29 @@ const filters: DataFilterField[] = [
 
 ## Saved views
 
-Pass `views` to put a view picker beside search and sort. Each item has a stable
+Pass `loading` while fetching results. The spinner appears just before the display controls. The search icon and input remain usable. Keep the previous rows visible while refreshing the same list.
+
+Search, filter tags and display controls share one bar. Click the search icon or input to choose a filter. Tags scroll horizontally on narrow screens. Pass `views` to add a view picker at the start of the bar. Each item has a stable
 ID, a name, and a saved `DataFilterValue`. The application owns the items,
 selected ID, permissions, and persistence. Existing filters without `views` keep
 their layout and behavior.
+
+The eye button shows or hides filter tags that match the selected view. These filters
+stay applied when collapsed. Search text and temporary changes remain visible.
+When the search bar has focus, Clear removes the search text. Provide `views.onClear`
+to also clear visible tags. Its argument contains the collapsed filters to retain.
+Reset reapplies the selected view, including its sort and columns.
+
+Use `views.fixedFilters` for conditions enforced by the current list scope, such
+as `[{ label: "Archive status", value: "Active" }]`. The eye button reveals
+these read-only tags even when `value.filter` is empty. The application applies
+the scope to its request. These labels stay out of the saved filter value.
+
+With an empty search, press `Backspace` to open the last visible editable tag.
+Press `Backspace` again to remove the whole condition, including all selected
+values, and return focus to search. Clicking a tag also opens it for removal.
+Press `Escape` to cancel. Fixed and collapsed tags are skipped. Text inputs in
+the editor keep their normal editing behavior.
 
 ```tsx
 import { useState } from "react";
@@ -380,11 +399,11 @@ listed below.
 
 ### DataFilterProps
 
-The root component props for the data filter.
+Use the default size on list pages. Set `size="sm"` for a compact 32px bar inside a popover. Both sizes use 14px text.
 
 <AutoTypeTable
   path="../../components/data-filter/data-filter.tsx"
-  type={`Pick<DataFilterProps, 'className' | 'loading' | 'filters' | 'search' | 'sort' | 'columns' | 'views' | 'value' | 'defaultValue' | 'onChange'>`}
+  type={`Pick<DataFilterProps, 'className' | 'size' | 'loading' | 'filters' | 'search' | 'sort' | 'columns' | 'views' | 'value' | 'defaultValue' | 'onChange'>`}
 />
 
 ### DataFilterViews
@@ -495,11 +514,13 @@ Configuration for a built-in multi-select filter. `options` accepts a static arr
 
 ### DataFilterSearchProps
 
-Configuration for the integrated search input.
+The placeholder also names the input for screen readers, even when filter chips hide it. Search applies 500 ms after typing stops. Enter, blur, and clearing the input apply immediately. Composition text is held until confirmed. Set `search.debounceMs` to `0` for immediate updates.
+
+For a search-only bar (`filters={[]}`) inside a combobox, pass the combobox input as `search.inputComponent` so it retains keyboard navigation.
 
 <AutoTypeTable
   path="../../components/data-filter/components/data-filter-search.tsx"
-  type={`Pick<DataFilterSearchProps, 'placeholder' | 'maxLength'>`}
+  type={`Pick<DataFilterSearchProps, 'placeholder' | 'maxLength' | 'debounceMs' | 'inputComponent'>`}
 />
 
 ### DataFilterSortProps

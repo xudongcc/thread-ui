@@ -71,7 +71,9 @@ export const ChooseOption: Story = {
     await userEvent.click(canvas.getByRole("combobox", { name: "Framework" }));
     // The popup is portalled outside the story canvas.
     const body = within(canvasElement.ownerDocument.body);
-    await userEvent.click(await body.findByRole("option", { name: "Vue" }));
+    const option = await body.findByRole("option", { name: "Vue" });
+    await expect(option.offsetHeight).toBe(36);
+    await userEvent.click(option);
     await expect(canvas.getByRole("combobox")).toHaveTextContent("Vue");
     await expect(args.onValueChange).toHaveBeenCalledWith(
       "vue",

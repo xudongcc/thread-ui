@@ -46,10 +46,27 @@ import {
 
 ### Responsive Layout
 
-The dialog automatically adapts to different screen sizes:
+Below a viewport width of `48rem`, every size opens as a bottom sheet inset
+by 8px on the left, right and bottom. At `48rem` and above, the dialog is
+centered with at least 1rem on either side. The height is capped at `80vh`.
 
-- **Mobile**: Appears near the bottom with an 8px inset on the left, right, and bottom, keeping the rounded corners visible
-- **Desktop**: Displays as a centered modal dialog
+Set `size` on `DialogContent` to choose the maximum desktop width.
+
+| Size           | Maximum width |
+| -------------- | ------------- |
+| `sm`           | 24rem         |
+| `md` (default) | 28rem         |
+| `lg`           | 36rem         |
+| `xl`           | 48rem         |
+
+```tsx
+<DialogContent size="xl">
+  <DialogHeader>
+    <DialogTitle>Select issues</DialogTitle>
+  </DialogHeader>
+  <IssuePicker />
+</DialogContent>
+```
 
 ## Examples
 

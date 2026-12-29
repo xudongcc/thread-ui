@@ -30,7 +30,9 @@ export const Default: StoryObj = {
     const input = canvas.getByRole("combobox", { name: "City" });
     await userEvent.type(input, "Lis");
     const body = within(document.body);
-    await userEvent.click(await body.findByRole("option", { name: "Lisbon" }));
+    const option = await body.findByRole("option", { name: "Lisbon" });
+    await expect(option.offsetHeight).toBe(36);
+    await userEvent.click(option);
     await waitFor(() => expect(body.queryByRole("listbox")).toBeNull());
     await expect(input).toHaveValue("Lisbon");
   }),

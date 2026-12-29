@@ -13,7 +13,6 @@
     "@repo/dialog": "workspace:*",
     "@repo/dropdown-menu": "workspace:*",
     "@repo/input": "workspace:*",
-    "@repo/input-group": "workspace:*",
     "@repo/number-input": "workspace:*",
     "@repo/popover": "workspace:*",
     "@repo/radio-group": "workspace:*",

@@ -2,8 +2,10 @@ import {
   CirclePlus,
   CircleX,
   Ellipsis,
+  Eye,
+  EyeOff,
   RefreshCw,
-  RotateCcw,
+  Repeat2,
 } from "lucide-react";
 import { isEqual } from "lodash-es";
 import { useState } from "react";
@@ -16,28 +18,70 @@ import type { ViewAction } from "./data-filter-view-dialog";
 import type { DataFilterValue, DataFilterView } from "../types";
 import type { ResolvedDataFilterViews } from "../use-data-filter-views";
 import type { ReactNode } from "react";
+import { Spinner } from "@/components/thread-ui/spinner";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/thread-ui/tooltip";
+import { Button } from "@/components/thread-ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/thread-ui/dropdown-menu";
-import { Button } from "@/components/thread-ui/button";
 
 const styles = tv({
   slots: {
     root: "@container min-w-0",
-    pill: "flex min-w-0 items-center gap-0.5 rounded-full border border-foreground/12 bg-popover p-1 text-popover-foreground shadow-[0_1px_3px_#0000000a,0_4px_14px_#00000006] transition-shadow has-[input:focus]:border-foreground/30 has-[input:focus]:shadow-md @lg:py-0.5",
+    pill: "flex min-w-0 items-center gap-0.5 rounded-full border border-foreground/12 bg-popover p-1 text-popover-foreground shadow-[0_1px_3px_#0000000a,0_4px_14px_#00000006] transition-shadow has-[input:focus]:border-foreground/30 group-data-[size=default]/filter:has-[input:focus]:shadow-md group-data-[size=sm]/filter:py-[3px] group-data-[size=sm]/filter:shadow-none @lg:py-0.5",
     actions: "hidden shrink-0 items-center @lg:flex",
-    more: "text-foreground/75 @lg:hidden",
+    more: "group-data-[size=sm]/filter:size-6 text-foreground/75 @lg:hidden",
+    spinner:
+      "mx-1 shrink-0 text-foreground/65 group-data-[size=sm]/filter:size-3.5",
     search: "group/search flex min-w-0 flex-1 items-center",
-    clear:
-      "hidden text-foreground/65 group-focus-within/search:inline-flex @lg:inline-flex",
-    reset: "text-foreground/75",
-    save: "h-7 rounded-full px-2 text-[13px]",
+    action: "group-data-[size=sm]/filter:size-6 text-foreground/75",
+    save: "h-7 group-data-[size=sm]/filter:h-6 rounded-full px-2 text-sm",
     menu: "w-auto min-w-40 rounded-2xl ring-foreground/10",
   },
 })();
+
+function ViewActionButton({
+  label,
+  children,
+  onClick,
+  disabled,
+}: {
+  label: string;
+  children: ReactNode;
+  onClick: () => void;
+  disabled?: boolean;
+}) {
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <Button
+              aria-label={label}
+              className={styles.action()}
+              disabled={disabled}
+              size="icon-sm"
+              type="button"
+              variant="ghost"
+              onClick={onClick}
+            >
+              {children}
+            </Button>
+          }
+        />
+        <TooltipContent>{label}</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  );
+}
 
 export function DataFilterViewBar({
   views,
@@ -45,17 +89,25 @@ export function DataFilterViewBar({
   children,
   defaultColumns,
   display,
+  loading,
+  expanded,
+  onToggleFilters,
+  onClear,
 }: {
-  views: ResolvedDataFilterViews;
+  expanded: boolean;
+  onToggleFilters?: () => void;
+  onClear?: () => void;
+  views?: ResolvedDataFilterViews;
   value: DataFilterValue;
   children: ReactNode;
   defaultColumns?: Array<string>;
   display?: ReactNode;
+  loading?: boolean;
 }) {
   const { t } = useTranslation("thread-ui");
   const [dialog, setDialog] = useState<{ action: ViewAction; id: string }>();
-  const { selected } = views;
-  const target = dialog && views.items.find((item) => item.id === dialog.id);
+  const selected = views?.selected;
+  const target = dialog && views?.items.find((item) => item.id === dialog.id);
   function comparable(input: DataFilterValue) {
     return { ...input, columns: input.columns ?? defaultColumns };
   }
@@ -65,12 +117,13 @@ export function DataFilterViewBar({
       comparable(value),
       comparable(normalizeDataFilterValue(selected.value)),
     );
-  const canUpdate = selected && !selected.readOnly && views.onUpdate;
-  const disabled = views.disabled || selected?.disabled;
+  const canUpdate = selected && !selected.readOnly && views?.onUpdate;
+  const disabled = views?.disabled || selected?.disabled;
   function show(action: ViewAction, item: DataFilterView) {
     setDialog({ action, id: item.id });
   }
   function actions(item: DataFilterView, mobile: boolean) {
+    if (!views) return null;
     return (
       <DropdownMenu>
         <DropdownMenuTrigger
@@ -116,7 +169,7 @@ export function DataFilterViewBar({
           )}
           {mobile && (
             <DropdownMenuItem onClick={() => views.onSelect(item)}>
-              <RotateCcw />
+              <Repeat2 />
               {t("dataFilter.views.reset")}
             </DropdownMenuItem>
           )}
@@ -127,44 +180,49 @@ export function DataFilterViewBar({
   return (
     <div className={styles.root()} data-slot="data-filter-views">
       <div className={styles.pill()}>
-        <DataFilterViewPicker views={views} onAction={show} />
+        {views && <DataFilterViewPicker views={views} onAction={show} />}
         <div className={styles.search()}>
           {children}
-          {views.onClear && (
-            <Button
-              aria-label={t("dataFilter.views.clear")}
-              className={styles.clear()}
-              size="icon-sm"
-              type="button"
-              variant="ghost"
-              onClick={views.onClear}
+          {onClear && (
+            <ViewActionButton
+              label={t("dataFilter.views.clear")}
+              onClick={onClear}
             >
               <CircleX />
-            </Button>
+            </ViewActionButton>
           )}
         </div>
+        {loading && <Spinner className={styles.spinner()} />}
         {display}
-        {dirty && (
+        {onToggleFilters && (
+          <ViewActionButton
+            label={
+              expanded
+                ? t("dataFilter.views.hideFilters")
+                : t("dataFilter.views.showFilters")
+            }
+            onClick={onToggleFilters}
+          >
+            {expanded ? <EyeOff /> : <Eye />}
+          </ViewActionButton>
+        )}
+        {views && dirty && (
           <>
             <div className={styles.actions()}>
-              <Button
-                aria-label={t("dataFilter.views.reset")}
-                className={styles.reset()}
+              <ViewActionButton
                 disabled={disabled}
-                size="icon-sm"
-                type="button"
-                variant="ghost"
+                label={t("dataFilter.views.reset")}
                 onClick={() => views.onSelect(selected)}
               >
-                <RotateCcw />
-              </Button>
+                <Repeat2 />
+              </ViewActionButton>
               {(canUpdate || views.onCreate) && actions(selected, false)}
             </div>
             {actions(selected, true)}
           </>
         )}
       </div>
-      {dialog && target && (
+      {views && dialog && target && (
         <DataFilterViewDialog
           action={dialog.action}
           selected={target}

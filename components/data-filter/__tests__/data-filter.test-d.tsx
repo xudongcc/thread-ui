@@ -422,7 +422,13 @@ const InvalidDataFilterDefaultSelectFieldValue = () => (
 );
 
 const search: DataFilterSearchProps = {
+  debounceMs: 500,
   placeholder: "Search...",
+};
+
+const invalidSearchWithLabel: DataFilterSearchProps = {
+  // @ts-expect-error The placeholder supplies the accessible name.
+  "aria-label": "Find customers",
 };
 
 const invalidSearchWithDisabled: DataFilterSearchProps = {
@@ -696,6 +702,7 @@ export {
   invalidFilterWithoutType,
   invalidSearchWithChange,
   invalidSearchWithClassName,
+  invalidSearchWithLabel,
   invalidSearchWithDisabled,
   invalidSearchWithBlur,
   invalidSearchWithLeading,

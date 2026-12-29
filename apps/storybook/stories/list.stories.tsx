@@ -88,6 +88,10 @@ export const Settings: Story = {
     await userEvent.keyboard("{Enter}");
     const current = await body.findByRole("option", { name: "English" });
     await waitFor(() => expect(current).toHaveFocus());
+    await expect(current.offsetHeight).toBe(36);
+    const options = current.parentElement!;
+    await expect(options).toHaveStyle({ padding: "4px" });
+    await expect(options.offsetHeight).toBe(2 * 36 + 8);
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await waitFor(() => expect(row).toHaveTextContent("中文"));
     await waitFor(() => expect(row).toHaveFocus());

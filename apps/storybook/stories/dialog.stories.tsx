@@ -20,6 +20,7 @@ const meta = {
   id: "components-dialog",
   title: "Feedback/Dialog",
   component: DialogContent,
+  argTypes: { size: { control: "select", options: ["sm", "md", "lg", "xl"] } },
   parameters: {
     docs: {
       description: {
@@ -71,6 +72,20 @@ export const OpenAndClose: Story = {
       expect(body.queryByRole("dialog")).not.toBeInTheDocument(),
     );
     await expect(trigger).toHaveFocus();
+  }),
+};
+
+export const Wide: Story = {
+  args: { size: "xl" },
+  play: testOnly(async ({ canvas, canvasElement, userEvent }) => {
+    const trigger = canvas.getByRole("button", { name: "Edit profile" });
+    trigger.focus();
+    await userEvent.keyboard("{Enter}");
+    const body = within(canvasElement.ownerDocument.body);
+    const dialog = await body.findByRole("dialog", { name: "Edit profile" });
+    await expect(dialog).toHaveClass("md:max-w-3xl");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(trigger).toHaveFocus());
   }),
 };
 

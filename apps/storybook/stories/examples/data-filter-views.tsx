@@ -88,6 +88,8 @@ export function SavedViewsExample() {
       items,
       selectedId,
       onSelect: select,
+      onClear: (retained) =>
+        setValue({ ...value, query: "", filter: retained }),
       onCreate: (name, value) => {
         const view = { id: crypto.randomUUID(), name, value };
         setItems((current) => [...current, view]);

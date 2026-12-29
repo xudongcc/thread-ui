@@ -37,6 +37,7 @@ export const Default: StoryObj = {
     await userEvent.keyboard("{ArrowDown}");
     const disabled = body.getByRole("menuitem", { name: "Duplicate" });
     await expect(disabled).toHaveFocus();
+    await expect(disabled.offsetHeight).toBe(36);
     await expect(disabled).toHaveAttribute("aria-disabled", "true");
     await userEvent.keyboard("{Enter}");
     await expect(body.getByRole("menu")).toBeVisible();

@@ -233,7 +233,7 @@ test("DataFilter includes saved view controls, public types and dialogs", async 
     "use-data-filter-views.ts",
     "components/data-filter-display.tsx",
     "components/data-filter-columns.tsx",
-    "components/data-filter-view-search.tsx",
+    "components/data-filter-search.tsx",
     "components/data-filter-view-picker.tsx",
     "components/data-filter-view-bar.tsx",
     "components/data-filter-view-dialog.tsx",

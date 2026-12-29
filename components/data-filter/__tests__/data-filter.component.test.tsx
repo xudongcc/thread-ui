@@ -1,4 +1,5 @@
 import {
+  act,
   fireEvent,
   render as renderWithTestingLibrary,
   screen,
@@ -88,6 +89,14 @@ const render = (
 };
 
 beforeAll(() => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  );
+  HTMLElement.prototype.scrollIntoView = vi.fn();
   Object.defineProperty(window, "matchMedia", {
     writable: true,
     value: vi.fn().mockImplementation((query: string) => ({
@@ -285,8 +294,10 @@ describe("DataFilter", () => {
     expect(screen.getByRole("button", { name: "Name is Bob" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Name is Alice" })).toBeNull();
     rerender(view({}));
-    await userEvent.click(screen.getByRole("button", { name: "Name is" }));
-    const dialog = screen.getByRole("dialog");
+    expect(screen.queryByRole("button", { name: /^Name is/ })).toBeNull();
+    await userEvent.click(screen.getByRole("combobox"));
+    await userEvent.click(await screen.findByRole("option", { name: "Name" }));
+    const dialog = await screen.findByRole("dialog");
     expect((dialog.querySelector("input") as HTMLInputElement).value).toBe("");
     expect(onChange).not.toHaveBeenCalled();
   });
@@ -494,8 +505,8 @@ describe("DataFilter", () => {
         onChange={onChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Add Filter" }));
-    await user.click(await screen.findByRole("menuitem", { name: "Event" }));
+    await user.click(screen.getByRole("button", { name: "Search and filter" }));
+    await user.click(await screen.findByRole("option", { name: "Event" }));
     await user.click(await screen.findByRole("button", { name: "is" }));
     await user.click(await screen.findByRole("menuitem", { name: "between" }));
     const day = () =>
@@ -797,6 +808,137 @@ describe("DataFilter", () => {
     } satisfies DataFilterValue);
   });
 
+  it("debounces search for 500 ms from the last keystroke and flushes once on blur", () => {
+    vi.useFakeTimers();
+    try {
+      const onChange = vi.fn();
+      render(
+        <DataFilter
+          filters={[]}
+          search={{ placeholder: "Search tasks" }}
+          onChange={onChange}
+        />,
+      );
+      const input = screen.getByRole("combobox", { name: "Search tasks" });
+      fireEvent.change(input, { target: { value: "ab" } });
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+      fireEvent.change(input, { target: { value: "abc" } });
+      act(() => {
+        vi.advanceTimersByTime(499);
+      });
+      expect(onChange).not.toHaveBeenCalled();
+      act(() => {
+        vi.advanceTimersByTime(1);
+      });
+      expect(onChange).toHaveBeenCalledExactlyOnceWith({
+        filter: {},
+        query: "abc",
+      });
+      fireEvent.change(input, { target: { value: "abcd" } });
+      fireEvent.blur(input);
+      expect(onChange).toHaveBeenLastCalledWith({ filter: {}, query: "abcd" });
+      fireEvent.change(input, { target: { value: "abcde" } });
+      fireEvent.change(input, { target: { value: "" } });
+      expect(onChange).toHaveBeenLastCalledWith({ filter: {}, query: "" });
+      act(() => {
+        vi.advanceTimersByTime(600);
+      });
+      expect(onChange).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("waits for composition, respects a custom delay and cancels on unmount", () => {
+    vi.useFakeTimers();
+    try {
+      const onChange = vi.fn();
+      const { unmount } = render(
+        <DataFilter
+          filters={[]}
+          search={{ placeholder: "Search tasks", debounceMs: 75 }}
+          onChange={onChange}
+        />,
+      );
+      const input = screen.getByPlaceholderText("Search tasks");
+      fireEvent.compositionStart(input);
+      fireEvent.change(input, { target: { value: "ren" } });
+      act(() => {
+        vi.advanceTimersByTime(500);
+      });
+      expect(onChange).not.toHaveBeenCalled();
+      fireEvent.compositionEnd(input, { target: { value: "任" } });
+      act(() => {
+        vi.advanceTimersByTime(75);
+      });
+      expect(onChange).toHaveBeenCalledExactlyOnceWith({
+        filter: {},
+        query: "任",
+      });
+      fireEvent.change(input, { target: { value: "任务" } });
+      unmount();
+      act(() => {
+        vi.advanceTimersByTime(500);
+      });
+      expect(onChange).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps the accessible name with chips and drops drafts on external query changes", () => {
+    vi.useFakeTimers();
+    try {
+      const onChange = vi.fn();
+      const i18n = createI18n();
+      const bar = (query: string) => (
+        <AppProvider i18n={i18n}>
+          <DataFilter
+            filters={[{ type: "input", field: "name", label: "Name" }]}
+            search={{ placeholder: "Find customers" }}
+            value={{ filter: { name: { $eq: "Jane" } }, query }}
+            onChange={onChange}
+          />
+        </AppProvider>
+      );
+      const { rerender } = renderWithTestingLibrary(bar("first"));
+      const input = screen.getByRole("combobox", { name: "Find customers" });
+      expect(input.getAttribute("placeholder")).toBe("");
+      fireEvent.change(input, { target: { value: "unsent" } });
+      rerender(bar("second"));
+      expect(input).toHaveProperty("value", "second");
+      act(() => {
+        vi.advanceTimersByTime(500);
+      });
+      expect(onChange).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("allows immediate search in a host input", () => {
+    const onChange = vi.fn();
+    render(
+      <DataFilter
+        filters={[]}
+        search={{
+          debounceMs: 0,
+          inputComponent: (props) => <input {...props} />,
+        }}
+        onChange={onChange}
+      />,
+    );
+    fireEvent.change(screen.getByRole("textbox", { name: "Search" }), {
+      target: { value: "abc" },
+    });
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({
+      filter: {},
+      query: "abc",
+    });
+  });
+
   it("keeps search commits on blur or non-composing Enter", () => {
     const handleChange = vi.fn();
 
@@ -847,17 +989,69 @@ describe("DataFilter", () => {
     } satisfies DataFilterValue);
   });
 
-  it("shows root loading in search without disabling input", () => {
+  it("only activates filters for a fresh, plain Backspace in an empty search", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <DataFilter
+        defaultValue={{ query: "", filter: { name: { $eq: "Ada" } } }}
+        filters={[
+          {
+            field: "name",
+            type: "input",
+            label: "Name",
+            defaultOperator: "$eq",
+          },
+        ]}
+        onChange={onChange}
+      />,
+    );
+    const input = screen.getByRole("combobox");
+    await user.click(input);
+    fireEvent.compositionStart(input);
+    fireEvent.keyDown(input, { key: "Backspace" });
+    fireEvent.compositionEnd(input);
+    fireEvent.keyDown(input, { key: "Backspace", isComposing: true });
+    fireEvent.keyDown(input, { key: "Backspace", repeat: true });
+    fireEvent.keyDown(input, { key: "Backspace", metaKey: true });
+    await user.keyboard("{Delete}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await user.keyboard("{Backspace}");
+    const popup = await screen.findByRole("dialog", { name: "Name" });
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(popup, { key: "Backspace", repeat: true });
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(popup, { key: "Backspace" });
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ query: "", filter: {} });
+  });
+
+  it("keeps the search button and shows loading next to the display controls", () => {
     render(
       createElement(DataFilter, {
         filters: [],
         loading: true,
+        sort: {
+          options: [
+            {
+              field: "name",
+              fieldLabel: "Name",
+              direction: "ASC",
+              directionLabel: "A-Z",
+            },
+          ],
+        },
         search: { placeholder: "Search customers..." },
         value: { filter: {}, query: "" },
       }),
     );
 
-    expect(screen.getByRole("status", { name: "Loading" })).toBeTruthy();
+    const spinner = screen.getByRole("status", { name: "Loading" });
+    expect(spinner.nextElementSibling?.getAttribute("data-slot")).toBe(
+      "data-filter-display",
+    );
+    expect(
+      screen.getByRole("button", { name: "Search" }).querySelector("svg"),
+    ).toBeTruthy();
     expect(screen.getByPlaceholderText("Search customers...")).toHaveProperty(
       "disabled",
       false,
@@ -1018,6 +1212,92 @@ describe("saved views", () => {
     name: "Mine",
     value: { query: "saved", filter: { published: { $eq: false } } },
   };
+  it.each([true, false])(
+    "reveals fixed preset conditions without editing the filter (search %s)",
+    async (search) => {
+      const user = userEvent.setup();
+      const preset = {
+        id: "active",
+        name: "Active",
+        value: { query: "", filter: {} },
+      };
+      const onChange = vi.fn();
+      const onSelect = vi.fn();
+      render(
+        <DataFilter
+          filters={[]}
+          search={search ? {} : false}
+          views={{
+            presets: [preset],
+            items: [],
+            selectedId: preset.id,
+            fixedFilters: [{ label: "Archive status", value: "Active" }],
+            onSelect,
+          }}
+          onChange={onChange}
+        />,
+      );
+      expect(screen.queryByText("Archive status")).toBeNull();
+      await user.click(
+        screen.getByRole("button", { name: "Show view filters" }),
+      );
+      const tag = screen.getByText("Archive status");
+      expect(tag.closest("button")).toBeNull();
+      expect(tag.parentElement?.textContent).toBe("Archive status is Active");
+      expect(screen.queryByRole("button", { name: "Reset view" })).toBeNull();
+      await user.click(
+        screen.getByRole("button", { name: "Hide view filters" }),
+      );
+      expect(screen.queryByText("Archive status")).toBeNull();
+      expect(onChange).not.toHaveBeenCalled();
+      expect(onSelect).not.toHaveBeenCalled();
+    },
+  );
+
+  it("toggles only unchanged saved filters and retains them when clearing temporary edits", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const onSelect = vi.fn();
+    const onClear = vi.fn();
+    render(
+      <DataFilter
+        views={{ items: [item], selectedId: item.id, onSelect, onClear }}
+        filters={[
+          {
+            field: "published",
+            label: "Published",
+            type: "checkbox",
+            defaultOperator: "$eq",
+          },
+          {
+            field: "archived",
+            label: "Archived",
+            type: "checkbox",
+            defaultOperator: "$eq",
+          },
+        ]}
+        value={{
+          query: "saved",
+          filter: { ...item.value.filter, archived: { $eq: true } },
+        }}
+        onChange={onChange}
+      />,
+    );
+    const published = () =>
+      screen.queryByRole("button", { name: /^Published/ });
+    expect(published()).toBeNull();
+    expect(screen.getByRole("button", { name: /^Archived/ })).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Show view filters" }));
+    expect(published()).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Hide view filters" }));
+    expect(published()).toBeNull();
+    expect(screen.getByRole("button", { name: /^Archived/ })).toBeTruthy();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(onSelect).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(onClear).toHaveBeenCalledWith(item.value.filter);
+  });
+
   it("uses the preset on ID conflicts and compares missing columns with the default order", async () => {
     const user = userEvent.setup();
     render(

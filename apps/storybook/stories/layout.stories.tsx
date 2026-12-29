@@ -105,7 +105,9 @@ export const PageAndDataTable: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Next page" }));
     await expect(canvas.getByText("#1009")).toBeVisible();
     await expect(canvas.queryByText("#1001")).not.toBeInTheDocument();
-    const search = canvas.getByRole("textbox", { name: "Search orders" });
+    const search = canvas.getByRole("combobox", {
+      name: "Order number, customer, or email",
+    });
     await userEvent.type(search, "1001{Enter}");
     await expect(canvas.getByText("#1001")).toBeVisible();
     await expect(
@@ -132,14 +134,18 @@ export const PageAndDataTable: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Create order" }));
     await expect(canvas.getByText("#1025")).toBeVisible();
     await expect(
-      canvas.getByRole("textbox", { name: "Search orders" }),
+      canvas.getByRole("combobox", {
+        name: "Order number, customer, or email",
+      }),
     ).toHaveValue("");
     await expect(
       canvas.getByRole("button", { name: "Next page" }),
     ).toBeEnabled();
-    await userEvent.click(canvas.getByRole("button", { name: "Add Filter" }));
     await userEvent.click(
-      await body.findByRole("menuitem", { name: "Fulfillment" }),
+      canvas.getByRole("button", { name: "Search and filter" }),
+    );
+    await userEvent.click(
+      await body.findByRole("option", { name: "Fulfillment" }),
     );
     await userEvent.click(
       await body.findByRole("option", { name: "Unfulfilled" }),
@@ -148,13 +154,18 @@ export const PageAndDataTable: Story = {
     await expect(canvas.getByText("#1004")).toBeVisible();
     await expect(canvas.queryByText("#1002")).not.toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Add Filter" }));
-    await userEvent.click(
-      await body.findByRole("menuitem", { name: "Amount" }),
-    );
-    await userEvent.type(
-      await body.findByRole("textbox", { name: "Amount" }),
-      "100{Enter}",
-    );
+    await userEvent.click(await body.findByRole("option", { name: "Amount" }));
+    const dialog = await body.findByRole("dialog", { name: "Amount" });
+    // Let the popover finish opening before sending keystrokes to its input.
+    await waitFor(() => {
+      expect(dialog).not.toHaveAttribute("data-starting-style");
+      expect(dialog.getAnimations()).toHaveLength(0);
+    });
+    const amount = within(dialog).getByRole("textbox", { name: "Amount" });
+    await userEvent.click(amount);
+    await expect(amount).toHaveFocus();
+    await userEvent.keyboard("100{Enter}");
+    await expect(amount).toHaveValue("100");
     await userEvent.keyboard("{Escape}");
     await expect(canvas.getByText("#1007")).toBeVisible();
     await expect(canvas.queryByText("#1004")).not.toBeInTheDocument();

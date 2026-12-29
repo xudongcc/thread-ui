@@ -72,7 +72,7 @@ export const TanStackForm: Story = {
   parameters: { docs: { source: withExampleSource(formSource) } },
   play: testOnly(async ({ canvas }) => {
     const input = canvas.getByRole("textbox", { name: "Name" });
-    const bar = () => canvas.queryByRole("region", { name: "有未保存的更改" });
+    const bar = () => canvas.queryByRole("region", { name: "未保存的更改" });
     await expect(bar()).toBeNull();
     await userEvent.type(input, "X");
     await expect(bar()).toBeVisible();
@@ -80,14 +80,14 @@ export const TanStackForm: Story = {
     await expect(bar()).toBeNull();
     await userEvent.type(input, " West");
     const save = canvas.getByRole("button", { name: "保存" });
-    const discard = canvas.getByRole("button", { name: "放弃更改" });
+    const discard = canvas.getByRole("button", { name: "放弃" });
     await userEvent.click(save);
     await expect(save).toBeDisabled();
     await expect(discard).toBeDisabled();
     await waitFor(() => expect(bar()).toBeNull(), { timeout: 3000 });
     await expect(input).toHaveValue("Oak Studio West");
     await userEvent.type(input, " draft");
-    await userEvent.click(canvas.getByRole("button", { name: "放弃更改" }));
+    await userEvent.click(canvas.getByRole("button", { name: "放弃" }));
     await expect(input).toHaveValue("Oak Studio West");
     await expect(bar()).toBeNull();
   }),

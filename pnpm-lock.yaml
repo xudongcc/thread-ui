@@ -1111,9 +1111,6 @@ importers:
       '@repo/input':
         specifier: workspace:*
         version: link:../input
-      '@repo/input-group':
-        specifier: workspace:*
-        version: link:../input-group
       '@repo/number-input':
         specifier: workspace:*
         version: link:../number-input

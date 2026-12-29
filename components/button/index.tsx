@@ -39,6 +39,11 @@ export const buttonVariants = tv({
   },
 });
 
+// Scope the implicit variant to the DOM so portalled dialogs keep their own defaults.
+const cardActionDefaults = tv({
+  base: "[[data-slot=card-action]_&]:bg-transparent [[data-slot=card-action]_&]:text-inherit [[data-slot=card-action]_&]:hover:bg-muted [[data-slot=card-action]_&]:hover:text-foreground [[data-slot=card-action]_&]:aria-expanded:bg-muted [[data-slot=card-action]_&]:aria-expanded:text-foreground dark:[[data-slot=card-action]_&]:hover:bg-muted/50",
+});
+
 export type ButtonProps = ButtonPrimitive.Props &
   VariantProps<typeof buttonVariants> & {
     loading?: boolean;
@@ -56,10 +61,17 @@ export function Button({
   return (
     <ButtonPrimitive
       aria-busy={loading}
-      className={mergeClassName(buttonVariants({ variant, size }), className)}
       data-loading={loading}
       data-slot="button"
       disabled={loading || disabled}
+      className={mergeClassName(
+        buttonVariants({
+          variant,
+          size,
+          className: variant === undefined ? cardActionDefaults() : undefined,
+        }),
+        className,
+      )}
       {...props}
     >
       {loading ? (

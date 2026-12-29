@@ -207,7 +207,6 @@ function OrdersPage() {
                 filters={orderFilters}
                 value={filterValue}
                 search={{
-                  "aria-label": "Search orders",
                   placeholder: "Order number, customer, or email",
                 }}
                 onChange={(value) => {
