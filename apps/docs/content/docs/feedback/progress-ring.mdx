@@ -1,0 +1,41 @@
+---
+title: ProgressRing
+description: Show task progress in a compact circular indicator.
+---
+
+<Preview path="progress-ring" />
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add @thread-ui/progress-ring
+```
+
+The registry also installs the Thread UI locales. Load the `thread-ui` namespace
+for the default accessible name, or supply your own `aria-label`.
+
+## Usage
+
+Pass the percentage directly. For example, `value={54.5}` fills 54.5% of the ring.
+Values are clamped to 0–100. Use `value={null}` while progress is unknown.
+The indeterminate ring respects reduced motion preferences.
+
+The default size is 16px. Use `sm` for 12px or `lg` for 20px.
+The ring uses the primary color by default and supports the [Badge](/docs/feedback/badge) palette.
+[StatusBadge](/docs/feedback/status-badge) uses the 12px ring beside its label.
+
+Give each ring an accessible name with `aria-label` or `aria-labelledby`.
+The ring exposes its value to assistive technology. If you show a percentage
+in a tooltip, make it available on keyboard focus and touch as well as hover.
+
+## API Reference
+
+### ProgressRingProps
+
+<AutoTypeTable
+  path="../../components/progress-ring/index.tsx"
+  type={
+    /* typescript */
+    `Pick<ProgressRingProps, 'value' | 'size' | 'color' | 'className'>`
+  }
+/>

@@ -1,0 +1,36 @@
+---
+title: StatusBadge
+description: Pair a status label with optional progress in a single badge.
+---
+
+<Preview path="status-badge" />
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add @thread-ui/status-badge
+```
+
+The registry installs [Badge](/docs/feedback/badge), [ProgressRing](/docs/feedback/progress-ring)
+and Tooltip automatically.
+
+## Usage
+
+Use children for the status label and `color` for the Badge palette. The default color is gray.
+Omit `progress` or pass `null` to show just the label. Pass a percentage from 0 to 100
+to show a 12px ring (`size="sm"`) before the label. Zero shows an empty ring.
+
+Hover over, focus or tap the badge to see the percentage. Escape dismisses the tooltip.
+Use `tooltip` to supply a different detail, including for a status without progress.
+
+## API Reference
+
+### StatusBadgeProps
+
+<AutoTypeTable
+  path="../../components/status-badge/index.tsx"
+  type={
+    /* typescript */
+    `Pick<StatusBadgeProps, 'children' | 'color' | 'progress' | 'tooltip' | 'variant'>`
+  }
+/>

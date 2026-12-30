@@ -1,0 +1,19 @@
+{
+  "name": "@repo/status-badge",
+  "description": "A status label with optional percentage progress and a tooltip.",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@repo/badge": "workspace:*",
+    "@repo/progress-ring": "workspace:*",
+    "@repo/tooltip": "workspace:*",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@repo/tsconfig": "workspace:*",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}

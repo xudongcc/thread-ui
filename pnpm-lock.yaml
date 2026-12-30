@@ -309,6 +309,9 @@ importers:
       '@repo/popover':
         specifier: workspace:*
         version: link:../../components/popover
+      '@repo/progress-ring':
+        specifier: workspace:*
+        version: link:../../components/progress-ring
       '@repo/radio-group':
         specifier: workspace:*
         version: link:../../components/radio-group
@@ -342,6 +345,9 @@ importers:
       '@repo/spinner':
         specifier: workspace:*
         version: link:../../components/spinner
+      '@repo/status-badge':
+        specifier: workspace:*
+        version: link:../../components/status-badge
       '@repo/switch':
         specifier: workspace:*
         version: link:../../components/switch
@@ -2141,6 +2147,37 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
+  components/progress-ring:
+    dependencies:
+      '@repo/locales':
+        specifier: workspace:*
+        version: link:../../locales
+      react:
+        specifier: ^19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: ^19.3.0
+        version: 19.3.0(react@19.3.0)
+      react-i18next:
+        specifier: ^17.0.15
+        version: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      tailwind-variants:
+        specifier: ^4.2.1
+        version: 4.2.1
+    devDependencies:
+      '@repo/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/tsconfig
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
   components/radio-group:
     dependencies:
       '@base-ui/react':
@@ -2546,6 +2583,37 @@ importers:
       tailwind-variants:
         specifier: ^4.2.1
         version: 4.2.1
+    devDependencies:
+      '@repo/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/tsconfig
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
+  components/status-badge:
+    dependencies:
+      '@repo/badge':
+        specifier: workspace:*
+        version: link:../badge
+      '@repo/progress-ring':
+        specifier: workspace:*
+        version: link:../progress-ring
+      '@repo/tooltip':
+        specifier: workspace:*
+        version: link:../tooltip
+      react:
+        specifier: ^19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: ^19.3.0
+        version: 19.3.0(react@19.3.0)
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
