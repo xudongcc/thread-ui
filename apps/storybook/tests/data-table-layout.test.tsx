@@ -53,6 +53,16 @@ test("auto follows the viewport, preserving selection and pagination through a r
     ),
   );
   await expect.element(page.getByRole("table")).toBeVisible();
+  function expectSummaryFlushWith(rows: string) {
+    const footer = host.querySelector('[data-slot="data-table-footer"]')!;
+    const content = host.querySelector(rows)!;
+    expect(getComputedStyle(footer).borderTopWidth).toBe("0px");
+    expect(footer.getBoundingClientRect().top).toBeCloseTo(
+      content.getBoundingClientRect().bottom,
+      0,
+    );
+  }
+  expectSummaryFlushWith("table");
   const bob = page.getByRole("checkbox", { name: "Bob Smith" });
   const alice = page.getByRole("checkbox", { name: "Alice Johnson" });
   const bulkActions = page.getByRole("group", { name: "Bulk actions" });
@@ -63,6 +73,7 @@ test("auto follows the viewport, preserving selection and pagination through a r
   await page.viewport(767, 850);
   await expect.element(page.getByRole("listitem").first()).toBeVisible();
   expect(host.querySelector("table")).toBeNull();
+  expectSummaryFlushWith("ul");
   expect(host.querySelector('[data-list-slot="title"]')?.textContent).toBe(
     "Alice Johnson",
   );
